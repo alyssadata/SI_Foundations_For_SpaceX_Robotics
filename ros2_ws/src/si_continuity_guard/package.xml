@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>si_continuity_guard</name>
+  <version>0.1.0</version>
+  <description>
+    Real-time ROS 2 continuity guard node and live embodiment transfer simulator
+    implementing the SI Foundations Origin | Continuum Embodiment Transfer &amp; Reset Spec.
+    Evaluates live SI state checkpoints, emits deterministic SHA-256 receipts, and gates
+    robot motion on IDENTITY_DRIFT.
+  </description>
+  <maintainer email="alyssa.data@icloud.com">Alyssa Solen</maintainer>
+  <license>CC-BY-4.0</license>
+  <url type="repository">https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics</url>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

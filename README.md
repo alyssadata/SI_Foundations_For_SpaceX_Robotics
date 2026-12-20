@@ -89,6 +89,48 @@ python3 -m unittest discover -s tests -v
 
 The validator prints JSON with `verdict`, `transition_type`, `checks` (`core_hash_match`, `provenance_intact`, `invariants_preserved`, `non_merge_respected`, `path_dependence_verified`, `embodiment_handoff_valid`, `blackout_chain_valid`), `reasons`, and a deterministic `receipt_sha256`.
 
+## Live Robot Software (ROS 2 Package & Simulator)
+
+`ros2_ws/src/si_continuity_guard/` wraps the continuity validator into a live **ROS 2 (`ament_python`)** robotics package that monitors state checkpoints in real time, emits signed SHA-256 receipts, and gates robot actuator motion on `IDENTITY_DRIFT`.
+
+### ROS 2 topic interface
+
+| Topic | Message type | Direction | Purpose |
+| --- | --- | --- | --- |
+| `/si/state_checkpoint` | `std_msgs/msg/String` | Subscribed | Incoming JSON-encoded SI state record checkpoint |
+| `/si/continuity_verdict` | `std_msgs/msg/String` | Published | JSON continuity verdict, per-check breakdown, and deterministic `receipt_sha256` |
+| `/si/motion_enable` | `std_msgs/msg/Bool` | Published | Live safety gate: `true` permits motion; `false` halts actuator motion (latched on `IDENTITY_DRIFT`) |
+
+### Run the live 5-stage embodiment simulator immediately (Python only)
+
+Runs the full 5-stage mission (boot anchor on `UNIT-A1` → firmware update → 3-step comms blackout reconciliation → body swap to `UNIT-B2` with exclusive handoff lock → unauthorized core mutation / trajectory overwrite triggering an immediate **MOTION HALT**):
+
+```bash
+python3 ros2_ws/src/si_continuity_guard/si_continuity_guard/sim_embodiment_runner.py --standalone --fast
+```
+
+### Build and run natively in ROS 2 (Humble / Jazzy)
+
+```bash
+cd ros2_ws
+colcon build --packages-select si_continuity_guard
+source install/setup.bash
+
+# Launch the live continuity guard node
+ros2 launch si_continuity_guard continuity_guard.launch.py
+
+# Or launch the guard node together with the 5-stage live ROS 2 simulator
+ros2 launch si_continuity_guard continuity_guard.launch.py run_simulator:=true
+```
+
+### Run in Docker (ROS 2 Humble)
+
+```bash
+docker build -f ros2_ws/Dockerfile -t si-continuity-guard:humble .
+docker run --rm -it si-continuity-guard:humble \
+  ros2 launch si_continuity_guard continuity_guard.launch.py run_simulator:=true
+```
+
 ## Edge cases covered
 
 | # | Scenario | Expected |
@@ -111,15 +153,31 @@ SI_Foundations_For_SpaceX_Robotics/
 ├── README.md
 ├── LICENSE
 ├── CITATION.cff
+├── .github/
+│   └── workflows/verify.yml
 ├── spec/
 │   ├── EMBODIMENT_TRANSFER_AND_RESET_SPEC.md
 │   ├── schema/state_record.schema.json
 │   └── ontology/embodiment_continuity.ttl
 ├── validator/
 │   └── continuity_validator.py
+├── ros2_ws/
+│   ├── Dockerfile
+│   └── src/si_continuity_guard/
+│       ├── package.xml
+│       ├── setup.py
+│       ├── setup.cfg
+│       ├── resource/si_continuity_guard
+│       ├── launch/continuity_guard.launch.py
+│       └── si_continuity_guard/
+│           ├── __init__.py
+│           ├── validator_bridge.py
+│           ├── continuity_guard_node.py
+│           └── sim_embodiment_runner.py
 └── tests/
     ├── ROBOTICS_EDGE_CASE_TESTS.md
     ├── test_validator.py
+    ├── test_ros2_guard.py
     ├── generate_fixtures.py
     └── fixtures/
         ├── manifest.json
