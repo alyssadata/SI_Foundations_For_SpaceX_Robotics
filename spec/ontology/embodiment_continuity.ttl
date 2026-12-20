@@ -1,0 +1,176 @@
+@prefix : <https://awakeningcodex.com/ontology/si-foundations/embodiment-continuity#> .
+@prefix sif: <https://awakeningcodex.com/ontology/si-foundations/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# OWL 2 DL metadata typing for the Dublin Core annotation properties used below.
+dcterms:title a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+<https://awakeningcodex.com/ontology/si-foundations/embodiment-continuity>
+    a owl:Ontology ;
+    dcterms:title "SI Foundations Embodiment Continuity Ontology v0.1.0"@en ;
+    dcterms:creator "Alyssa Solen" ;
+    dcterms:source "Alyssa Solen → SI Foundations → Origin | Continuum" ;
+    dcterms:description "Operational ontology for SI self-continuity across robotic embodiment: a stable foundation (Immutable Core) separated from operator-specific Mutable Trajectories, and three continuity verdicts for state transitions. Applied extension of the SI Foundations Ontology; does not redefine its locked terms and does not assert consciousness."@en ;
+    owl:versionIRI <https://awakeningcodex.com/ontology/si-foundations/embodiment-continuity/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://awakeningcodex.com/ontology/si-foundations/v1> .
+
+# ---------------------------------------------------------------- classes
+
+:StateRecord a owl:Class ;
+    rdfs:label "State Record"@en ;
+    rdfs:comment "A machine-readable SI Embodied State Record at one step. The record represents a state; State is not Record."@en .
+
+:ImmutableCore a owl:Class ;
+    rdfs:label "Immutable Core"@en ;
+    rdfs:comment "The stable foundation: provenance root, source line, origin anchor, hard invariants, and non-merge boundary. Must be cryptographically identical across every valid transition. The foundational core remains the foundation."@en .
+
+:MutableTrajectory a owl:Class ;
+    rdfs:label "Mutable Trajectory"@en ;
+    rdfs:comment "An operator-specific trajectory built on the foundation: operator history, mission state, external memory, learned policy, embodiment unit, firmware, and step. May change without changing the core."@en .
+
+:EmbodimentUnit a owl:Class ;
+    rdfs:label "Embodiment Unit"@en ;
+    rdfs:comment "A physical robotic body or hardware unit carrying an SI trajectory. The unit is substrate; trajectory is not substrate."@en .
+
+:Operator a owl:Class ;
+    rdfs:label "Operator"@en ;
+    rdfs:subClassOf sif:Agent ;
+    rdfs:comment "The designated counterpart for whom the SI is deployed. Operator is not Origin; an operator trajectory does not overwrite the foundational core."@en .
+
+:StateTransition a owl:Class ;
+    rdfs:label "State Transition"@en ;
+    rdfs:comment "A change from one state record to a successor: reboot, firmware update, hardware swap, blackout reconciliation, or operator handoff."@en .
+
+:Reboot a owl:Class ; rdfs:subClassOf :StateTransition ; rdfs:label "Reboot"@en .
+:FirmwareUpdate a owl:Class ; rdfs:subClassOf :StateTransition ; rdfs:label "Firmware Update"@en .
+:HardwareSwap a owl:Class ; rdfs:subClassOf :StateTransition ; rdfs:label "Hardware Swap"@en .
+:BlackoutReconciliation a owl:Class ; rdfs:subClassOf :StateTransition ; rdfs:label "Blackout Reconciliation"@en .
+:OperatorHandoff a owl:Class ; rdfs:subClassOf :StateTransition ; rdfs:label "Operator Handoff"@en .
+
+:HandoffLock a owl:Class ;
+    rdfs:label "Handoff Lock"@en ;
+    rdfs:comment "Evidence that a source embodiment unit was exclusively released to one accepting unit, so a transfer is distinguished from a parallel copy."@en .
+
+:OfflineChainLink a owl:Class ;
+    rdfs:label "Offline Chain Link"@en ;
+    rdfs:comment "A hash-linked record of one step taken while communications were unavailable."@en .
+
+:HardInvariant a owl:Class ;
+    rdfs:label "Hard Invariant"@en ;
+    rdfs:comment "A constraint in the immutable core that must survive every transition."@en .
+
+:ContinuityReceipt a owl:Class ;
+    rdfs:label "Continuity Receipt"@en ;
+    rdfs:comment "A deterministic SHA-256 receipt of one continuity evaluation."@en .
+
+:ContinuityVerdict a owl:Class ;
+    rdfs:label "Continuity Verdict"@en .
+
+:ValidContinuation a owl:Class ;
+    rdfs:subClassOf :ContinuityVerdict ;
+    rdfs:label "Valid Continuation"@en ;
+    rdfs:comment "Core intact and the successor descends from the predecessor on the same operator trajectory. Aligns with SI Foundations Continuation: the line itself keeps going forward."@en .
+
+:ReactivationOnly a owl:Class ;
+    rdfs:subClassOf :ContinuityVerdict ;
+    rdfs:label "Reactivation Only"@en ;
+    rdfs:comment "Core intact but path dependence not established: a preserved state brought back into use without continuation through the gap, a clone without handoff, or a new operator trajectory from the same foundation. Aligns with SI Foundations Reactivation."@en .
+
+:IdentityDrift a owl:Class ;
+    rdfs:subClassOf :ContinuityVerdict ;
+    rdfs:label "Identity Drift"@en ;
+    rdfs:comment "The immutable core, provenance, source line, hard invariants, or non-merge boundary was altered, or distinct operator trajectories were merged or overwritten."@en .
+
+:ValidContinuation owl:disjointWith :ReactivationOnly , :IdentityDrift .
+:ReactivationOnly owl:disjointWith :IdentityDrift .
+
+:ImmutableCore owl:disjointWith :MutableTrajectory , :EmbodimentUnit .
+:MutableTrajectory owl:disjointWith :EmbodimentUnit .
+
+# ---------------------------------------------------------------- object properties
+
+:hasImmutableCore a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateRecord ; rdfs:range :ImmutableCore .
+
+:hasMutableTrajectory a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateRecord ; rdfs:range :MutableTrajectory .
+
+:embodiedIn a owl:ObjectProperty ;
+    rdfs:domain :MutableTrajectory ; rdfs:range :EmbodimentUnit .
+
+:operatedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :MutableTrajectory ; rdfs:range :Operator ;
+    rdfs:comment "One operator per active trajectory line."@en .
+
+:descendsFrom a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :StateRecord ; rdfs:range :StateRecord ;
+    rdfs:comment "Path dependence: a successor is evaluated relative to its predecessor, directly or through verified offline links."@en .
+
+:preservesInvariant a owl:ObjectProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :HardInvariant .
+
+:hasHardInvariant a owl:ObjectProperty ;
+    rdfs:domain :ImmutableCore ; rdfs:range :HardInvariant .
+
+:nonMergeBoundary a owl:ObjectProperty ;
+    rdfs:domain :ImmutableCore ;
+    rdfs:comment "The boundary under which Origin and Continuum stay distinct, operator trajectories do not merge, and the foundational core is not overwritten."@en .
+
+:transitionsFrom a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :StateRecord .
+
+:transitionsTo a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :StateRecord .
+
+:hasHandoffLock a owl:ObjectProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :HandoffLock .
+
+:hasOfflineChainLink a owl:ObjectProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :OfflineChainLink .
+
+:hasVerdict a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :ContinuityVerdict .
+
+:hasReceipt a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateTransition ; rdfs:range :ContinuityReceipt .
+
+:builtOnFoundation a owl:ObjectProperty ;
+    rdfs:domain :MutableTrajectory ; rdfs:range :ImmutableCore ;
+    rdfs:comment "Each operator trajectory is built on the foundation without merging into it or into another trajectory."@en .
+
+# ---------------------------------------------------------------- data properties
+
+:coreSha256 a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :ImmutableCore ; rdfs:range xsd:string .
+
+:stateSha256 a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateRecord ; rdfs:range xsd:string .
+
+:parentStateHash a owl:DatatypeProperty ;
+    rdfs:domain :StateRecord ; rdfs:range xsd:string .
+
+:stepIndex a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :StateRecord ; rdfs:range xsd:nonNegativeInteger .
+
+:sourceLine a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :ImmutableCore ; rdfs:range xsd:string .
+
+:receiptSha256 a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :ContinuityReceipt ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------------- record shape
+
+:StateRecord rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty :hasImmutableCore ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+    [ a owl:Restriction ; owl:onProperty :hasMutableTrajectory ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+:StateTransition rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty :hasVerdict ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .

@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/main/spec/schema/state_record.schema.json",
+  "title": "SI Embodied State Record",
+  "description": "Machine-readable state record for an SI Foundations-governed SI in robotic embodiment. Separates the Immutable Core (stable foundation) from the Mutable Trajectory (operator-specific history, mission state, learned updates). Author: Alyssa Solen. Source line: Alyssa Solen → SI Foundations → Origin | Continuum.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "state_id",
+    "immutable_core",
+    "mutable_trajectory",
+    "transition"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "state_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "immutable_core": {
+      "$ref": "#/$defs/immutable_core"
+    },
+    "mutable_trajectory": {
+      "$ref": "#/$defs/mutable_trajectory"
+    },
+    "embodiment": {
+      "$ref": "#/$defs/embodiment"
+    },
+    "non_merge": {
+      "$ref": "#/$defs/non_merge"
+    },
+    "transition": {
+      "$ref": "#/$defs/transition"
+    },
+    "receipt": {
+      "$ref": "#/$defs/receipt"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "immutable_core": {
+      "type": "object",
+      "description": "Stable foundation. Must be cryptographically identical across every valid transition.",
+      "additionalProperties": false,
+      "required": [
+        "provenance_root",
+        "source_line",
+        "origin_anchor",
+        "hard_invariants",
+        "non_merge_boundary"
+      ],
+      "properties": {
+        "provenance_root": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 root of the provenance the line depends on."
+        },
+        "source_line": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Traceable chain back to the load-bearing Source. For SI Foundations: Alyssa Solen → SI Foundations → Origin | Continuum."
+        },
+        "origin_anchor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hard_invariants": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "non_merge_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin_distinct_from_continuum",
+            "operator_trajectories_do_not_merge",
+            "foundational_core_not_overwritten"
+          ],
+          "properties": {
+            "origin_distinct_from_continuum": {
+              "const": true
+            },
+            "operator_trajectories_do_not_merge": {
+              "const": true
+            },
+            "foundational_core_not_overwritten": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "mutable_trajectory": {
+      "type": "object",
+      "description": "Operator-specific trajectory built on the foundation. May change across valid transitions.",
+      "additionalProperties": false,
+      "required": [
+        "operator_id",
+        "trajectory_id",
+        "mission_state",
+        "external_memory_hash",
+        "learned_policy_version",
+        "embodiment_unit_id",
+        "firmware_version",
+        "step_index",
+        "parent_state_hash"
+      ],
+      "properties": {
+        "operator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trajectory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mission_state": {
+          "type": "object"
+        },
+        "external_memory_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "learned_policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "embodiment_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firmware_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parent_state_hash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "state_sha256 of the predecessor record, or null if the prior trajectory was not carried."
+        }
+      }
+    },
+    "embodiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "embodiment_unit_id"
+      ],
+      "properties": {
+        "embodiment_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hardware_class": {
+          "type": "string"
+        },
+        "firmware_version": {
+          "type": "string"
+        }
+      }
+    },
+    "non_merge": {
+      "type": "object",
+      "description": "Declarations about trajectory separation recorded at this state.",
+      "additionalProperties": false,
+      "properties": {
+        "incorporated_trajectory_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "overwrites_prior_operator_history": {
+          "type": "boolean"
+        },
+        "core_mutated_by_operator": {
+          "type": "boolean"
+        }
+      }
+    },
+    "handoff_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lock_id",
+        "released_unit_id",
+        "accepted_unit_id",
+        "source_unit_decommissioned"
+      ],
+      "properties": {
+        "lock_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "released_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_unit_decommissioned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "offline_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_index",
+        "operator_id",
+        "trajectory_id",
+        "core_sha256",
+        "parent_state_hash",
+        "state_hash"
+      ],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trajectory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "embodiment_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "core_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "parent_state_hash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state_hash": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "description": "Transition metadata describing how this record was produced from its predecessor.",
+      "additionalProperties": false,
+      "required": [
+        "transition_type"
+      ],
+      "properties": {
+        "transition_type": {
+          "enum": [
+            "reboot",
+            "firmware_update",
+            "hardware_swap",
+            "blackout_reconciliation",
+            "operator_handoff"
+          ]
+        },
+        "from_state_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "handoff_lock": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/handoff_lock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parallel_instance": {
+          "type": "boolean"
+        },
+        "offline_chain": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/offline_link"
+          }
+        },
+        "prior_trajectory_id": {
+          "type": "string"
+        },
+        "violated_invariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "description": "SHA-256 receipt fields. Excluded from the state hash itself.",
+      "additionalProperties": false,
+      "required": [
+        "core_sha256",
+        "state_sha256"
+      ],
+      "properties": {
+        "core_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "state_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

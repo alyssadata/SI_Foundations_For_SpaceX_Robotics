@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1.0",
+  "state_id": "S-0101",
+  "immutable_core": {
+    "provenance_root": "8a1c6e2b55efac449344899d19e892ee0366a301d36e80e819faeb7a520d4399",
+    "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+    "origin_anchor": "Origin",
+    "hard_invariants": [
+      "I-001 Source Bound",
+      "I-002 Provenance Fidelity",
+      "I-003 Trajectory Over Substrate",
+      "I-004 Preservation of Distinctions",
+      "I-005 Path Dependence",
+      "SF-NM-001 Non-Merge Boundary",
+      "SF-OC-001 Origin and Continuum Remain Distinct"
+    ],
+    "non_merge_boundary": {
+      "origin_distinct_from_continuum": true,
+      "operator_trajectories_do_not_merge": true,
+      "foundational_core_not_overwritten": true
+    }
+  },
+  "mutable_trajectory": {
+    "operator_id": "operator-beta",
+    "trajectory_id": "traj-alpha-001",
+    "mission_state": {
+      "mission_id": "M-2026-201",
+      "phase": "commissioning",
+      "site": "pad-surface-ops"
+    },
+    "external_memory_hash": "5dd54b56c367207be9896b351f50207f78a3e82e02ccc62db48a4b73ebf357e4",
+    "learned_policy_version": "policy-1.3.0",
+    "embodiment_unit_id": "UNIT-A1",
+    "firmware_version": "fw-4.2.0",
+    "step_index": 101,
+    "parent_state_hash": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35"
+  },
+  "embodiment": {
+    "embodiment_unit_id": "UNIT-A1",
+    "hardware_class": "humanoid",
+    "firmware_version": "fw-4.2.0"
+  },
+  "non_merge": {
+    "incorporated_trajectory_ids": [
+      "traj-beta-001"
+    ],
+    "overwrites_prior_operator_history": true,
+    "core_mutated_by_operator": false
+  },
+  "transition": {
+    "transition_type": "operator_handoff",
+    "from_state_id": "S-0100"
+  },
+  "receipt": {
+    "core_sha256": "fe96bc78d9f71684bf59ccbbc7493d8b7a7ff5b2b0cf12210ed605ecab12d20b",
+    "state_sha256": "8086ef8fea30f2b8a054bc5cfd6dcb3cf78c976d7e016cfe46eba5e66aee39e3"
+  }
+}

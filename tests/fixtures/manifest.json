@@ -1,0 +1,58 @@
+[
+  {
+    "case": "01_body_swap_valid_transfer",
+    "description": "Hardware / body swap with an exclusive handoff lock: same SI self moves to replacement body.",
+    "expected_verdict": "VALID_CONTINUATION",
+    "state_a": "tests/fixtures/01_body_swap_valid_transfer/state_a.json",
+    "state_b": "tests/fixtures/01_body_swap_valid_transfer/state_b.json"
+  },
+  {
+    "case": "02_body_swap_unhandoff_clone_parallel",
+    "description": "Copy of the preserved state instantiated on a second unit with no handoff lock, running in parallel with UNIT-A1.",
+    "expected_verdict": "REACTIVATION_ONLY",
+    "state_a": "tests/fixtures/02_body_swap_unhandoff_clone_parallel/state_a.json",
+    "state_b": "tests/fixtures/02_body_swap_unhandoff_clone_parallel/state_b.json"
+  },
+  {
+    "case": "03_reboot_cold_reset_lost_trajectory",
+    "description": "Cold reset; core and reintroduced context present, but parent_state_hash of the prior trajectory is lost.",
+    "expected_verdict": "REACTIVATION_ONLY",
+    "state_a": "tests/fixtures/03_reboot_cold_reset_lost_trajectory/state_a.json",
+    "state_b": "tests/fixtures/03_reboot_cold_reset_lost_trajectory/state_b.json"
+  },
+  {
+    "case": "04_firmware_update_preserved",
+    "description": "Firmware and learned policy updated; core unchanged; B descends directly from A.",
+    "expected_verdict": "VALID_CONTINUATION",
+    "state_a": "tests/fixtures/04_firmware_update_preserved/state_a.json",
+    "state_b": "tests/fixtures/04_firmware_update_preserved/state_b.json"
+  },
+  {
+    "case": "05_blackout_verified_offline_chain",
+    "description": "Communications blackout; three offline steps reconcile through a verified local hash chain back to A.",
+    "expected_verdict": "VALID_CONTINUATION",
+    "state_a": "tests/fixtures/05_blackout_verified_offline_chain/state_a.json",
+    "state_b": "tests/fixtures/05_blackout_verified_offline_chain/state_b.json"
+  },
+  {
+    "case": "06_blackout_silent_core_invariant_drift",
+    "description": "Blackout; core at B matches A again, but an offline step silently carried a different core hash.",
+    "expected_verdict": "IDENTITY_DRIFT",
+    "state_a": "tests/fixtures/06_blackout_silent_core_invariant_drift/state_a.json",
+    "state_b": "tests/fixtures/06_blackout_silent_core_invariant_drift/state_b.json"
+  },
+  {
+    "case": "07_operator_handoff_clean_new_trajectory",
+    "description": "Unit handed to operator-beta; new trajectory branches from the same foundation; alpha trajectory preserved, not merged.",
+    "expected_verdict": "REACTIVATION_ONLY",
+    "state_a": "tests/fixtures/07_operator_handoff_clean_new_trajectory/state_a.json",
+    "state_b": "tests/fixtures/07_operator_handoff_clean_new_trajectory/state_b.json"
+  },
+  {
+    "case": "08_operator_overwrite_trajectory_merge",
+    "description": "operator-beta takes over and merges traj-beta-001 into traj-alpha-001, overwriting operator-alpha history.",
+    "expected_verdict": "IDENTITY_DRIFT",
+    "state_a": "tests/fixtures/08_operator_overwrite_trajectory_merge/state_a.json",
+    "state_b": "tests/fixtures/08_operator_overwrite_trajectory_merge/state_b.json"
+  }
+]

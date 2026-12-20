@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "SI Foundations for SpaceX Robotics: Embodiment Transfer & Reset Spec, Robotics Edge-Case Tests, and Continuity Validator"
+authors:
+  - family-names: Solen
+    given-names: Alyssa
+version: 0.1.0
+date-released: 2026-12-19
+license: CC-BY-4.0
+repository-code: "https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics"
