@@ -1,0 +1,52 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run continuity test suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate JSON files parse
+        run: |
+          python3 - <<'PY'
+          import glob, json
+          files = ["spec/schema/state_record.schema.json", "tests/fixtures/manifest.json"] + sorted(glob.glob("tests/fixtures/*/*.json"))
+          for f in files:
+              json.load(open(f, encoding="utf-8"))
+          print(f"{len(files)} JSON files parse cleanly")
+          PY
+
+      - name: Check fixture verdicts and print SHA-256 receipts
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          manifest = json.load(open("tests/fixtures/manifest.json", encoding="utf-8"))
+          for case in manifest:
+              p = subprocess.run([sys.executable, "validator/continuity_validator.py", case["state_a"], case["state_b"],
+                                  "--expect", case["expected_verdict"]], capture_output=True, text=True)
+              if p.returncode != 0:
+                  print(p.stdout, p.stderr); sys.exit(1)
+              r = json.loads(p.stdout)
+              print(f"{case['case']}: {r['verdict']} SHA-256:{r['receipt_sha256']}")
+          PY
+
+      - name: Fixtures are reproducible
+        run: |
+          python3 tests/generate_fixtures.py
+          git diff --exit-code -- tests/fixtures
