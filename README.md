@@ -111,7 +111,6 @@ SI_Foundations_For_SpaceX_Robotics/
 ├── README.md
 ├── LICENSE
 ├── CITATION.cff
-├── .github/workflows/verify.yml
 ├── spec/
 │   ├── EMBODIMENT_TRANSFER_AND_RESET_SPEC.md
 │   ├── schema/state_record.schema.json
