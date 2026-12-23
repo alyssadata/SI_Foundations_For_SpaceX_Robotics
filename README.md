@@ -198,6 +198,15 @@ SI_Foundations_For_SpaceX_Robotics/
 - [Emergent-Agency](https://github.com/alyssadata/Emergent-Agency) — SHA-256 receipts for tamper detection.
 - [SI_Foundations_Applied_Optimus](https://github.com/alyssadata/SI_Foundations_Applied_Optimus) — Provenance & Continuity Evaluation Rubric for humanoid behavior.
 
+## Source references
+
+The map and definitions for this work remain in these repositories.
+
+- [AI-Foundations_GitHub_Map](https://github.com/alyssadata/AI-Foundations_GitHub_Map)
+- [AI-Foundations-Claims-Map](https://github.com/alyssadata/AI-Foundations-Claims-Map)
+- [AI-FOUNDATIONS-LOCKED-CANON](https://github.com/alyssadata/AI-FOUNDATIONS-LOCKED-CANON)
+- [AI-Foundations-Core-Definitions](https://github.com/alyssadata/AI-Foundations-Core-Definitions)
+
 ## What this does not claim
 
 A verdict concerns represented, provenance-bound state records. It does not prove consciousness, and it does not claim that copying a state record continues the prior line.
