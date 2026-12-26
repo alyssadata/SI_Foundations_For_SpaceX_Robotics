@@ -3,9 +3,10 @@
 Sole author and conceptual source of SI Foundations: Alyssa Solen.  
 Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
 
-## Unreleased — Step 02C.1 requirements (2026-12-26)
+## Unreleased — Step 02C.1–02C.2 requirements and bounded prototype (2026-12-26)
 
-- Register the [author-approved selective restoration and trajectory gap requirements](evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_1_REQUIREMENTS.md) and pre-implementation acceptance criteria. No executable code, evaluated result or version number changed.
+- Register the [author-approved selective restoration and trajectory gap requirements](evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_1_REQUIREMENTS.md) and pre-implementation acceptance criteria. No executable code, evaluated result or version number changed in the requirements-only registration.
+- Add separate selective restoration/independent-authority adapter and dated development checks. Distinct consent/authority, known/unknown gap inventory and unverified non-actuating development; actual authority rollback remains out of scope and an adverse test. No v0.1.1 code, previously published results, or package version changed. [Design/development record](evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_2_DESIGN.md).
 
 ## 0.1.1 — engineering prototype (2026-12-26; published pre-release)
 

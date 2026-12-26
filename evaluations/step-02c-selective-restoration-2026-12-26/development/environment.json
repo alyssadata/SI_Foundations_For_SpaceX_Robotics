@@ -1,0 +1,22 @@
+{
+  "record_type": "development smoke execution, not frozen acceptance evaluation",
+  "date": "2026-12-26",
+  "base_commit": "c97e5ebd244a2a8fab1ae3254641d04b32a9b2f2",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sqlite_version": "3.55.0",
+  "jsonschema": "4.26.0",
+  "rdflib": "not installed; optional check skipped",
+  "command": "python -m unittest discover -s tests -v",
+  "executed_passed": 76,
+  "failed": 0,
+  "skipped": 1,
+  "new_development_checks": 16,
+  "source_sha256": {
+    "validator/selective_continuity.py": "fc7ae198846f61deb667a41828716f064c5cdb8445bfe1601b0858a5774aac19",
+    "tests/test_step02c2_selective.py": "2944dd8c177678bcdf409c5d078bdf453ef52cabefa5612a69f3f4e2b51e80b2",
+    "validator/continuity_validator.py": "286a2d588dec71cfa23e7162888ebef77d9d0da43209ff4fc0f7a9f20cd4368e",
+    "validator/trusted_continuity.py": "b56c32aab17024535aebfd092966c4103f2fe48243ee584062ac68c14a69e855",
+    "requirements.txt": "c498ea70ffacb781f8dace88e109e6b5df2ea6cdec18d00137e0cb2df2208471"
+  }
+}

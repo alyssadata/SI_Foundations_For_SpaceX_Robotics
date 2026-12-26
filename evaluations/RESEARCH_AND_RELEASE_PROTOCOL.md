@@ -22,8 +22,12 @@
 - Where applicable, link the GitHub release to the corresponding Zenodo version/DOI only when actually created and verified. Never invent a DOI or release evidence.
 - Keep release notes, tags, evaluation index and DOI (if assigned) mutually traceable. Do not rewrite previous commits, replace previously published evidence, or add coauthor trailers.
 
+## Strategic relevance checkpoint (established 2026-12-26)
+
+Before major engineering gates, review relevant publicly stated Elon Musk / SpaceXSI / Tesla Optimus technical priorities and document dated sources, direct engineering requirements versus research hypotheses, and the concrete SI Foundations contribution to test. Maintain Alyssa Solen's independent original foundation, authorship and judgment. Do not claim internal gaps, company approval or anticipated adoption without evidence. Prefer bounded, common-assumption comparative tests that establish incremental value; preserve adverse and null results, and reconsider scope if no compelling intersection or demonstrated advantage exists. Do not drift into generic model training absent a specific SI Foundations research question.
+
 ## Gate sequence
 
-01 baseline audit → 02 hardening (conformance and trusted assurance) → 03 comparative evaluation → 04 cross-model and embodiment validation. Each substantive result must be traceable to its own dated record. Physical safety and comparative claims require separate evidence.
+01 baseline audit → 02 hardening (conformance, trusted assurance, selective restoration and bounded integration) → 03 comparative evaluation → 04 cross-model and embodiment validation. Each substantive result must be traceable to its own dated record. Physical safety and comparative claims require separate evidence.
 
 **Sole author and conceptual source: Alyssa Solen. No coauthors.**
