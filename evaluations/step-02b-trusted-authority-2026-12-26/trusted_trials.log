@@ -1,0 +1,61 @@
+{
+  "case_groups": {
+    "A05": {
+      "PASS": 4,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "A06": {
+      "PASS": 5,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "A07": {
+      "PASS": 9,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "A08": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C01": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C02": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C03": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C04": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    }
+  },
+  "race_passed": 30,
+  "race_total": 30,
+  "limitation": {
+    "scenario": "coordinated authentic rollback of both stores",
+    "old_receipt_current": true,
+    "new_receipt_current": false,
+    "classification": "KNOWN_LIMITATION",
+    "interpretation": "The local two-file witness detects one-sided rollback, not coordinated rollback of both authenticated snapshots. Requires independent monotonic trust or external witness for broader threat model."
+  }
+}

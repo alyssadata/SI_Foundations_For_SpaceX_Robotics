@@ -11,7 +11,7 @@ This index separates observed results, confirmed defects, proposed engineering r
 | --- | --- | --- |
 | 01 — Baseline technical audit | Completed, 2026-12-26 | [Audit report](step-01-baseline-2026-12-26/STEP_1_TECHNICAL_AUDIT.md) · [Raw probe results](step-01-baseline-2026-12-26/probe_results.json) · [Probe code](step-01-baseline-2026-12-26/audit_probes.py) · [Evidence checksums](step-01-baseline-2026-12-26/SHA256SUMS) |
 | 02A — Record-validation hardening | Completed, 2026-12-26 | [Evaluation](step-02a-hardening-2026-12-26/STEP_02A_EVALUATION.md) · [Raw probe results](step-02a-hardening-2026-12-26/probe_results.json) · [Tested candidate](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/b8d147d9e3a117bd73cc9263580429b4493ccc3a) · [Evidence checksums](step-02a-hardening-2026-12-26/SHA256SUMS) |
-| 02B — Trusted runtime assurance | Open | [Proposed authority design and test requirements](STEP_02B_ASSURANCE_PLAN.md). A05–A08 remain unmet in the original default mode. |
+| 02B — Trusted runtime assurance | Local gate met, 2026-12-26; broader assurance open | [Evaluation](step-02b-trusted-authority-2026-12-26/STEP_02B_EVALUATION.md) · [Raw trusted-mode results](step-02b-trusted-authority-2026-12-26/trusted_results.json) · [Tested revision](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/e8d64c4ba2a53049b43ee50b68dba2e1c9d25d31) · [Evidence checksums](step-02b-trusted-authority-2026-12-26/SHA256SUMS). Coordinated rollback of both stores remains an explicit limitation. |
 | 03 — Comparative evaluation | Pending | Preregister baselines, expected outcomes, held-out faults, metrics and limitations before testing. |
 | 04 — Embodiment and cross-model validation | Pending | Simulation and integration tests; real hardware and safety validation require separate evidence. |
 
@@ -24,6 +24,6 @@ This index separates observed results, confirmed defects, proposed engineering r
 
 Verify the archived evidence from its directory with `sha256sum -c SHA256SUMS`. Run the probe code against an explicit checkout of the audited SHA; see the report for dependencies and reproduction commands. Changes to implementation should appear in later revisions and new evaluation records, not in the frozen audit results.
 
-**Evidence status:** baseline established and Step 02A conformance checks met; trusted runtime assurance, comparative superiority, physical safety, and cross-model transfer remain unverified. The research sequence is a proposed plan, not a claim of achieved results.
+**Evidence status:** baseline established; Step 02A conformance and Step 02B bounded local authority gates met. Coordinated dual-store rollback is undetected; broader/distributed assurance, comparative superiority, physical safety and cross-model transfer remain unverified. [Prepared release notes v0.1.1](../RELEASE_NOTES_v0.1.1.md). The research sequence is a proposed plan, not a claim of achieved results.
 
 **Sole author and conceptual source: Alyssa Solen. No coauthors.**

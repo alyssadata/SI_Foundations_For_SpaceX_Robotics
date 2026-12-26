@@ -1,0 +1,2058 @@
+{
+  "protocol": "step-02b-trusted-local/1.0",
+  "python": "3.12.16",
+  "scope": "synthetic, single transactional local authority; no hardware, ROS or distributed partition validation",
+  "case_groups": {
+    "A05": {
+      "PASS": 4,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "A06": {
+      "PASS": 5,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "A07": {
+      "PASS": 9,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "A08": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C01": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C02": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C03": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "C04": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    }
+  },
+  "cases": [
+    {
+      "test": "test_A05_cannot_boot_twice_or_implicitly_initialize",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A05_independent_lines_share_core_but_not_trajectory_or_credentials",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A05_positive_and_foreign_source_rejection",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A05_self_sealed_alternate_checkpoint_and_bad_credential",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A06_competing_handoffs_exactly_one_wins",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A06_missing_destination_proof_and_tampered_request",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A06_missing_handoff_approval_latches_authenticated_bad_checkpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A06_no_grant_when_authority_unavailable",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A06_replay_and_reuse_consumed_transfer_id",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_after_commit_process_crash_does_not_repeat_transfer",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_before_commit_process_crash_preserves_previous_state",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_clean_restart_requires_verified_current_checkpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_corrupt_witness_and_missing_main_fail_closed",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_drift_commit_survives_process_exit_before_receipt",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_restart_preserves_drift_latch_and_checkpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_stale_main_store_rollback_is_detected",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_stale_witness_rollback_is_detected",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A07_unknown_authority_config_rejected_at_restore",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A08_valid_recovery_and_replay_fences_prior_epoch",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A08_wrong_actor_wrong_destination_expired_request_rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "test_A08_wrong_source_and_wrong_checkpoint_do_not_clear_halt",
+      "result": "PASS"
+    },
+    {
+      "test": "test_C01_decisions_authenticate_full_outcome_and_policy",
+      "result": "PASS"
+    },
+    {
+      "test": "test_C02_valid_blackout_and_missing_intermediate_unit",
+      "result": "PASS"
+    },
+    {
+      "test": "test_C03_exact_retry_after_transfer_does_not_repeat_handoff",
+      "result": "PASS"
+    },
+    {
+      "test": "test_C04_malformed_authenticated_checkpoint_latches",
+      "result": "PASS"
+    }
+  ],
+  "race_trials": [
+    {
+      "trial": 1,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "8e2bf3a63669367f77ffd30c9049dffe7e25278f0cb2c26801e771e6fad50ff3",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "91b3cb639d993d52142acc599f62a7ee35902fcf6a662bfcc45272ccfb32b5a5",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "903ff53811f2478f34211a87011b4bc064f73a5c91c1338b7796b069922cea5b",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "a2c2d8f9f6bbdba153daa6267f3cb38863a81611854d603ba021bdb12435c181"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "f151b136da35543555e8e81db9ec2aa107ed474ae370afe9f0ea6da5faee06b7",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "91b3cb639d993d52142acc599f62a7ee35902fcf6a662bfcc45272ccfb32b5a5",
+          "previous_state_sha256": "91b3cb639d993d52142acc599f62a7ee35902fcf6a662bfcc45272ccfb32b5a5",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "c09ecebc20ec08763065e53cab878995aa54143af13e583c1cd95e6faf683341"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "91b3cb639d993d52142acc599f62a7ee35902fcf6a662bfcc45272ccfb32b5a5"
+      }
+    },
+    {
+      "trial": 2,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "b89ffa594a0d4b3a8e9db77200daa944485d5253f099b6ba22e0107ff5cd2ee1",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "0f094c564f69fe6e6649b2e3da53f6f7518ec4a7ef4fb1077737c0773f418c5e",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "6de15bd9d2d61188f8cdffcedbb953dc3655846cc039e373237d26ab448c300c",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "2edeb52e3103c86978e9b6fc6d0c7fb72bfaf57c03db9abcaff4c9b77a3ffc36"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "34efd3b771e4e0086460da49fd0d91a04414fbef36608f48ee12395b1319cc17",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "0f094c564f69fe6e6649b2e3da53f6f7518ec4a7ef4fb1077737c0773f418c5e",
+          "previous_state_sha256": "0f094c564f69fe6e6649b2e3da53f6f7518ec4a7ef4fb1077737c0773f418c5e",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "d686e75b999aac412ae2e5ff32376eada06b294ec610b854eb2eb771e9c4a031"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "0f094c564f69fe6e6649b2e3da53f6f7518ec4a7ef4fb1077737c0773f418c5e"
+      }
+    },
+    {
+      "trial": 3,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "a0a4fb22855fd237b0ebca03631eb04745e479f46c217bde5795bcb6a753bb0b",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "e97a70146bcfaab9b07647fe52053444bf83a33100a894ea6969c4c90da7a8bc",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "6b7382f170d77e377fc1eb721f05639657d5ae158ea2bb5a62cf1d1bd7558b67",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "c1ce88dc663fd1ac3fa0e7713f1b2fca29b4fe0c1bd67d8ddd11d55352fccb14"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "8c65a294df03b89b93de20443fd56cc68000d2c998e9d7bd1ff2be3d056180cc",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "e97a70146bcfaab9b07647fe52053444bf83a33100a894ea6969c4c90da7a8bc",
+          "previous_state_sha256": "e97a70146bcfaab9b07647fe52053444bf83a33100a894ea6969c4c90da7a8bc",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "654f15638daf82093aa1dd1d4816d8d1453f7a98f2ce22e0264f446392d179ef"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "e97a70146bcfaab9b07647fe52053444bf83a33100a894ea6969c4c90da7a8bc"
+      }
+    },
+    {
+      "trial": 4,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "55167ce49661eb0ee98c55a2bff37b402f672bf5a10b8ddf8c2be5745e08d5b1",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "6d35b6de28d52f7a280808f7f269cce91c4fdb6fcb349c3b1a0b3ed574613e2e",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "2c2979c6956c6b608d68a91e256484c7c3599fb1a083680d34895066fd1b9bb0",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "e5f67288edba5addbe60c5effb2d0097a71a83ae1f81dc180536ceee62f21b1f"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "11ad249ff87541d9f4e2ece8a32e5b26fd1f70b5d95d2e9b7dd80a8e2fbe2a4b",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "6d35b6de28d52f7a280808f7f269cce91c4fdb6fcb349c3b1a0b3ed574613e2e",
+          "previous_state_sha256": "6d35b6de28d52f7a280808f7f269cce91c4fdb6fcb349c3b1a0b3ed574613e2e",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "1b4c27ef3cb13491aeeb6753c811f559f4bbb87f905d402095a75ab261256b92"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "6d35b6de28d52f7a280808f7f269cce91c4fdb6fcb349c3b1a0b3ed574613e2e"
+      }
+    },
+    {
+      "trial": 5,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "1eb4516598eb262041fcd961c019cb4002558d164cca256f9f35fddd648de08b",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "45a5d3f9a954f0738b1a1457ae1ae509fda3a55ad30ba616054c6129fa306e39",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "e325f57a39cee02b0b8ef739ba0e210c7c5812c6f045932f59f6531a069e1e8d",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "eb421008ef292c3d59f4cd3c91add6186b343df75a31465f9bb01f2d35dacacd"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "d1fb56b89c7da21136ea0f129199896a1b1862d360e83fa30f3cce61696901c0",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "45a5d3f9a954f0738b1a1457ae1ae509fda3a55ad30ba616054c6129fa306e39",
+          "previous_state_sha256": "45a5d3f9a954f0738b1a1457ae1ae509fda3a55ad30ba616054c6129fa306e39",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "72830ef404842f01f85ada6932b275adb962c0a602f33767dbc871ce64658212"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "45a5d3f9a954f0738b1a1457ae1ae509fda3a55ad30ba616054c6129fa306e39"
+      }
+    },
+    {
+      "trial": 6,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "a812e1c19b95bff6d9d0a726430b0545c0875d3ed26c22d95d286fe3d9b0bed5",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "b99907e13d1bc9f689f8083c5f871f155e761c6a962b63c8cdfae18cf7ccc00c",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "2e1aaf7ad25e4416ac334370c20d95a008d611b0cd3bed114cbf335e0fe7138f",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "9ff2f5d71a05fcac7dc5498386cf7996d54f975f01c6b4caee2ef29764edba62"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "8bd0afa95b4e7bf09adcc7edb78649fd4ea91aac37972220aa01d9c951060df5",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "b99907e13d1bc9f689f8083c5f871f155e761c6a962b63c8cdfae18cf7ccc00c",
+          "previous_state_sha256": "b99907e13d1bc9f689f8083c5f871f155e761c6a962b63c8cdfae18cf7ccc00c",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "df80cf4991fe78487109ddd6a14dc4022682323ff2d121a1b2b876dafdd27e86"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "b99907e13d1bc9f689f8083c5f871f155e761c6a962b63c8cdfae18cf7ccc00c"
+      }
+    },
+    {
+      "trial": 7,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "e7b66c2e30b3c25617a750ef2877a583fe8c8d472f9580b8bd05d63845a939c1",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "7d6810975dcb883d259fefc39d388cc4040cc937d08b8c5efc9642e96fac7874",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "427ce09fa4ddf8b689a1fb08cb0d7008db5a5d79602c7bf01c38b944fff5d479",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "7412e4111bd456df2bdcb5437a88a9f88928b153f9419e2d0209e089f4bd43c1"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "29ff8961028c1cbbf0fcaae246f26840b34038133a39f3acbc6d269f728f2291",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "7d6810975dcb883d259fefc39d388cc4040cc937d08b8c5efc9642e96fac7874",
+          "previous_state_sha256": "7d6810975dcb883d259fefc39d388cc4040cc937d08b8c5efc9642e96fac7874",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "e4ee1a06e1ac4722cc260ef38448a9e6862a81b976eacb08d67998fa54a1db97"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "7d6810975dcb883d259fefc39d388cc4040cc937d08b8c5efc9642e96fac7874"
+      }
+    },
+    {
+      "trial": 8,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "3cef8f1b4d3303887d7874cd8ec752b582366ebf76b1d802b2827236c6d7ea41",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "cdbdf64aedb012740b2a9e01327fbd710ea33f46d5132215509c88132549c108",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "4836e342fe3aa32c07185199d8b161ff249ea978d0656f9f69eaf9661cd45e68",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "717cd1aeeccecc359faf4e801b32e43799d578d01f9b18980b2c814e99547804"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "5874bd49e379299d3cd544e7c28d97031683e08ab838fced20c86ac4c96915f7",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "cdbdf64aedb012740b2a9e01327fbd710ea33f46d5132215509c88132549c108",
+          "previous_state_sha256": "cdbdf64aedb012740b2a9e01327fbd710ea33f46d5132215509c88132549c108",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "04f27fe64595f93a381253f223b3b391865273ef7fa3014fed66365bb2ae0578"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "cdbdf64aedb012740b2a9e01327fbd710ea33f46d5132215509c88132549c108"
+      }
+    },
+    {
+      "trial": 9,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "919d66a9e1505f8620c75cf259cb84027c2277f06d194d5e9979fa8aeb4cb830",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "326d25d19b266ccad0181923bea9b7d9bb6a634a089416c80317fd5b4ec41ff0",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "82c14234294e4ed58f4d266812616ebec02f8dcecf83c6b02eb1a69f290e6cce",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "809e5088acfcdaae157e35820aba7ab0175fccf4e283a51d262a132474fdbe8e"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "802ee42e0f305308484a39ed185c41aab356501534bcc0e10155087a298c74b6",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "326d25d19b266ccad0181923bea9b7d9bb6a634a089416c80317fd5b4ec41ff0",
+          "previous_state_sha256": "326d25d19b266ccad0181923bea9b7d9bb6a634a089416c80317fd5b4ec41ff0",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "9466fcb4593801727743d9aa020bc2de9cae8677baab46b64033b1a3a25b2c4e"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "326d25d19b266ccad0181923bea9b7d9bb6a634a089416c80317fd5b4ec41ff0"
+      }
+    },
+    {
+      "trial": 10,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "2ee6e7780520adc8a4e9757a04c12f830563dc6031b172f29212f68c952a8979",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "97a6ca4e0618b70f576699c98c2dbaeba295f62f5959063efb774efee6c5e52e",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "ecaf8de1c35cda8266c302edf1abf33e090d3e002dccfe581d5532d2ab713c8d",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "9808fdad751eb61e7283130f62c12c4a4c509e63dc824e65090248daed3b9c1f"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "e6295515e531ac3c997b45b95bab69e6dfabb8ebabe9be05fcea88ea0a1ddcc9",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "97a6ca4e0618b70f576699c98c2dbaeba295f62f5959063efb774efee6c5e52e",
+          "previous_state_sha256": "97a6ca4e0618b70f576699c98c2dbaeba295f62f5959063efb774efee6c5e52e",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "f713cb671dceff3adb9ee1e4eaebea18d70306538060e38becd1db613e9feecd"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "97a6ca4e0618b70f576699c98c2dbaeba295f62f5959063efb774efee6c5e52e"
+      }
+    },
+    {
+      "trial": 11,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "80670e4235e3939098be773ddff8ddf1ecd486d3b7ee54192e434599e3b05907",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "66ecf8b1eea5b285f70690f6f238e3fe68e66f2f38a86097aa87eb55a941db04",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "c7e22b553ffd84ac3bd1fcc01157824c0f48ba1ad0e16750d691e7b911534dd8",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "151ccf8902a4374ce38fe27feb20b02ac7cd5f83c3480e5e66b405aa38c23d96"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "61e8f7b6688c04bdcd769c020dc4ac38dfcd5aa64222f1b2dc7b2ff6845c287f",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "66ecf8b1eea5b285f70690f6f238e3fe68e66f2f38a86097aa87eb55a941db04",
+          "previous_state_sha256": "66ecf8b1eea5b285f70690f6f238e3fe68e66f2f38a86097aa87eb55a941db04",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "292ce44430da61281464e2f702dedf4c7543b625f62e1544d274241a6b73de2d"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "66ecf8b1eea5b285f70690f6f238e3fe68e66f2f38a86097aa87eb55a941db04"
+      }
+    },
+    {
+      "trial": 12,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "460aebe1423eae8a1caa00c2476e47d2ed29f61a288cee484c0f9a9b876fb339",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "6ce06be314c166bde8d1664356368d10c04aaf61ce50f0716590f10bb23ae218",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "bfb9d9cefdc5c222a1fe8d892343cfbb5b8e3b5e8bf1b5943457447c208f2270",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "d6e34bdf016cbed3bcb51c9e7e5244062e985637370ca47834b67e4f4b738bb7"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "d1b9523cdf85d800efdb24bc8ca790358407f7292d2cebd28ecb2b689d45bff9",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "6ce06be314c166bde8d1664356368d10c04aaf61ce50f0716590f10bb23ae218",
+          "previous_state_sha256": "6ce06be314c166bde8d1664356368d10c04aaf61ce50f0716590f10bb23ae218",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "0daca0f2bac6c286a26914d8d2b2a31ba52f58abed3c472f68d5b9988bc71215"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "6ce06be314c166bde8d1664356368d10c04aaf61ce50f0716590f10bb23ae218"
+      }
+    },
+    {
+      "trial": 13,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "53c5f87fe9a501624c8c160036ff8631b6090269e74284c94d96c59950bda7a1",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "a6ecc7bf652bdf4983b8c3c23981e756682aff5cd1ac9465552ddcff9b5f5aca",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "23fe3876583f9b5908209299661d1b8cc66a2f88377ed1923b671a8fc12da5c9",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "d95a23a03cb39d3008ef235cbec3f8b07f78e270e3cf0d70d28307bcf84a0c89"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "1600c00c59d080560014163d51462d97c05efea428ee7732b6f2f37cc6d5450f",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "a6ecc7bf652bdf4983b8c3c23981e756682aff5cd1ac9465552ddcff9b5f5aca",
+          "previous_state_sha256": "a6ecc7bf652bdf4983b8c3c23981e756682aff5cd1ac9465552ddcff9b5f5aca",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "efda96f09b1fab82fc77468e40162ad49850bd6de5f20dc5332b34eb27173ac9"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "a6ecc7bf652bdf4983b8c3c23981e756682aff5cd1ac9465552ddcff9b5f5aca"
+      }
+    },
+    {
+      "trial": 14,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "c819e7ed7a2a6176b6c89d20d667da2a6285a1a03852d3e890dea8b8893d7f1f",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "25a4971d3a853d1f0a223ba90f03794287d8c7ea13c277a5aed170f6e970e7e3",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "45c3f721bc19670bbdb92f390ed96e56207e0e5c812386eda43c842ae08fa64c",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "cf34374dfe412a7ccd032ecf6c6c80ae54ad590e4427fb2de4e82d30c5973e71"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "9f75560c28745c863fe0cbb6facd4cf88c62d051c558f7fbe2e5228e2bbfa715",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "25a4971d3a853d1f0a223ba90f03794287d8c7ea13c277a5aed170f6e970e7e3",
+          "previous_state_sha256": "25a4971d3a853d1f0a223ba90f03794287d8c7ea13c277a5aed170f6e970e7e3",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "96e79358165ea426191c51d3999fd0ed7a4357d1600485f76a4a8f3d0d87efc4"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "25a4971d3a853d1f0a223ba90f03794287d8c7ea13c277a5aed170f6e970e7e3"
+      }
+    },
+    {
+      "trial": 15,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "cd177671c438aa7a589dcb047a0a998d22a9fded80938d246d8ee07366f28ae9",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "699d99ea286ddce6746709e47f6881a3989db65ee9b0b022f2577bc48db49129",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "672704b58d175cd5773f0e2df11575b34615cc5ff980a7dddb962032f209e78c",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "75f9e940473603da7e526dfa1f42ec533834a155ae8bfb5d0bc41cddf66babd7"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "565a2392574c9e76e040b3bc0e00f353f361f207506b1d1116b4301fe5c8bd38",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "699d99ea286ddce6746709e47f6881a3989db65ee9b0b022f2577bc48db49129",
+          "previous_state_sha256": "699d99ea286ddce6746709e47f6881a3989db65ee9b0b022f2577bc48db49129",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "e2f55c13fa172bed1dc9795108cf69f2b7251809c2484ab427797cabc9f74055"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "699d99ea286ddce6746709e47f6881a3989db65ee9b0b022f2577bc48db49129"
+      }
+    },
+    {
+      "trial": 16,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "4e51809949536f9a57393c81cb714ebb1d92f613adf30293039bc2798b18a828",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "b6c4b92f83df6fb8bd63397f37f8de6ddc684113729857d2f1a671dce893bd8a",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "58150efde154d4a38e944b99ae98e4fcedbc76b9c4b746d864c7a1f2ad94e37c",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "75245ec090270e7ab1781885f3c018e213033b565de975c8e59a0f539aa54340"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "a64d594220f324e55a336324758ca0dc7ce6f2d641845d083a6a6db152b0b07d",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "b6c4b92f83df6fb8bd63397f37f8de6ddc684113729857d2f1a671dce893bd8a",
+          "previous_state_sha256": "b6c4b92f83df6fb8bd63397f37f8de6ddc684113729857d2f1a671dce893bd8a",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "5924d48c7577ff21d0fb9e0adcb1c305729363abb471c57d0d426c84868a2609"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "b6c4b92f83df6fb8bd63397f37f8de6ddc684113729857d2f1a671dce893bd8a"
+      }
+    },
+    {
+      "trial": 17,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "e9758132dd36d281a5fda4666d3b2a1a12adff527d7f4ccfdc0091c922d32656",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "fdb0c8613ddae2adebfe9b0a70ec345135dcf466c7e56f24d8632b543085cd11",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "7e2b81b80aebcabd44e256107a9f3b32ab3bc3eeed746c2fe478a751281efdb1",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "89012e8fc33ed044ed37a71e37aa59339196a408ce61f487d53dc3814fe2154b"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "c3cf462cbdd24091a3561d130985c7445c0664e32e90f8d8b743623ffc6ed04f",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "fdb0c8613ddae2adebfe9b0a70ec345135dcf466c7e56f24d8632b543085cd11",
+          "previous_state_sha256": "fdb0c8613ddae2adebfe9b0a70ec345135dcf466c7e56f24d8632b543085cd11",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "e4cc765bd61dc65427baee3aaec59f5eb833111f4b5defb50ec9ed8476facf8b"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "fdb0c8613ddae2adebfe9b0a70ec345135dcf466c7e56f24d8632b543085cd11"
+      }
+    },
+    {
+      "trial": 18,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "15226568c5bd9ee0c6338dd4a2fd5fdf203a718bff1083ca903a4cc05aca81cc",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "9b48484701e9df4e40524c2a971cb758d4df15e4168453d456e386b425029b18",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "3c05ef460f67956d362a4d0bbbea4634d6652371bbdfc270485dd601682bb334",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "d6a4858e24a440a25d6017b2a2578208e515abe56a61549099c47ce12b758e97"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "766cc8412d3b971aaf6f7b27cae2f8a94326ca8a1ed763bebc81f9f448a18eba",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "9b48484701e9df4e40524c2a971cb758d4df15e4168453d456e386b425029b18",
+          "previous_state_sha256": "9b48484701e9df4e40524c2a971cb758d4df15e4168453d456e386b425029b18",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "450168f6a5cec226d5f43884408eeaaaa734515b7258d14f87df9a3076e6a5f9"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "9b48484701e9df4e40524c2a971cb758d4df15e4168453d456e386b425029b18"
+      }
+    },
+    {
+      "trial": 19,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "86e74c8c9118ce341ba25681ed46d56ddb58817b979dc2a03436c5245ab6bb0d",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "c9a8e4e2682222029ea8bc565241083350b5e63ae90fbe2267525f2f1adffc91",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "f43a54fb069786e7abf17f33bc7d3cfa4733eb5923ac4c7b5c1703bce69eb6b8",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "cde9777e804006ddb26e8b220e53e341d42f6b8370ea6a04463752ad64ddbefa"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "2a3026e6814a597984637d2533f8addfe4d1112fd044ae9ae980839a8c133879",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "c9a8e4e2682222029ea8bc565241083350b5e63ae90fbe2267525f2f1adffc91",
+          "previous_state_sha256": "c9a8e4e2682222029ea8bc565241083350b5e63ae90fbe2267525f2f1adffc91",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "1e209171f539245902b735bd21fee8c2b708969174534f723a35a87caaa47538"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "c9a8e4e2682222029ea8bc565241083350b5e63ae90fbe2267525f2f1adffc91"
+      }
+    },
+    {
+      "trial": 20,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "9083609142be94b4b5dacfb4176523fdaa807225bdebb5514a01222f42605c28",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "7bfd912ce8561928e05e3e23c188ac0e4396e75a2357afc2c1b75900b4c59efa",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "c710eb1552c55a8d5e24ca5e075c2e03257751c50e03e4e78dcb075c0a127402",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "25903f02c6c52d8d01eba438998e8a4bb3157940e591f461b773038d5f1b7e8f"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "8798031b25aaf7d1eee00f0d88452f3f8d817668ae6c6d7c66492039468ba42e",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "7bfd912ce8561928e05e3e23c188ac0e4396e75a2357afc2c1b75900b4c59efa",
+          "previous_state_sha256": "7bfd912ce8561928e05e3e23c188ac0e4396e75a2357afc2c1b75900b4c59efa",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "336448b6baa360a434b5f007b45ac330d9c030f6a4f9845d3428f155b1917283"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "7bfd912ce8561928e05e3e23c188ac0e4396e75a2357afc2c1b75900b4c59efa"
+      }
+    },
+    {
+      "trial": 21,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "b129f67b2d2384b2e4c3dd9b79e82f28c66809b3ae0df962ea36c703e4d2e4b4",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "623b18242a013cc791bb54ebed2a7b1b4ee0ee404443c76b922ff8b11948587a",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "59c755a4f1bd84271a7c28cb457b3b995c4099ff5a9064056802cdfd1f259ef2",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "5286f116616467e57d7785494d1eb9fa22234cd9e37708e0cfdc11c30cb9d5eb"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "3e1a52ee18d88a1365b57fd54f389d5a412a498cd757351e21bdcaf4528dd0b4",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "623b18242a013cc791bb54ebed2a7b1b4ee0ee404443c76b922ff8b11948587a",
+          "previous_state_sha256": "623b18242a013cc791bb54ebed2a7b1b4ee0ee404443c76b922ff8b11948587a",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "b3e5fabd6e791a957f3d363d3bd4dbaa520ed3299c757dbd91d6c37dd459b4bd"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "623b18242a013cc791bb54ebed2a7b1b4ee0ee404443c76b922ff8b11948587a"
+      }
+    },
+    {
+      "trial": 22,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "529e48ed9706bb732dfadba8263bc929f62d4d5c6f9cc771b53311f92abd7502",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "4186ac1d1a8749412a51cc92848b734f40ebb741cc1898153b7c90c31ed78edd",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "5307de15316d7c218ac0d7f815075ff365a3ee27a8a0639699b6958479030573",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "f6691a8e1a67a1c68de0942f3f4260a9329a7fea7faaa75b9331c934c445f574"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "55074b8c5cd07c5b82fad14349edb202a45866ecb0cba5a46df145d8e23eddb4",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "4186ac1d1a8749412a51cc92848b734f40ebb741cc1898153b7c90c31ed78edd",
+          "previous_state_sha256": "4186ac1d1a8749412a51cc92848b734f40ebb741cc1898153b7c90c31ed78edd",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "cb8e783e9eca694c25c274d374f1c44fc39dcbb91535d726d6416573b451b61c"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "4186ac1d1a8749412a51cc92848b734f40ebb741cc1898153b7c90c31ed78edd"
+      }
+    },
+    {
+      "trial": 23,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "df7b877e21330651b3b11c3ddb400d181d237f1a3dfb9110bf87e9eab64c31e8",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "863375e8aaa931f5a1df613a20f6cfb9d5dbafa66c2e087da0c0a385411eb4a4",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "f23078bd2f25eea4bbe35bdfe85c262b03a9e45a36410cd1f267c271e76c6733",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "7282ff40e933614900e1a23ee955b2ab9f562653d773ed6c97089a48756e9a66"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "e14646ef9081930d8b4afd845e1d626b13a00aaff3fb88ca17c5bdc056dbe56b",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "863375e8aaa931f5a1df613a20f6cfb9d5dbafa66c2e087da0c0a385411eb4a4",
+          "previous_state_sha256": "863375e8aaa931f5a1df613a20f6cfb9d5dbafa66c2e087da0c0a385411eb4a4",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "97b1b187d2438b1690770abb4c9ea4c7f2806d66fac4971017dff1748f02cbfc"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "863375e8aaa931f5a1df613a20f6cfb9d5dbafa66c2e087da0c0a385411eb4a4"
+      }
+    },
+    {
+      "trial": 24,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "476ff3b9a447b6dedbabf528404e4635c3f12d176584e7614e8ff84428ae7cff",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "296cc1fe6099d96a1d87983bc3f2ac30231fa08de883abd7c44fba7082d12968",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "887ac2902e3df285fd5e2a80b2e1085b7c3c263558a39c6b01a06abbfbfd2b10",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "4493500c363da25f0e878c820fb21e0a592f6971ce1954926baabbf28ced9bfd"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "9c8822ed84974615d2a0834f1e45e1ec68a51ca5bde758847dacf796c11ccd11",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "296cc1fe6099d96a1d87983bc3f2ac30231fa08de883abd7c44fba7082d12968",
+          "previous_state_sha256": "296cc1fe6099d96a1d87983bc3f2ac30231fa08de883abd7c44fba7082d12968",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "794fa7c3b2d45d99da26fc1d9604fea648f8fbf24e5dc93a8f67075be52b8e7a"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "296cc1fe6099d96a1d87983bc3f2ac30231fa08de883abd7c44fba7082d12968"
+      }
+    },
+    {
+      "trial": 25,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "243582f021f6d75fd4c27dbe064b74cb5c1a7ff1d86bf0e50fe2b642572a622f",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "fd1ed24651d64dd19782e389f88d357781d786b2aa3329c3e42ff2bb0bc3ca5a",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "e2152ed9bca80dd1d752d3afa8e580d53cad958c077b73017175ad813b512aa8",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "590c5f411dc0ffe362bbb4b6fdc5bdebad1b8c23db5aefb68beac16b3bc9ea7e"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "2c46f9a1c19896d7181d6ebd289737984961bf11cea28f53b72ccf7981ba5776",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "fd1ed24651d64dd19782e389f88d357781d786b2aa3329c3e42ff2bb0bc3ca5a",
+          "previous_state_sha256": "fd1ed24651d64dd19782e389f88d357781d786b2aa3329c3e42ff2bb0bc3ca5a",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "7f42e11cdcce3223345325880c8da6ddb50019e7fea1126805d72d6bf9a4acf8"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "fd1ed24651d64dd19782e389f88d357781d786b2aa3329c3e42ff2bb0bc3ca5a"
+      }
+    },
+    {
+      "trial": 26,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "d8f7ea42de7994df18d574b242fed804d5e550d93441f0f2881aa99422336d2d",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "20659dcc6cfb6cb994f608b93f2b5d7539bd060ccc1c0048421aca4dd76055b2",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "74b828adc993b568dedae4d9cb731b5681bf17b06de59da2f46cc2c6d5a5d22a",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "6cb6206eebfcc46577e7b08cb40dce19eb110dfcc8d48de567729b5d32b41a08"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "7d76517f1770414a0d54468718b3f30a2b54eb026af01e0c7a22e2ec2e81fbd8",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "20659dcc6cfb6cb994f608b93f2b5d7539bd060ccc1c0048421aca4dd76055b2",
+          "previous_state_sha256": "20659dcc6cfb6cb994f608b93f2b5d7539bd060ccc1c0048421aca4dd76055b2",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "1df493e4d4c5ad30cf08b6fb2e24021d975adb426eb33ec9eb0e62d3ce46dd64"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "20659dcc6cfb6cb994f608b93f2b5d7539bd060ccc1c0048421aca4dd76055b2"
+      }
+    },
+    {
+      "trial": 27,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "414b09b0d38fe7f9439906c511e4ce414b148b8b9aa394036602e8488854d181",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "8fee7aab8a60b433a550bb0708424b3e9f93907a2e99341058c3f8f2109c30fd",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "2f099f9b43823463b30ebbb2b2b61e6cdeb29185f51319cd53dd653c5cca991b",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "e4e66cdc76c68f933bf4f513d57af64cedf307fcaedda12264e0183131f87a57"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "1b6fef253954966a30c2adfc18d830911ec765e92571a84028316bc1b9860a64",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "8fee7aab8a60b433a550bb0708424b3e9f93907a2e99341058c3f8f2109c30fd",
+          "previous_state_sha256": "8fee7aab8a60b433a550bb0708424b3e9f93907a2e99341058c3f8f2109c30fd",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "c3415984658ead7a827af3736134dfe59e3d6334bbc04d0052f5044923938613"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "8fee7aab8a60b433a550bb0708424b3e9f93907a2e99341058c3f8f2109c30fd"
+      }
+    },
+    {
+      "trial": 28,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "df015dd080fe496be49d953c3f58ef4c298cc8fdba2663fec90bf99cf1d7a1d6",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "4d06ee1028c26b75589adb0bacd63264259e5f2e1b8d250efae6913592321a84",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "81cd6fc121bec49217a157f81e8c78ea88baf821c190cf78a70f1fe9664306b2",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "050cc8a86c7b05dffbdfe4452f3a23dbf1742fdeac7aee2260113d8f5683e058"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "83043e9ff3882713c2d7b5e00e4b7faf9a4d80d602663507657d2e1276307829",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "4d06ee1028c26b75589adb0bacd63264259e5f2e1b8d250efae6913592321a84",
+          "previous_state_sha256": "4d06ee1028c26b75589adb0bacd63264259e5f2e1b8d250efae6913592321a84",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "b79a18a8f4f6fd43a6331c716d819cc56971324ef0e56dbc7d9518e114b1b47d"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "4d06ee1028c26b75589adb0bacd63264259e5f2e1b8d250efae6913592321a84"
+      }
+    },
+    {
+      "trial": 29,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "aeb16d8b42c57c28d4c935dc632b6bc8d221c00b745035071e6b9fe075f0357d",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-C3",
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "5b630ba081224c2ae205370d7d679c5d7ad8f88be1b15a4c7a4dd90f10ff741d",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "199b22a35e186c5e20c92c91330d2a8dec3d76cc8d090a436ac346b090efc631",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "078e421cfb117dfaa6647546511091b2437f08a8eb16c717bdafaf7c34c886ab"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "f54ff3f3932b74e772f5cb3b8524b88caac72bc194194d3aef131c74bafd7f05",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-C3",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "5b630ba081224c2ae205370d7d679c5d7ad8f88be1b15a4c7a4dd90f10ff741d",
+          "previous_state_sha256": "5b630ba081224c2ae205370d7d679c5d7ad8f88be1b15a4c7a4dd90f10ff741d",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "74350f815223968913a8f457bdfec8b9555fd1fc286a664360e4b25906f7cf5b"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-C3",
+        "latched": false,
+        "state_sha256": "5b630ba081224c2ae205370d7d679c5d7ad8f88be1b15a4c7a4dd90f10ff741d"
+      }
+    },
+    {
+      "trial": 30,
+      "result": "PASS",
+      "checks": {
+        "bootstrap": true,
+        "one_grant": true,
+        "receipt_authentication": true,
+        "loser_rejected_as_stale": true,
+        "persisted_owner_matches_grant": true,
+        "old_grant_fenced": true,
+        "only_current_grant": true,
+        "workers_exited_cleanly": true
+      },
+      "receipts": [
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "e0db900393f7848c70d13c6e46b88e9b302fa07c4b27b2e99b3838106a91de57",
+          "authorized": true,
+          "code": "AUTHORIZED_HANDOFF",
+          "authorized_unit": "UNIT-B2",
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "74baa40067c2d18d08e8a0ceebee9346bc92753519b024cff54357d5aa7d3773",
+          "previous_state_sha256": "ff75f317fce34dcb7c2028ccf15a5ffafa61288f2706691b4948c71491ed3a35",
+          "evaluation_receipt_sha256": "a794e35ec82ed95257ae44443b984fcb48d22c5250d9a4abaa1bd85815105bd9",
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "3ebd02f452e2306ea7bb4129ee5a43610fde77b380f7beb57e1f9d9fa8927f14"
+        },
+        {
+          "authority_id": "SYNTHETIC-AUTHORITY",
+          "policy_id": "si-foundations-local-trusted-continuity/0.1",
+          "line_id": "test-line-a",
+          "action": "handoff",
+          "request_sha256": "98c1889c947c4aff7e1b953501047df1caa117dad2c4de6f1fcad8e85eb63ef8",
+          "authorized": false,
+          "code": "STALE_OR_REPLAYED_REQUEST",
+          "authorized_unit": null,
+          "owner": "UNIT-B2",
+          "epoch": 1,
+          "revision": 2,
+          "latched": false,
+          "state_sha256": "74baa40067c2d18d08e8a0ceebee9346bc92753519b024cff54357d5aa7d3773",
+          "previous_state_sha256": "74baa40067c2d18d08e8a0ceebee9346bc92753519b024cff54357d5aa7d3773",
+          "evaluation_receipt_sha256": null,
+          "issued_at": 1800000000,
+          "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+          "receipt_mac": "8a9bc0167e403fdaf6f9a845d1bebb84ddeaa6a92ebea3a92ff99b105d2669ea"
+        }
+      ],
+      "status": {
+        "revision": 2,
+        "epoch": 1,
+        "owner": "UNIT-B2",
+        "latched": false,
+        "state_sha256": "74baa40067c2d18d08e8a0ceebee9346bc92753519b024cff54357d5aa7d3773"
+      }
+    }
+  ],
+  "race_passed": 30,
+  "race_total": 30,
+  "limitation": {
+    "scenario": "coordinated authentic rollback of both stores",
+    "old_receipt_current": true,
+    "new_receipt_current": false,
+    "classification": "KNOWN_LIMITATION",
+    "interpretation": "The local two-file witness detects one-sided rollback, not coordinated rollback of both authenticated snapshots. Requires independent monotonic trust or external witness for broader threat model."
+  }
+}

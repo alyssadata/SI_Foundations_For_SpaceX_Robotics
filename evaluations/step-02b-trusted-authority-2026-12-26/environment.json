@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-26",
+  "tested_commit": "e8d64c4ba2a53049b43ee50b68dba2e1c9d25d31",
+  "tested_tree": "d946d18cfa45e66bf7f7322487cbb558f2d057fd",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "platform": "Linux x86_64",
+  "packages": {
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.6.3",
+    "attrs": "26.1.0"
+  },
+  "scope": "Local Python/SQLite, temporary synthetic state files and credentials, subprocess exits, no live ROS2/Docker or robot hardware"
+}
