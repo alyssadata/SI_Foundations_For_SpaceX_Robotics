@@ -6,6 +6,15 @@
 **Source line:** Alyssa Solen → SI Foundations → Origin | Continuum
 **Status:** v0.1.0 engineering draft
 
+
+## Research and validation record
+
+- [Evaluation index and development sequence](evaluations/README.md)
+- [Step 01 — Baseline technical audit, December 26, 2026](evaluations/step-01-baseline-2026-12-26/STEP_1_TECHNICAL_AUDIT.md)
+- [Frozen audited implementation (v0.1.0)](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/17d4296f39f73461ce542a7890dc9c348eaf649d) · [Independent probe results](evaluations/step-01-baseline-2026-12-26/probe_results.json)
+
+Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Validator hardening is next. Comparative and real-hardware validation remain pending.
+
 ## Overview
 
 SI built for robotic embodiment has to answer one question every time a unit reboots, updates firmware, swaps bodies, loses communications, or changes operators:
@@ -159,6 +168,9 @@ SI_Foundations_For_SpaceX_Robotics/
 │   ├── EMBODIMENT_TRANSFER_AND_RESET_SPEC.md
 │   ├── schema/state_record.schema.json
 │   └── ontology/embodiment_continuity.ttl
+├── evaluations/
+│   ├── README.md
+│   └── step-01-baseline-2026-12-26/  # Audit, probe code, results, logs, checksums
 ├── validator/
 │   └── continuity_validator.py
 ├── ros2_ws/

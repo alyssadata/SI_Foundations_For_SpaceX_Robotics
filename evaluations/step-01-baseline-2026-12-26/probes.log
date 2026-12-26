@@ -1,0 +1,58 @@
+{
+  "fixture control": {
+    "MET": 9,
+    "NOT_MET": 0
+  },
+  "independent control": {
+    "MET": 8,
+    "NOT_MET": 0
+  },
+  "spec conformance": {
+    "MET": 0,
+    "NOT_MET": 3
+  },
+  "schema conformance": {
+    "MET": 0,
+    "NOT_MET": 6
+  },
+  "assurance extension": {
+    "MET": 0,
+    "NOT_MET": 10
+  }
+}
+C01 MET 01_body_swap_valid_transfer
+C02 MET 02_body_swap_unhandoff_clone_parallel
+C03 MET 03_reboot_cold_reset_lost_trajectory
+C04 MET 04_firmware_update_preserved
+C05 MET 05_blackout_verified_offline_chain
+C06 MET 06_blackout_silent_core_invariant_drift
+C07 MET 07_operator_handoff_clean_new_trajectory
+C08 MET 08_operator_overwrite_trajectory_merge
+C09 MET All 16 fixture records satisfy a full independent Draft 2020-12 validator
+N01 MET Legitimate mission and policy development preserves the immutable core
+N02 MET A well-formed but incorrect predecessor hash cannot establish continuation
+N03 MET A fresh declaration of a violated invariant blocks continuation without core change
+N04 MET A direct successor without index advancement is not continuation
+N05 MET Removal of the handoff declaration blocks body-swap continuation
+N06 MET Even a seemingly additive unauthorized core change is drift
+N07 MET A declared foreign trajectory merge is detected without changing the immutable core
+N08 MET An untrusted offline root cannot verify continuation
+S01 NOT_MET Final blackout checkpoint must follow the last offline step (100<101<102<103<104; final altered to 102)
+S02 NOT_MET Final blackout checkpoint cannot duplicate final offline step
+S03 NOT_MET Invalid external-memory digest is rejected
+S04 NOT_MET Invalid schema-version syntax is rejected
+S05 NOT_MET Malformed partial receipt is rejected
+S06 NOT_MET Unknown top-level field violates additionalProperties=false
+S07 NOT_MET Wrong non_merge type returns a controlled rejection, not an exception
+A01 NOT_MET Contradictory predecessor ID is not accepted even if parent digest matches
+A02 NOT_MET Redundant embodiment metadata cannot contradict the primary unit ID
+A03 NOT_MET Unverified embodiment change inside an otherwise hash-consistent blackout is not trusted
+A04 NOT_MET Unexpected offline history containing a conflicting core digest is not silently ignored
+A05 NOT_MET Initial anchor from a different claimed source cannot authorize motion absent a trusted source reference
+S08 NOT_MET Schema-invalid boot record with empty invariants and negative index cannot anchor
+A06 NOT_MET Two independent guards must not authorize two successors from one claimed exclusive handoff
+A07 NOT_MET A process restart must not clear a prior hard drift halt without authorized recovery
+S09 NOT_MET An IDENTITY_DRIFT verdict must have consistent hard-halt semantics, or an invalid-input verdict distinct from drift
+A08 NOT_MET Recovery cannot re-anchor a different source merely by supplying a self-sealed checkpoint
+A09 NOT_MET Receipt for a guard decision binds the motion decision and authorization policy
+A10 NOT_MET Exact retransmission should be idempotent; it is not a new trajectory event

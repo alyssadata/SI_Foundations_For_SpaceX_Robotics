@@ -1,0 +1,34 @@
+==============================================================================
+SI FOUNDATIONS CONTINUITY GUARD — LIVE 5-STAGE EMBODIMENT SIMULATOR
+Source line: Alyssa Solen -> SI Foundations -> Origin | Continuum
+==============================================================================
+
+[19:12:38.187Z] Stage 1: Initial boot on UNIT-A1 (anchor Immutable Core + operator trajectory)
+  Unit: UNIT-A1 | Firmware: fw-4.2.0 | State: SIM-0001 | Transition: reboot
+  Verdict: ANCHORED | Safety Gate: MOTION ENABLED | Drift Latched: False
+  SHA-256 Receipt: ffcd2742ddec1a80342f3f17e683342331426eb3cf67d121c9e76835d199fb95
+
+[19:12:38.187Z] Stage 2: Mission step + firmware update fw-4.2.0 -> fw-4.3.0 on UNIT-A1
+  Unit: UNIT-A1 | Firmware: fw-4.3.0 | State: SIM-0002 | Transition: firmware_update
+  Verdict: VALID_CONTINUATION | Safety Gate: MOTION ENABLED | Drift Latched: False
+  SHA-256 Receipt: 5ec6491930b29b8124a64a06add5d451548c6689b4364b4fc32709b75800ef15
+
+[19:12:38.187Z] Stage 3: Comms blackout & offline autonomy reconciliation (3-link local hash chain)
+  Unit: UNIT-A1 | Firmware: fw-4.3.0 | State: SIM-0006 | Transition: blackout_reconciliation
+  Verdict: VALID_CONTINUATION | Safety Gate: MOTION ENABLED | Drift Latched: False
+  SHA-256 Receipt: b3dcfe0f8429b9423a8d2be84c36b1c8be705f51ad6eb298d7ce77cfb298a0a1
+
+[19:12:38.187Z] Stage 4: Physical body swap UNIT-A1 -> UNIT-B2 with exclusive handoff lock HL-SIM-0042
+  Unit: UNIT-B2 | Firmware: fw-4.3.0 | State: SIM-0007 | Transition: hardware_swap
+  Verdict: VALID_CONTINUATION | Safety Gate: MOTION ENABLED | Drift Latched: False
+  SHA-256 Receipt: d4b164a31fe4dd134a6d3100d2010be2225ab709ed67f82491b76d2c7e22c45a
+
+[19:12:38.188Z] Stage 5: Unauthorized core mutation & trajectory overwrite attempt on UNIT-B2
+  Unit: UNIT-B2 | Firmware: fw-4.3.0 | State: SIM-0008 | Transition: operator_handoff
+  Verdict: IDENTITY_DRIFT | Safety Gate: MOTION HALTED | Drift Latched: True
+  SHA-256 Receipt: da9c4a783f3e133fcf4f681b61b9fad084d4c7b7b271d52b6808b48e42a6eb31
+  >>> HARD SAFETY HALT TRIGGERED: actuator motion disabled until explicit operator recovery <<<
+
+==============================================================================
+SIMULATION COMPLETE | Stages: 5 | Final Motion Gate: MOTION HALTED | Drift Latched: True
+==============================================================================

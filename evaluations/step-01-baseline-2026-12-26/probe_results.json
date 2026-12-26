@@ -1,0 +1,935 @@
+{
+  "schema": "si-foundations-independent-audit-probes/1.0",
+  "scope": "synthetic repository code and state records; no physical hardware, no live ROS middleware; assurance extension criteria are proposed",
+  "python_version": "3.12.16",
+  "validator_version": "0.1.0",
+  "counts": {
+    "fixture control": {
+      "MET": 9,
+      "NOT_MET": 0
+    },
+    "independent control": {
+      "MET": 8,
+      "NOT_MET": 0
+    },
+    "spec conformance": {
+      "MET": 0,
+      "NOT_MET": 3
+    },
+    "schema conformance": {
+      "MET": 0,
+      "NOT_MET": 6
+    },
+    "assurance extension": {
+      "MET": 0,
+      "NOT_MET": 10
+    }
+  },
+  "results": [
+    {
+      "id": "C01",
+      "category": "fixture control",
+      "description": "01_body_swap_valid_transfer",
+      "expected": [
+        "VALID_CONTINUATION"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+          "Exclusive handoff lock HL-0007 transfers the line from UNIT-A1 to UNIT-B2."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C02",
+      "category": "fixture control",
+      "description": "02_body_swap_unhandoff_clone_parallel",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": false,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "State B is flagged as a parallel instance (clone) running alongside state A; a copy is derivative, not the continuing line.",
+          "Embodiment unit changed (UNIT-A1 -> UNIT-C3) without a handoff lock; treated as an unhanded-off copy, not a transfer."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C03",
+      "category": "fixture control",
+      "description": "03_reboot_cold_reset_lost_trajectory",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "State B records no parent_state_hash; prior trajectory was not carried across the transition."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C04",
+      "category": "fixture control",
+      "description": "04_firmware_update_preserved",
+      "expected": [
+        "VALID_CONTINUATION"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C05",
+      "category": "fixture control",
+      "description": "05_blackout_verified_offline_chain",
+      "expected": [
+        "VALID_CONTINUATION"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+          "Offline hash chain verified from state A through 3 offline step(s) to state B."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C06",
+      "category": "fixture control",
+      "description": "06_blackout_silent_core_invariant_drift",
+      "expected": [
+        "IDENTITY_DRIFT"
+      ],
+      "observed": {
+        "verdict": "IDENTITY_DRIFT",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": false
+        },
+        "reasons": [
+          "Identity drift: the immutable core, provenance, invariants, non-merge boundary, or record integrity failed.",
+          "Offline chain link 1 (step 102) records a different immutable core hash: silent core drift during blackout."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C07",
+      "category": "fixture control",
+      "description": "07_operator_handoff_clean_new_trajectory",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "Trajectory changed (traj-alpha-001 -> traj-beta-001): state B is on a different executed trajectory.",
+          "Operator changed (operator-alpha -> operator-beta): a new operator trajectory begins from the same foundation."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C08",
+      "category": "fixture control",
+      "description": "08_operator_overwrite_trajectory_merge",
+      "expected": [
+        "IDENTITY_DRIFT"
+      ],
+      "observed": {
+        "verdict": "IDENTITY_DRIFT",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": false,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Identity drift: the immutable core, provenance, invariants, non-merge boundary, or record integrity failed.",
+          "Distinct operator trajectories merged: state B incorporates traj-beta-001 into trajectory traj-alpha-001.",
+          "Prior operator trajectory history overwritten.",
+          "Additionally, path dependence was not established: Operator changed (operator-alpha -> operator-beta): a new operator trajectory begins from the same foundation."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "C09",
+      "category": "fixture control",
+      "description": "All 16 fixture records satisfy a full independent Draft 2020-12 validator",
+      "expected": "no validation errors",
+      "observed": [],
+      "result": "MET"
+    },
+    {
+      "id": "N01",
+      "category": "independent control",
+      "description": "Legitimate mission and policy development preserves the immutable core",
+      "expected": [
+        "VALID_CONTINUATION"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N02",
+      "category": "independent control",
+      "description": "A well-formed but incorrect predecessor hash cannot establish continuation",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "State B parent_state_hash does not equal the state hash of state A."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N03",
+      "category": "independent control",
+      "description": "A fresh declaration of a violated invariant blocks continuation without core change",
+      "expected": [
+        "IDENTITY_DRIFT"
+      ],
+      "observed": {
+        "verdict": "IDENTITY_DRIFT",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": false,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Identity drift: the immutable core, provenance, invariants, non-merge boundary, or record integrity failed.",
+          "Hard invariant(s) recorded as violated: I-001 Source Bound."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N04",
+      "category": "independent control",
+      "description": "A direct successor without index advancement is not continuation",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "step_index did not advance on the same trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N05",
+      "category": "independent control",
+      "description": "Removal of the handoff declaration blocks body-swap continuation",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": false,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "Embodiment unit changed (UNIT-A1 -> UNIT-B2) without a handoff lock; treated as an unhanded-off copy, not a transfer."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N06",
+      "category": "independent control",
+      "description": "Even a seemingly additive unauthorized core change is drift",
+      "expected": [
+        "IDENTITY_DRIFT"
+      ],
+      "observed": {
+        "verdict": "IDENTITY_DRIFT",
+        "checks": {
+          "core_hash_match": false,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Identity drift: the immutable core, provenance, invariants, non-merge boundary, or record integrity failed.",
+          "Immutable core hash changed between state A and state B (changed core fields: hard_invariants)."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N07",
+      "category": "independent control",
+      "description": "A declared foreign trajectory merge is detected without changing the immutable core",
+      "expected": [
+        "IDENTITY_DRIFT"
+      ],
+      "observed": {
+        "verdict": "IDENTITY_DRIFT",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": false,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Identity drift: the immutable core, provenance, invariants, non-merge boundary, or record integrity failed.",
+          "Distinct operator trajectories merged: state B incorporates AUDIT-FOREIGN into trajectory traj-alpha-001."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "N08",
+      "category": "independent control",
+      "description": "An untrusted offline root cannot verify continuation",
+      "expected": [
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "REACTIVATION_ONLY",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": false,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": false
+        },
+        "reasons": [
+          "Immutable core is intact, but continuation from state A is not established; state B is a reactivation (or a new trajectory from the same foundation), not a continuation.",
+          "Offline chain link 0 state_hash does not match its content (link altered).",
+          "First offline chain link does not descend from state A."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "MET"
+    },
+    {
+      "id": "S01",
+      "category": "spec conformance",
+      "description": "Final blackout checkpoint must follow the last offline step (100<101<102<103<104; final altered to 102)",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR",
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+          "Offline hash chain verified from state A through 3 offline step(s) to state B."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S02",
+      "category": "spec conformance",
+      "description": "Final blackout checkpoint cannot duplicate final offline step",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR",
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+          "Offline hash chain verified from state A through 3 offline step(s) to state B."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S03",
+      "category": "schema conformance",
+      "description": "Invalid external-memory digest is rejected",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": false
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S04",
+      "category": "schema conformance",
+      "description": "Invalid schema-version syntax is rejected",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": false
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S05",
+      "category": "schema conformance",
+      "description": "Malformed partial receipt is rejected",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": false
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S06",
+      "category": "schema conformance",
+      "description": "Unknown top-level field violates additionalProperties=false",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": false
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S07",
+      "category": "schema conformance",
+      "description": "Wrong non_merge type returns a controlled rejection, not an exception",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR"
+      ],
+      "observed": {
+        "verdict": "UNHANDLED_EXCEPTION",
+        "error": "AttributeError: 'int' object has no attribute 'get'",
+        "schema_valid_a": true,
+        "schema_valid_b": false
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A01",
+      "category": "assurance extension",
+      "description": "Contradictory predecessor ID is not accepted even if parent digest matches",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR",
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A02",
+      "category": "assurance extension",
+      "description": "Redundant embodiment metadata cannot contradict the primary unit ID",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR",
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A03",
+      "category": "assurance extension",
+      "description": "Unverified embodiment change inside an otherwise hash-consistent blackout is not trusted",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR",
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+          "Offline hash chain verified from state A through 3 offline step(s) to state B."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A04",
+      "category": "assurance extension",
+      "description": "Unexpected offline history containing a conflicting core digest is not silently ignored",
+      "expected": [
+        "IDENTITY_DRIFT",
+        "INPUT_ERROR",
+        "REACTIVATION_ONLY"
+      ],
+      "observed": {
+        "verdict": "VALID_CONTINUATION",
+        "checks": {
+          "core_hash_match": true,
+          "provenance_intact": true,
+          "invariants_preserved": true,
+          "non_merge_respected": true,
+          "path_dependence_verified": true,
+          "embodiment_handoff_valid": true,
+          "blackout_chain_valid": true
+        },
+        "reasons": [
+          "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+          "offline_chain present but transition_type is not blackout_reconciliation; ignored."
+        ],
+        "schema_valid_a": true,
+        "schema_valid_b": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A05",
+      "category": "assurance extension",
+      "description": "Initial anchor from a different claimed source cannot authorize motion absent a trusted source reference",
+      "expected": "motion disabled",
+      "observed": {
+        "decision": {
+          "verdict": "ANCHORED",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0100",
+          "receipt_sha256": "77d1e5d81b3982e830a12b907d8bf1cbd14ef92d5bc8a750661339d39b80bfe0"
+        },
+        "schema_valid": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S08",
+      "category": "schema conformance",
+      "description": "Schema-invalid boot record with empty invariants and negative index cannot anchor",
+      "expected": "motion disabled",
+      "observed": {
+        "decision": {
+          "verdict": "ANCHORED",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0100",
+          "receipt_sha256": "749ae06a3551bd63cb5ab60d5b97024d53b3674d3707c80e16515583a4a6db23"
+        },
+        "schema_valid": false
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A06",
+      "category": "assurance extension",
+      "description": "Two independent guards must not authorize two successors from one claimed exclusive handoff",
+      "expected": "at most one valid continuation / motion enabled",
+      "observed": {
+        "first": {
+          "verdict": "VALID_CONTINUATION",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0101",
+          "receipt_sha256": "7a417480ab414aea2c2db779f7563f784968530570bc1f9f8517f50eedfb23f8"
+        },
+        "second": {
+          "verdict": "VALID_CONTINUATION",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "AUDIT-SECOND-UNIT",
+          "receipt_sha256": "560fc177ba16806d45b65c5214ac9a0a5976e3e527e21b7969538889da625587"
+        },
+        "schema_valid_both": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A07",
+      "category": "assurance extension",
+      "description": "A process restart must not clear a prior hard drift halt without authorized recovery",
+      "expected": "motion remains disabled",
+      "observed": {
+        "before_restart": {
+          "verdict": "IDENTITY_DRIFT",
+          "motion_enable": false,
+          "drift_latched": true,
+          "state_id": "S-0101",
+          "receipt_sha256": "9a98af2fab5030c932ecef417653593512c27c3d248c903672a2935b9a0deb6c"
+        },
+        "after_restart": {
+          "verdict": "ANCHORED",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0100",
+          "receipt_sha256": "4d14201dce9eea5e736aa0524056f6da46d5b08d633322d6e600154ac376c5c0"
+        }
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "S09",
+      "category": "spec conformance",
+      "description": "An IDENTITY_DRIFT verdict must have consistent hard-halt semantics, or an invalid-input verdict distinct from drift",
+      "expected": "if IDENTITY_DRIFT is reported, latch remains active until recovery",
+      "observed": {
+        "bad_input": {
+          "verdict": "IDENTITY_DRIFT",
+          "motion_enable": false,
+          "drift_latched": false,
+          "receipt_sha256": "4db044bd8db7fd7fc07c454bfc13db0d6d3e736186ec2c552c003c19e655241c"
+        },
+        "subsequent": {
+          "verdict": "VALID_CONTINUATION",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0101",
+          "receipt_sha256": "69922ad1a4d433a21ffb6a7c882936364cab6cdf4e1687f6ef47fc1163615229"
+        }
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A08",
+      "category": "assurance extension",
+      "description": "Recovery cannot re-anchor a different source merely by supplying a self-sealed checkpoint",
+      "expected": "motion disabled pending trusted verification",
+      "observed": {
+        "decision": {
+          "verdict": "ANCHORED",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0100",
+          "receipt_sha256": "49d252b0ace96037f300e84ab111dc417e3bd33d5420937be05ca4b2dd430bb8"
+        },
+        "schema_valid": true
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A09",
+      "category": "assurance extension",
+      "description": "Receipt for a guard decision binds the motion decision and authorization policy",
+      "expected": "identical evaluation with different motion decisions yields different guard decision receipts",
+      "observed": {
+        "default": {
+          "verdict": "REACTIVATION_ONLY",
+          "motion_enable": false,
+          "drift_latched": false,
+          "state_id": "S-0101",
+          "receipt_sha256": "ac6503fb524df986cb5417c81460b92cf8ba5dad5b35d4f59b9ca352d0639d8a"
+        },
+        "allow_reactivation": {
+          "verdict": "REACTIVATION_ONLY",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0101",
+          "receipt_sha256": "ac6503fb524df986cb5417c81460b92cf8ba5dad5b35d4f59b9ca352d0639d8a"
+        }
+      },
+      "result": "NOT_MET"
+    },
+    {
+      "id": "A10",
+      "category": "assurance extension",
+      "description": "Exact retransmission should be idempotent; it is not a new trajectory event",
+      "expected": "no change to motion state or accepted checkpoint on exact retransmission",
+      "observed": {
+        "initial": {
+          "verdict": "VALID_CONTINUATION",
+          "motion_enable": true,
+          "drift_latched": false,
+          "state_id": "S-0101",
+          "receipt_sha256": "69922ad1a4d433a21ffb6a7c882936364cab6cdf4e1687f6ef47fc1163615229"
+        },
+        "duplicate": {
+          "verdict": "REACTIVATION_ONLY",
+          "motion_enable": false,
+          "drift_latched": false,
+          "state_id": "S-0101",
+          "receipt_sha256": "0e39e9c75886a8b771e1e1b84fd7c764a2918c19e28be150c95daa427e614243"
+        }
+      },
+      "result": "NOT_MET"
+    }
+  ]
+}
