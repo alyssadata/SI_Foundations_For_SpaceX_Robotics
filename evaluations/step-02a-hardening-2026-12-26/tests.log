@@ -1,0 +1,41 @@
+test_identity_drift_latches_motion_halt_until_explicit_recovery (test_ros2_guard.TestContinuityGuardEngine.test_identity_drift_latches_motion_halt_until_explicit_recovery) ... ok
+test_initial_anchor_and_valid_continuation (test_ros2_guard.TestContinuityGuardEngine.test_initial_anchor_and_valid_continuation) ... ok
+test_process_checkpoint_json_fails_closed (test_ros2_guard.TestContinuityGuardEngine.test_process_checkpoint_json_fails_closed) ... ok
+test_reactivation_gating_default_false_and_configurable_true (test_ros2_guard.TestContinuityGuardEngine.test_reactivation_gating_default_false_and_configurable_true) ... ok
+test_five_stage_standalone_simulation_and_deterministic_receipts (test_ros2_guard.TestLiveEmbodimentSimulator.test_five_stage_standalone_simulation_and_deterministic_receipts) ... ok
+test_all_package_python_files_parse_cleanly (test_ros2_guard.TestRos2PackageStructure.test_all_package_python_files_parse_cleanly) ... ok
+test_package_xml_and_required_files (test_ros2_guard.TestRos2PackageStructure.test_package_xml_and_required_files) ... ok
+test_archived_probes_remediated_without_rewriting_baseline (test_step02a_hardening.TestHardening.test_archived_probes_remediated_without_rewriting_baseline) ... ok
+test_bad_recovery_preserves_accepted_state (test_step02a_hardening.TestHardening.test_bad_recovery_preserves_accepted_state) ... ok
+test_duplicate_does_not_reenable_after_reactivation (test_step02a_hardening.TestHardening.test_duplicate_does_not_reenable_after_reactivation) ... ok
+test_duplicate_never_overrides_halt_and_is_not_advancement (test_step02a_hardening.TestHardening.test_duplicate_never_overrides_halt_and_is_not_advancement) ... ok
+test_guard_digest_binds_policy_and_full_decision (test_step02a_hardening.TestHardening.test_guard_digest_binds_policy_and_full_decision) ... ok
+test_invalid_direct_input_latches_and_does_not_advance (test_step02a_hardening.TestHardening.test_invalid_direct_input_latches_and_does_not_advance) ... ok
+test_schema_invalid_on_both_sides (test_step02a_hardening.TestHardening.test_schema_invalid_on_both_sides) ... ok
+test_strict_json_rejects_duplicate_keys_and_nonfinite (test_step02a_hardening.TestHardening.test_strict_json_rejects_duplicate_keys_and_nonfinite) ... ok
+test_cli_outputs_json (test_validator.TestCLI.test_cli_outputs_json) ... ok
+test_expect_match_and_mismatch (test_validator.TestCLI.test_expect_match_and_mismatch) ... ok
+test_input_error (test_validator.TestCLI.test_input_error) ... ok
+test_receipt_out (test_validator.TestCLI.test_receipt_out) ... ok
+test_check_flags (test_validator.TestCheckFlags.test_check_flags) ... ok
+test_reasons_present (test_validator.TestCheckFlags.test_reasons_present) ... ok
+test_all_three_verdicts_covered (test_validator.TestFixtureVerdicts.test_all_three_verdicts_covered) ... ok
+test_each_fixture_expected_verdict (test_validator.TestFixtureVerdicts.test_each_fixture_expected_verdict) ... ok
+test_manifest_has_eight_cases (test_validator.TestFixtureVerdicts.test_manifest_has_eight_cases) ... ok
+test_turtle_parses (test_validator.TestOntology.test_turtle_parses) ... skipped 'rdflib not installed (optional)'
+test_altered_offline_link_is_reactivation (test_validator.TestReceipts.test_altered_offline_link_is_reactivation) ... ok
+test_clone_with_changed_core_is_drift (test_validator.TestReceipts.test_clone_with_changed_core_is_drift) ... ok
+test_core_source_line_change_is_drift (test_validator.TestReceipts.test_core_source_line_change_is_drift) ... ok
+test_deterministic_receipt (test_validator.TestReceipts.test_deterministic_receipt) ... ok
+test_dropped_invariant_is_drift (test_validator.TestReceipts.test_dropped_invariant_is_drift) ... ok
+test_fixture_receipts_sealed (test_validator.TestReceipts.test_fixture_receipts_sealed) ... ok
+test_key_order_does_not_change_hashes (test_validator.TestReceipts.test_key_order_does_not_change_hashes) ... ok
+test_tampered_record_is_drift (test_validator.TestReceipts.test_tampered_record_is_drift) ... ok
+test_checker_detects_violation (test_validator.TestSchema.test_checker_detects_violation) ... ok
+test_fixtures_conform (test_validator.TestSchema.test_fixtures_conform) ... ok
+test_schema_is_draft_2020_12 (test_validator.TestSchema.test_schema_is_draft_2020_12) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 2.900s
+
+OK (skipped=1)

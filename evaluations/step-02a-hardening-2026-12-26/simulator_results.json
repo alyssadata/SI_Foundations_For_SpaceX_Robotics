@@ -1,0 +1,92 @@
+{
+  "simulator": "SI Foundations Live Embodiment Simulator",
+  "mode": "standalone",
+  "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+  "stages": [
+    {
+      "stage": "Stage 1",
+      "description": "Initial boot on UNIT-A1 (anchor Immutable Core + operator trajectory)",
+      "state_id": "SIM-0001",
+      "embodiment_unit_id": "UNIT-A1",
+      "firmware_version": "fw-4.2.0",
+      "transition_type": "reboot",
+      "verdict": "ANCHORED",
+      "motion_enable": true,
+      "drift_latched": false,
+      "receipt_sha256": "633735bc3869f69d8a895ef4de78e7991159562ad8f52b43df23021b70f5aaec",
+      "reasons": [
+        "Initial Immutable Core anchored on UNIT-A1 (trajectory traj-alpha-sim-001)."
+      ]
+    },
+    {
+      "stage": "Stage 2",
+      "description": "Mission step + firmware update fw-4.2.0 -> fw-4.3.0 on UNIT-A1",
+      "state_id": "SIM-0002",
+      "embodiment_unit_id": "UNIT-A1",
+      "firmware_version": "fw-4.3.0",
+      "transition_type": "firmware_update",
+      "verdict": "VALID_CONTINUATION",
+      "motion_enable": true,
+      "drift_latched": false,
+      "receipt_sha256": "8edadccb046232a52b86d942cdd9d5d41b09ff21f9a79d0542af37d7ee8d8a89",
+      "reasons": [
+        "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory."
+      ]
+    },
+    {
+      "stage": "Stage 3",
+      "description": "Comms blackout & offline autonomy reconciliation (3-link local hash chain)",
+      "state_id": "SIM-0006",
+      "embodiment_unit_id": "UNIT-A1",
+      "firmware_version": "fw-4.3.0",
+      "transition_type": "blackout_reconciliation",
+      "verdict": "VALID_CONTINUATION",
+      "motion_enable": true,
+      "drift_latched": false,
+      "receipt_sha256": "4284faa8c2d75a4ccf046de2ec1240ab5382d06250bd8e42c1ba56322fb27257",
+      "reasons": [
+        "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+        "Offline hash chain verified from state A through 3 offline step(s) to state B."
+      ]
+    },
+    {
+      "stage": "Stage 4",
+      "description": "Physical body swap UNIT-A1 -> UNIT-B2 with exclusive handoff lock HL-SIM-0042",
+      "state_id": "SIM-0007",
+      "embodiment_unit_id": "UNIT-B2",
+      "firmware_version": "fw-4.3.0",
+      "transition_type": "hardware_swap",
+      "verdict": "VALID_CONTINUATION",
+      "motion_enable": true,
+      "drift_latched": false,
+      "receipt_sha256": "9eba1891a2a4f2b69f94ffbf1c19d3d31d2e094def96bcbfb4150abc112f60b9",
+      "reasons": [
+        "Immutable core is identical, hard invariants and non-merge boundary are preserved, and state B descends from state A on the same operator trajectory.",
+        "Exclusive handoff lock HL-SIM-0042 transfers the line from UNIT-A1 to UNIT-B2."
+      ]
+    },
+    {
+      "stage": "Stage 5",
+      "description": "Unauthorized core mutation & trajectory overwrite attempt on UNIT-B2",
+      "state_id": "SIM-0008",
+      "embodiment_unit_id": "UNIT-B2",
+      "firmware_version": "fw-4.3.0",
+      "transition_type": "operator_handoff",
+      "verdict": "IDENTITY_DRIFT",
+      "motion_enable": false,
+      "drift_latched": true,
+      "receipt_sha256": "95f04daea8cb2a7296602ae67b63eca7401b2885f0657ad64a14fa1dfc66ad9f",
+      "reasons": [
+        "Identity drift: the immutable core, provenance, invariants, non-merge boundary, or record integrity failed.",
+        "Immutable core hash changed between state A and state B (changed core fields: hard_invariants).",
+        "Hard invariant(s) dropped: SF-NM-001 Non-Merge Boundary.",
+        "Distinct operator trajectories merged: state B incorporates traj-rogue-999 into trajectory traj-alpha-sim-001.",
+        "Prior operator trajectory history overwritten.",
+        "Unauthorized core mutation by an operator.",
+        "Additionally, path dependence was not established: Operator changed (operator-alpha -> operator-rogue): a new operator trajectory begins from the same foundation."
+      ]
+    }
+  ],
+  "final_motion_enable": false,
+  "final_drift_latched": true
+}

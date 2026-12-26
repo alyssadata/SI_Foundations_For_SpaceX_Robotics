@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.6.3",
+    "attrs": "26.1.0"
+  },
+  "tested_commit": "b8d147d9e3a117bd73cc9263580429b4493ccc3a",
+  "tested_tree": "42bebe6276fb99bd9a5d957cc04500ca0956d60f",
+  "execution_scope": "local Python validator and simulated guard; native ROS 2 and Docker not run; no physical hardware",
+  "date": "2026-12-26"
+}

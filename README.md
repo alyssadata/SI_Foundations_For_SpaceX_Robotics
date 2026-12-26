@@ -13,7 +13,7 @@
 - [Step 01 — Baseline technical audit, December 26, 2026](evaluations/step-01-baseline-2026-12-26/STEP_1_TECHNICAL_AUDIT.md)
 - [Frozen audited implementation (v0.1.0)](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/17d4296f39f73461ce542a7890dc9c348eaf649d) · [Independent probe results](evaluations/step-01-baseline-2026-12-26/probe_results.json)
 
-Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Step 02A record validation is in progress; trusted runtime assurance, comparative and real-hardware validation remain pending.
+Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Step 02A record-validation hardening is complete (35 unit tests passed, 1 optional skipped; all nine confirmed audit checks met; six of ten added assurance checks met). [Dated Step 02A evaluation](evaluations/step-02a-hardening-2026-12-26/STEP_02A_EVALUATION.md) · [Step 02B assurance proposal](evaluations/STEP_02B_ASSURANCE_PLAN.md). Trusted runtime assurance, comparative and real-hardware validation remain pending.
 
 ## Overview
 
@@ -174,7 +174,10 @@ SI_Foundations_For_SpaceX_Robotics/
 │   └── ontology/embodiment_continuity.ttl
 ├── evaluations/
 │   ├── README.md
-│   └── step-01-baseline-2026-12-26/  # Audit, probe code, results, logs, checksums
+│   ├── RESEARCH_AND_RELEASE_PROTOCOL.md
+│   ├── STEP_02B_ASSURANCE_PLAN.md
+│   ├── step-01-baseline-2026-12-26/  # Frozen audit evidence
+│   └── step-02a-hardening-2026-12-26/  # Candidate evidence
 ├── validator/
 │   └── continuity_validator.py
 ├── ros2_ws/
