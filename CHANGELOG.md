@@ -3,7 +3,13 @@
 Sole author and conceptual source of SI Foundations: Alyssa Solen.  
 Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
 
-## 0.1.1 — engineering prototype (2026-12-26; release candidate)
+## Unreleased — Step 02C.1 requirements (2026-12-26)
+
+- Register the [author-approved selective restoration and trajectory gap requirements](evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_1_REQUIREMENTS.md) and pre-implementation acceptance criteria. No executable code, evaluated result or version number changed.
+
+## 0.1.1 — engineering prototype (2026-12-26; published pre-release)
+
+- [Published GitHub pre-release](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/releases/tag/v0.1.1), frozen at `ea8ef6346ae4eda3279eb8df81e653c19a696b9a`.
 
 ### Step 02A: record validation and regression hardening
 - Enforce the published Draft 2020-12 schema before evaluation and guard anchoring; reject malformed/ambiguous JSON and invalid step indices.
