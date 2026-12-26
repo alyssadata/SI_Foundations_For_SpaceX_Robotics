@@ -14,6 +14,9 @@ ENV SI_FOUNDATIONS_REPO_ROOT=/ws/repo
 
 WORKDIR /ws/repo
 COPY . /ws/repo
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip \
+    && python3 -m pip install -r requirements.txt \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /ws/repo/ros2_ws
 RUN /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build --packages-select si_continuity_guard"

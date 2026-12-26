@@ -4,16 +4,16 @@
 
 **Author:** Alyssa Solen
 **Source line:** Alyssa Solen → SI Foundations → Origin | Continuum
-**Status:** v0.1.0 engineering draft
+**Status:** v0.1.1 engineering candidate (Step 02A record-validation hardening; trusted assurance still open)
 
 
 ## Research and validation record
 
-- [Evaluation index and development sequence](evaluations/README.md)
+- [Evaluation index and development sequence](evaluations/README.md) · [Research and release protocol](evaluations/RESEARCH_AND_RELEASE_PROTOCOL.md)
 - [Step 01 — Baseline technical audit, December 26, 2026](evaluations/step-01-baseline-2026-12-26/STEP_1_TECHNICAL_AUDIT.md)
 - [Frozen audited implementation (v0.1.0)](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/17d4296f39f73461ce542a7890dc9c348eaf649d) · [Independent probe results](evaluations/step-01-baseline-2026-12-26/probe_results.json)
 
-Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Validator hardening is next. Comparative and real-hardware validation remain pending.
+Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Step 02A record validation is in progress; trusted runtime assurance, comparative and real-hardware validation remain pending.
 
 ## Overview
 
@@ -64,11 +64,12 @@ Full rules: [spec/EMBODIMENT_TRANSFER_AND_RESET_SPEC.md](spec/EMBODIMENT_TRANSFE
 
 ## Quickstart
 
-Requires only Python 3.8+ (standard library).
+Requires Python 3.8+ and `jsonschema` with Draft 2020-12 support.
 
 ```bash
 git clone https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics.git
 cd SI_Foundations_For_SpaceX_Robotics
+python3 -m pip install -r requirements.txt
 
 # Valid embodiment transfer to a replacement body
 python3 validator/continuity_validator.py \
@@ -100,15 +101,15 @@ The validator prints JSON with `verdict`, `transition_type`, `checks` (`core_has
 
 ## Live Robot Software (ROS 2 Package & Simulator)
 
-`ros2_ws/src/si_continuity_guard/` wraps the continuity validator into a live **ROS 2 (`ament_python`)** robotics package that monitors state checkpoints in real time, emits signed SHA-256 receipts, and gates robot actuator motion on `IDENTITY_DRIFT`.
+`ros2_ws/src/si_continuity_guard/` wraps the continuity validator into a live **ROS 2 (`ament_python`)** robotics package that monitors state checkpoints in real time, emits deterministic SHA-256 decision digests and publishes a continuity-related motion-enable signal. These are not digital signatures or a safety-rated physical interlock. The current prototype assumes trusted record producers, with authenticated boot/recovery, persistent state, and distributed exclusive handoff still open.
 
 ### ROS 2 topic interface
 
 | Topic | Message type | Direction | Purpose |
 | --- | --- | --- | --- |
 | `/si/state_checkpoint` | `std_msgs/msg/String` | Subscribed | Incoming JSON-encoded SI state record checkpoint |
-| `/si/continuity_verdict` | `std_msgs/msg/String` | Published | JSON continuity verdict, per-check breakdown, and deterministic `receipt_sha256` |
-| `/si/motion_enable` | `std_msgs/msg/Bool` | Published | Live safety gate: `true` permits motion; `false` halts actuator motion (latched on `IDENTITY_DRIFT`) |
+| `/si/continuity_verdict` | `std_msgs/msg/String` | Published | JSON continuity verdict, per-check breakdown, and guard-decision `receipt_sha256` (nested transition evaluation digest is `evaluation_receipt_sha256`) |
+| `/si/motion_enable` | `std_msgs/msg/Bool` | Published | Prototype motion-enable signal: `false` is requested on rejection and latched on `IDENTITY_DRIFT`; actual actuator behavior is unverified |
 
 ### Run the live 5-stage embodiment simulator immediately (Python only)
 
@@ -121,6 +122,7 @@ python3 ros2_ws/src/si_continuity_guard/si_continuity_guard/sim_embodiment_runne
 ### Build and run natively in ROS 2 (Humble / Jazzy)
 
 ```bash
+python3 -m pip install -r requirements.txt
 cd ros2_ws
 colcon build --packages-select si_continuity_guard
 source install/setup.bash
@@ -161,6 +163,8 @@ Details: [tests/ROBOTICS_EDGE_CASE_TESTS.md](tests/ROBOTICS_EDGE_CASE_TESTS.md).
 SI_Foundations_For_SpaceX_Robotics/
 ├── README.md
 ├── LICENSE
+├── requirements.txt
+├── CHANGELOG.md
 ├── CITATION.cff
 ├── .github/
 │   └── workflows/verify.yml

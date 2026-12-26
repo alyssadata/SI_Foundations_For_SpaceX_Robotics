@@ -1,0 +1,29 @@
+# SI Foundations Robotics — Research and release protocol
+
+**Established:** 2026-12-26  
+**Sole author and conceptual source of SI Foundations:** Alyssa Solen  
+**Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum
+
+## Evaluation lifecycle
+
+1. Freeze the exact implementation commit SHA before each evaluation. Record version, date (ISO 8601), tree/commit, runtime and dependencies, scope and limits. Preserve prior audit records unchanged.
+2. Specify the research question, expected outcomes, controls, comparison baselines, failure criteria and metrics before running comparative experiments. Separate exploratory audit/regression cases from held-out benchmark data. Preserve negative and null findings.
+3. Run the reproducible tests and archive source, raw outcomes, execution logs and SHA-256 manifests in `evaluations/step-NN-description-YYYY-MM-DD/`. Record skipped or unavailable checks; an unavailable test is not a pass.
+4. Distinguish confirmed defects, proposed engineering requirements, implemented remediation, evidence-supported claims and untested hypotheses. Do not revise locked ontology definitions without Alyssa's explicit decision.
+5. For each implementation increment, rerun original controls and relevant regression tests; independently verify evidence checksums. Register the exact tested revision and link the record from the evaluation index and main README. Do not overwrite or retroactively change historical results.
+6. Before the next gate, verify the commit diff and CI results. If a requirement remains unmet, mark the gate partial and explain what must be resolved.
+
+## Release lifecycle
+
+- Use semantic versions; maintain version consistency across executable/package metadata, README and citation metadata at release. Record an explicit dated changelog and limitations.
+- Prepare release notes for each meaningful completed and verified increment. Tag the exact verified commit, never a moving branch reference. A candidate/proposed version is not a published GitHub release.
+- Before publishing: verify that the evaluated source corresponds to the tagged tree, required regression tests and CI pass, evidence and limitations are linked, and attribution is correct. If native ROS/hardware is untested, say so.
+- A partial engineering increment may be a clearly labeled prerelease; do not present it as completion of the full research gate. A stable research release requires the gate's explicit acceptance criteria, not just a successful CI run.
+- Where applicable, link the GitHub release to the corresponding Zenodo version/DOI only when actually created and verified. Never invent a DOI or release evidence.
+- Keep release notes, tags, evaluation index and DOI (if assigned) mutually traceable. Do not rewrite previous commits, replace previously published evidence, or add coauthor trailers.
+
+## Gate sequence
+
+01 baseline audit → 02 hardening (conformance and trusted assurance) → 03 comparative evaluation → 04 cross-model and embodiment validation. Each substantive result must be traceable to its own dated record. Physical safety and comparative claims require separate evidence.
+
+**Sole author and conceptual source: Alyssa Solen. No coauthors.**

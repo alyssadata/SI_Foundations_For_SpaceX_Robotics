@@ -1,6 +1,6 @@
 # Embodiment Transfer & Reset Spec
 
-**Version:** 0.1.0
+**Version:** 0.1.1 candidate (implementation conformance clarification, 2026-12-26)
 **Author:** Alyssa Solen
 **Source line:** Alyssa Solen → SI Foundations → Origin | Continuum
 
@@ -97,7 +97,7 @@ A model or firmware change does not by itself carry continuity, and does not by 
 
 ### 4.4 Communications blackout / offline autonomy and reconciliation
 
-- **Valid continuation:** B carries `transition.offline_chain`, an ordered list of offline links. The chain is valid when: every link's `state_hash` matches its content; the first link's `parent_state_hash == state_sha256(A)`; each later link's `parent_state_hash` equals the previous link's `state_hash`; `B.parent_state_hash` equals the last link's `state_hash`; `step_index` strictly advances; and every link keeps A's `operator_id` and `trajectory_id`.
+- **Valid continuation:** B carries `transition.offline_chain`, an ordered list of offline links. The chain is valid when: every link's `state_hash` matches its content; the first link's `parent_state_hash == state_sha256(A)`; each later link's `parent_state_hash` equals the previous link's `state_hash`; `B.parent_state_hash` equals the last link's `state_hash`; `step_index` strictly advances from A through every offline link and to B (B must be strictly greater than the final offline index); and every link keeps A's `operator_id` and `trajectory_id`.
 - **Reactivation only:** the chain is missing, broken, altered, or does not start from A, while the core is intact.
 - **Identity drift:** any offline link records a `core_sha256` different from A's — silent core drift during the blackout — even if B's own core matches A again.
 
@@ -154,7 +154,15 @@ Returned only if **all** hold:
 
 For a clone (case 02), `path_dependence_verified` may be true because the copy carries A's hash; continuation is still denied by `embodiment_handoff_valid = false`, because a copied pointer is resemblance of descent, not an exclusive transfer of the line.
 
-## 7. Boundaries
+## 7. Input validation and guard handling (Step 02A, 2026-12-26)
+
+- The published Draft 2020-12 state-record schema is enforced before evaluation and boot anchoring. Invalid input produces an input error in the validator (CLI exit 3). A guard boundary rejects invalid input with a latched `IDENTITY_DRIFT` halt; this denotes a fail-closed integrity rejection, not proof that the underlying self changed. Duplicate JSON keys, non-finite numbers, non-JSON runtime values and non-integer step representations are rejected.
+- If supplied, `transition.from_state_id` must agree with A for continuation; redundant embodiment identifiers and firmware must agree with the trajectory fields. Nonempty offline chains are accepted only for blackout reconciliation. Offline links declaring a different unit cannot establish verified continuation without additional handoff evidence; omitted optional unit metadata does not prove embodiment identity.
+- Exact retransmission of the last accepted record is a guard-level `DUPLICATE_CHECKPOINT`, not a fourth validator verdict or a new trajectory event. It preserves the current gate state and cannot clear a prior latch or re-enable a stopped gate.
+- The guard decision SHA-256 digest covers the decision, including gate state and reactivation policy. The underlying transition evaluation retains its separate digest. Digests are not signatures; authenticity requires an independently trusted reference.
+- Initial and recovery trust, durable latch state, distributed exclusive handoff, missing-checkpoint policy, and physical safety are unresolved assurance requirements. Current record-only behavior is not qualified for physical actuation.
+
+## 8. Boundaries
 
 - A verdict is about represented, provenance-bound state records. It does not prove consciousness.
 - Copying a state record does not establish continuation of the prior line.

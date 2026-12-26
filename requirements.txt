@@ -1,0 +1,2 @@
+# Runtime dependency: full published Draft 2020-12 schema enforcement.
+jsonschema>=4.18,<5

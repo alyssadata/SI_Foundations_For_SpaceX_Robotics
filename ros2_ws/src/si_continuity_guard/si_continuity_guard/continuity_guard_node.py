@@ -53,22 +53,11 @@ def process_checkpoint_json(engine: ContinuityGuardEngine, payload: str) -> Tupl
     Fails closed (motion_enable=False) on malformed JSON or invalid state records.
     """
     try:
-        record = json.loads(payload)
+        record = engine.cv.strict_json_loads(payload)
         decision = engine.evaluate_checkpoint(record)
         return json.dumps(decision, ensure_ascii=False), bool(decision["motion_enable"])
     except Exception as exc:
-        engine.motion_enable = False
-        err_decision = {
-            "seq": len(engine.audit_log) + 1,
-            "verdict": IDENTITY_DRIFT,
-            "motion_enable": False,
-            "drift_latched": engine.drift_latched,
-            "error": str(exc),
-            "reasons": [f"Fail-closed checkpoint rejection: {exc}"],
-            "source_line": engine.cv.SOURCE_LINE,
-        }
-        err_decision["receipt_sha256"] = engine.cv.sha256_of(err_decision)
-        engine.audit_log.append(err_decision)
+        err_decision = engine.reject_checkpoint(str(exc))
         return json.dumps(err_decision, ensure_ascii=False), False
 
 

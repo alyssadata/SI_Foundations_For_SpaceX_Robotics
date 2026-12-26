@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SI Foundations Continuity Validator (v0.1.0).
+"""SI Foundations Continuity Validator (v0.1.1).
 
 Evaluates two SI Embodied State Records (state A, then state B) across a
 reboot/reset, firmware update, hardware/body swap, communications blackout,
@@ -16,7 +16,7 @@ or operator handoff, and returns one of three verdicts:
                          recorded receipt mismatch, or operator trajectories
                          merged/overwritten.
 
-Zero external dependencies (Python 3.8+ standard library only).
+Python 3.8+; requires jsonschema with Draft 2020-12 support.
 
 Usage:
     python3 validator/continuity_validator.py state_a.json state_b.json         [--receipt-out receipt.json] [--expect VALID_CONTINUATION]
@@ -27,9 +27,14 @@ Exit codes: 0 = evaluated; 2 = --expect mismatch; 3 = input error.
 import argparse
 import hashlib
 import json
+import math
 import sys
+from functools import lru_cache
+from pathlib import Path
 
-VALIDATOR_VERSION = "0.1.0"
+from jsonschema import Draft202012Validator
+
+VALIDATOR_VERSION = "0.1.1"
 SOURCE_LINE = "Alyssa Solen \u2192 SI Foundations \u2192 Origin | Continuum"
 
 VALID_CONTINUATION = "VALID_CONTINUATION"
@@ -73,7 +78,7 @@ class InputError(Exception):
 
 def canonical_json(obj):
     """Deterministic canonical JSON: sorted keys, no whitespace, UTF-8."""
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 
 
 def sha256_of(obj):
@@ -113,26 +118,87 @@ def _require(cond, msg):
         raise InputError(msg)
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        _require(key not in result, "duplicate JSON object key: " + repr(key))
+        result[key] = value
+    return result
+
+
+def _reject_constant(value):
+    raise InputError("non-finite JSON constant: " + value)
+
+
+def strict_json_loads(payload):
+    """Reject ambiguous or non-standard JSON at every serialized ingress."""
+    try:
+        return json.loads(payload, object_pairs_hook=_unique_object,
+                          parse_constant=_reject_constant)
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise InputError(f"invalid JSON: {exc}") from exc
+
+
+def _check_json_value(value, path):
+    """Validate actual JSON representation before schema validation and hashing."""
+    if value is None or type(value) in (bool, int):
+        return
+    if type(value) is float:
+        _require(math.isfinite(value), f"{path}: non-finite number")
+        return
+    if type(value) is str:
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise InputError(f"{path}: invalid UTF-8 string") from exc
+        return
+    if type(value) is list:
+        for i, child in enumerate(value):
+            _check_json_value(child, f"{path}[{i}]")
+        return
+    if type(value) is dict:
+        for key, child in value.items():
+            _require(type(key) is str, f"{path}: object keys must be strings")
+            _check_json_value(key, path)
+            _check_json_value(child, f"{path}.{key}")
+        return
+    raise InputError(f"{path}: value is not a JSON type")
+
+
+@lru_cache(maxsize=1)
+def _schema_validator():
+    schema_path = Path(__file__).resolve().parent.parent / "spec/schema/state_record.schema.json"
+    try:
+        schema = strict_json_loads(schema_path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise InputError(f"cannot read state-record schema: {exc}") from exc
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
 def check_structure(record, label):
-    _require(isinstance(record, dict), f"{label}: record must be a JSON object")
-    for key in ("schema_version", "state_id", "immutable_core", "mutable_trajectory", "transition"):
-        _require(key in record, f"{label}: missing required field '{key}'")
-    core = record["immutable_core"]
-    _require(isinstance(core, dict), f"{label}: immutable_core must be an object")
-    for key in CORE_FIELDS:
-        _require(key in core, f"{label}: immutable_core missing '{key}'")
-    _require(isinstance(core["hard_invariants"], list), f"{label}: hard_invariants must be a list")
-    _require(isinstance(core["non_merge_boundary"], dict), f"{label}: non_merge_boundary must be an object")
+    """Enforce the published Draft 2020-12 schema, before semantic evaluation."""
+    try:
+        _check_json_value(record, label)
+        error = next(_schema_validator().iter_errors(record), None)
+    except RecursionError as exc:
+        raise InputError(f"{label}: excessively nested JSON") from exc
+    if error is not None:
+        path = ".".join(str(part) for part in error.absolute_path)
+        raise InputError(f"{label}{'.' + path if path else ''}: {error.message}")
     traj = record["mutable_trajectory"]
-    _require(isinstance(traj, dict), f"{label}: mutable_trajectory must be an object")
-    for key in TRAJECTORY_REQUIRED:
-        _require(key in traj, f"{label}: mutable_trajectory missing '{key}'")
-    _require(isinstance(traj["step_index"], int) and not isinstance(traj["step_index"], bool),
-             f"{label}: step_index must be an integer")
     tr = record["transition"]
-    _require(isinstance(tr, dict), f"{label}: transition must be an object")
-    _require(tr.get("transition_type") in TRANSITION_TYPES,
-             f"{label}: transition.transition_type must be one of {list(TRANSITION_TYPES)}")
+    # The wire contract keeps step indices as JSON integers, not floats.
+    _require(type(traj["step_index"]) is int, f"{label}: step_index must be an integer")
+    for i, link in enumerate(tr.get("offline_chain", [])):
+        _require(type(link["step_index"]) is int, f"{label}: offline link {i} step_index must be an integer")
+    embodiment = record.get("embodiment")
+    if embodiment is not None:
+        for key in ("embodiment_unit_id", "firmware_version"):
+            if key in embodiment:
+                _require(embodiment[key] == traj[key], f"{label}: conflicting embodiment.{key}")
+    _require(tr["transition_type"] == "blackout_reconciliation" or not tr.get("offline_chain"),
+             f"{label}: offline_chain supplied for a non-blackout transition")
 
 
 # ---------------------------------------------------------------- evaluation
@@ -235,8 +301,6 @@ def evaluate(a, b):
         elif chain_reaches_a:
             notes.append("Offline hash chain verified from state A through "
                          f"{len(offline_chain)} offline step(s) to state B.")
-    elif offline_chain:
-        notes.append("offline_chain present but transition_type is not blackout_reconciliation; ignored.")
 
     if ttype == "blackout_reconciliation":
         descends = blackout_chain_valid and chain_reaches_a
@@ -249,6 +313,11 @@ def evaluate(a, b):
                 broken.append("State B records no parent_state_hash; prior trajectory was not carried across the transition.")
             else:
                 broken.append("State B parent_state_hash does not equal the state hash of state A.")
+
+    declared_parent = trb.get("from_state_id")
+    if declared_parent is not None and declared_parent != a["state_id"]:
+        broken.append("Declared from_state_id contradicts state A.")
+        descends = False
 
     if not same_trajectory:
         broken.append(f"Trajectory changed ({ta['trajectory_id']} -> {tb['trajectory_id']}): "
@@ -371,9 +440,13 @@ def _verify_offline_chain(chain, ha_state, ha_core, ta, tb):
             broken.append(f"Offline chain link {idx} step_index did not advance.")
         if link["trajectory_id"] != ta["trajectory_id"] or link["operator_id"] != ta["operator_id"]:
             broken.append(f"Offline chain link {idx} belongs to a different trajectory or operator.")
+        if link.get("embodiment_unit_id", ta["embodiment_unit_id"]) != ta["embodiment_unit_id"]:
+            broken.append(f"Offline chain link {idx} claims an embodiment change without verified handoff evidence.")
         prev_hash = link["state_hash"]
         prev_step = link["step_index"] if isinstance(link["step_index"], int) else prev_step
 
+    if tb["step_index"] <= prev_step:
+        broken.append("State B step_index did not advance beyond the final offline chain link.")
     if tb["parent_state_hash"] != prev_hash:
         broken.append("State B parent_state_hash does not equal the final offline chain link.")
     if not reaches_a:
@@ -387,11 +460,11 @@ def _verify_offline_chain(chain, ha_state, ha_core, ta, tb):
 def load(path):
     try:
         with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
+            return strict_json_loads(f.read())
     except OSError as e:
         raise InputError(f"cannot read {path}: {e.strerror}")
-    except json.JSONDecodeError as e:
-        raise InputError(f"{path} is not valid JSON: {e}")
+    except UnicodeError as e:
+        raise InputError(f"{path} is not valid UTF-8: {e}")
 
 
 def main(argv=None):

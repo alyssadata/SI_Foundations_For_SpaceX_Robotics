@@ -19,6 +19,7 @@ ANCHORED = "ANCHORED"
 VALID_CONTINUATION = "VALID_CONTINUATION"
 REACTIVATION_ONLY = "REACTIVATION_ONLY"
 IDENTITY_DRIFT = "IDENTITY_DRIFT"
+DUPLICATE_CHECKPOINT = "DUPLICATE_CHECKPOINT"
 
 _CACHED_VALIDATOR = None
 
@@ -84,6 +85,10 @@ class ContinuityGuardEngine:
       - VALID_CONTINUATION            -> motion_enable=True, advances accepted state
       - REACTIVATION_ONLY             -> motion_enable=allow_motion_on_reactivation (False by default)
       - IDENTITY_DRIFT                -> motion_enable=False, drift_latched=True (hard halt)
+      - DUPLICATE_CHECKPOINT          -> no change to current gate or accepted state
+
+    This is a trusted-record prototype. Neither anchoring nor recovery
+    authenticates the producer; the latch is not persisted across a restart.
     """
 
     def __init__(self, allow_motion_on_reactivation: bool = False):
@@ -96,6 +101,21 @@ class ContinuityGuardEngine:
 
     def _next_seq(self) -> int:
         return len(self.audit_log) + 1
+
+    def reject_checkpoint(self, reason: str) -> Dict[str, Any]:
+        """Fail closed and latch any malformed-input rejection at the guard boundary."""
+        self.motion_enable = False
+        self.drift_latched = True
+        decision = {
+            "seq": self._next_seq(), "verdict": IDENTITY_DRIFT,
+            "motion_enable": False, "drift_latched": True,
+            "error": reason, "reasons": ["Fail-closed checkpoint rejection: " + reason],
+            "source_line": self.cv.SOURCE_LINE,
+        }
+        decision["allow_motion_on_reactivation"] = self.allow_motion_on_reactivation
+        decision["receipt_sha256"] = self.cv.sha256_of(decision)
+        self.audit_log.append(decision)
+        return decision
 
     def _check_anchor_integrity(self, record: Dict[str, Any]) -> List[str]:
         issues: List[str] = []
@@ -122,11 +142,21 @@ class ContinuityGuardEngine:
             issues.append("Initial anchor flags overwrites_prior_operator_history=True.")
         if nmb.get("core_mutated_by_operator", False):
             issues.append("Initial anchor flags core_mutated_by_operator=True.")
+        if record["transition"].get("violated_invariants"):
+            issues.append("Initial anchor declares violated invariants.")
+        if record["transition"].get("parallel_instance"):
+            issues.append("Initial anchor declares a parallel instance.")
+        if any(t != record["mutable_trajectory"]["trajectory_id"]
+               for t in nmb.get("incorporated_trajectory_ids", [])):
+            issues.append("Initial anchor declares incorporation of a foreign trajectory.")
         return issues
 
     def evaluate_checkpoint(self, state_record: Dict[str, Any]) -> Dict[str, Any]:
         """Evaluate an incoming live state checkpoint and update the motion safety gate."""
-        self.cv.check_structure(state_record, "checkpoint")
+        try:
+            self.cv.check_structure(state_record, "checkpoint")
+        except self.cv.InputError as exc:
+            return self.reject_checkpoint(str(exc))
         seq = self._next_seq()
         unit_id = state_record["mutable_trajectory"]["embodiment_unit_id"]
         state_id = state_record["state_id"]
@@ -150,6 +180,7 @@ class ContinuityGuardEngine:
                 ],
                 "source_line": self.cv.SOURCE_LINE,
             }
+            payload["allow_motion_on_reactivation"] = self.allow_motion_on_reactivation
             payload["receipt_sha256"] = self.cv.sha256_of(payload)
             self.audit_log.append(payload)
             return payload
@@ -176,6 +207,7 @@ class ContinuityGuardEngine:
                     "reasons": anchor_issues,
                     "source_line": self.cv.SOURCE_LINE,
                 }
+                payload["allow_motion_on_reactivation"] = self.allow_motion_on_reactivation
                 payload["receipt_sha256"] = self.cv.sha256_of(payload)
                 self.audit_log.append(payload)
                 return payload
@@ -199,9 +231,25 @@ class ContinuityGuardEngine:
                 ],
                 "source_line": self.cv.SOURCE_LINE,
             }
+            payload["allow_motion_on_reactivation"] = self.allow_motion_on_reactivation
             payload["receipt_sha256"] = self.cv.sha256_of(payload)
             self.audit_log.append(payload)
             return payload
+
+        # An exact retry is not a new trajectory event. Never re-enable a stopped gate.
+        if self.cv.canonical_json(state_record) == self.cv.canonical_json(self.last_accepted_state):
+            decision = {
+                "seq": seq, "verdict": DUPLICATE_CHECKPOINT,
+                "motion_enable": self.motion_enable, "drift_latched": self.drift_latched,
+                "state_id": state_id, "embodiment_unit_id": unit_id, "transition_type": ttype,
+                "state_sha256": self.cv.state_hash(state_record),
+                "allow_motion_on_reactivation": self.allow_motion_on_reactivation,
+                "reasons": ["Exact repeat of last accepted checkpoint; no trajectory advancement."],
+                "source_line": self.cv.SOURCE_LINE,
+            }
+            decision["receipt_sha256"] = self.cv.sha256_of(decision)
+            self.audit_log.append(decision)
+            return decision
 
         # 3. Evaluate transition from last_accepted_state -> incoming checkpoint.
         evaluation = self.cv.evaluate(self.last_accepted_state, state_record)
@@ -227,17 +275,27 @@ class ContinuityGuardEngine:
             "state_id": state_id,
             "embodiment_unit_id": unit_id,
             "transition_type": ttype,
-            "receipt_sha256": evaluation["receipt_sha256"],
+            "evaluation_receipt_sha256": evaluation["receipt_sha256"],
             "checks": evaluation["checks"],
             "reasons": evaluation["reasons"],
             "evaluation": evaluation,
             "source_line": self.cv.SOURCE_LINE,
         }
+        decision["allow_motion_on_reactivation"] = self.allow_motion_on_reactivation
+        decision["receipt_sha256"] = self.cv.sha256_of(decision)
         self.audit_log.append(decision)
         return decision
 
     def reset_after_recovery(self, verified_anchor_state: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Explicit operator recovery clearing drift_latched and optionally re-anchoring."""
+        if verified_anchor_state is not None:
+            try:
+                self.cv.check_structure(verified_anchor_state, "recovery checkpoint")
+                issues = self._check_anchor_integrity(verified_anchor_state)
+                if issues:
+                    return self.reject_checkpoint("; ".join(issues))
+            except self.cv.InputError as exc:
+                return self.reject_checkpoint(str(exc))
         self.drift_latched = False
         self.last_accepted_state = None
         self.motion_enable = False
@@ -253,6 +311,7 @@ class ContinuityGuardEngine:
             "reasons": ["Drift latch cleared by explicit operator recovery; awaiting verified anchor checkpoint."],
             "source_line": self.cv.SOURCE_LINE,
         }
+        payload["allow_motion_on_reactivation"] = self.allow_motion_on_reactivation
         payload["receipt_sha256"] = self.cv.sha256_of(payload)
         self.audit_log.append(payload)
         return payload
