@@ -3,7 +3,7 @@
 Sole author and conceptual source of SI Foundations: Alyssa Solen.  
 Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
 
-## 0.1.1 — engineering candidate (2026-12-26; not published)
+## 0.1.1 — engineering prototype (2026-12-26; release candidate)
 
 ### Step 02A: record validation and regression hardening
 - Enforce the published Draft 2020-12 schema before evaluation and guard anchoring; reject malformed/ambiguous JSON and invalid step indices.
@@ -14,8 +14,13 @@ Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
 - Bind the full guard decision and reactivation policy to its digest; preserve the nested validator digest separately. Digests are not authenticated signatures.
 - Add dated regression tests and the research/release protocol.
 
+### Step 02B: bounded local trusted runtime
+- Separate opt-in authority with independently configured per-line anchor and HMAC-authenticated requests, dual-party handoff, atomic ownership and revision/epoch fencing, durable latch, exact authenticated recovery, decision authentication and one-sided rollback witness.
+- Add test and race harness including subprocess crash boundaries and explicit adverse dual-store rollback result.
+- Original validator verdicts, ontology, schema and historical audit evidence remain unchanged.
+
 ### Open limitations
-A05–A08 (independently trusted boot anchor, exclusive handoff, restart persistence, authenticated recovery) remain unresolved. Native ROS 2/Docker/hardware and comparative performance are unverified. This is a record-validation candidate, not a deployment-ready safety mechanism or a completed Step 02 assurance release. No ontology or schema definitions changed.
+A05–A08 are evaluated only in the new local trusted-authority mode. The old default guard remains record-only. Coordinated rollback of both authenticated stores is reproducibly undetected; external monotonic trust, distributed authority, key lifecycle, native ROS 2/Docker/hardware and comparative performance are unverified. Not deployment-ready or safety-certified.
 
 ## 0.1.0 — original engineering draft
 - Frozen baseline: `17d4296f39f73461ce542a7890dc9c348eaf649d`.

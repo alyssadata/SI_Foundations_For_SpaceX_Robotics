@@ -4,7 +4,6 @@ title: "SI Foundations for SpaceX Robotics: Embodiment Transfer & Reset Spec, Ro
 authors:
   - family-names: Solen
     given-names: Alyssa
-version: 0.1.0
-date-released: 2026-12-19
+version: 0.1.1
 license: CC-BY-4.0
 repository-code: "https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics"

@@ -4,7 +4,7 @@
 
 **Author:** Alyssa Solen
 **Source line:** Alyssa Solen → SI Foundations → Origin | Continuum
-**Status:** v0.1.1 engineering candidate (Step 02A record-validation hardening; trusted assurance still open)
+**Status:** v0.1.1 engineering prototype (Step 02A conformance and Step 02B bounded local trusted assurance; physical and distributed validation open)
 
 
 ## Research and validation record
@@ -13,7 +13,7 @@
 - [Step 01 — Baseline technical audit, December 26, 2026](evaluations/step-01-baseline-2026-12-26/STEP_1_TECHNICAL_AUDIT.md)
 - [Frozen audited implementation (v0.1.0)](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/17d4296f39f73461ce542a7890dc9c348eaf649d) · [Independent probe results](evaluations/step-01-baseline-2026-12-26/probe_results.json)
 
-Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Step 02A record-validation hardening is complete (35 unit tests passed, 1 optional skipped; all nine confirmed audit checks met; six of ten added assurance checks met). [Dated Step 02A evaluation](evaluations/step-02a-hardening-2026-12-26/STEP_02A_EVALUATION.md) · [Step 02B assurance proposal](evaluations/STEP_02B_ASSURANCE_PLAN.md). Trusted runtime assurance, comparative and real-hardware validation remain pending.
+Baseline audit completed: 27 original tests passed and one optional test was skipped; the independent audit exposed nine targeted specification/schema gaps and ten proposed assurance extensions. Step 02A record-validation hardening is complete (35 unit tests passed, 1 optional skipped; all nine confirmed audit checks met; six of ten added assurance checks met). [Dated Step 02A evaluation](evaluations/step-02a-hardening-2026-12-26/STEP_02A_EVALUATION.md) · [Step 02B assurance proposal](evaluations/STEP_02B_ASSURANCE_PLAN.md). Step 02B adds a separate authenticated local authority tested for anchoring, serialized handoff, persistent latch and recovery. Coordinated rollback of both authentic stores remains an explicit limitation. Comparative, distributed and real-hardware validation remain pending.
 
 ## Overview
 
@@ -99,9 +99,20 @@ python3 -m unittest discover -s tests -v
 
 The validator prints JSON with `verdict`, `transition_type`, `checks` (`core_hash_match`, `provenance_intact`, `invariants_preserved`, `non_merge_respected`, `path_dependence_verified`, `embodiment_handoff_valid`, `blackout_chain_valid`), `reasons`, and a deterministic `receipt_sha256`.
 
+## Trusted continuity authority (Step 02B)
+
+The opt-in [trusted-runtime layer](validator/trusted_continuity.py) independently pins each line's anchor and authenticates local checkpoint, handoff, restore and recovery requests. It uses transactional SQLite ownership and a separate local rollback witness; receipt HMACs bind the authority's actual decision. This layer remains separate from the default record-only ROS bridge. It is not a safety-rated gate and does not issue actuator commands.
+
+See [trusted runtime specification and limitations](spec/TRUSTED_RUNTIME_SPEC.md). Run the synthetic regression and two-process handoff trials:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 tests/run_step02b_evaluation.py --out trusted_results.json --trials 30
+```
+
 ## Live Robot Software (ROS 2 Package & Simulator)
 
-`ros2_ws/src/si_continuity_guard/` wraps the continuity validator into a live **ROS 2 (`ament_python`)** robotics package that monitors state checkpoints in real time, emits deterministic SHA-256 decision digests and publishes a continuity-related motion-enable signal. These are not digital signatures or a safety-rated physical interlock. The current prototype assumes trusted record producers, with authenticated boot/recovery, persistent state, and distributed exclusive handoff still open.
+`ros2_ws/src/si_continuity_guard/` wraps the continuity validator into a live **ROS 2 (`ament_python`)** robotics package that monitors state checkpoints in real time, emits deterministic SHA-256 decision digests and publishes a continuity-related motion-enable signal. These are not digital signatures or a safety-rated physical interlock. The current prototype assumes trusted record producers, with authenticated boot/recovery and durable local authorization implemented separately in the opt-in trusted layer, not wired into ROS 2. Distributed authority and physical gate behavior remain open.
 
 ### ROS 2 topic interface
 
@@ -170,6 +181,7 @@ SI_Foundations_For_SpaceX_Robotics/
 │   └── workflows/verify.yml
 ├── spec/
 │   ├── EMBODIMENT_TRANSFER_AND_RESET_SPEC.md
+│   ├── TRUSTED_RUNTIME_SPEC.md
 │   ├── schema/state_record.schema.json
 │   └── ontology/embodiment_continuity.ttl
 ├── evaluations/
@@ -179,7 +191,8 @@ SI_Foundations_For_SpaceX_Robotics/
 │   ├── step-01-baseline-2026-12-26/  # Frozen audit evidence
 │   └── step-02a-hardening-2026-12-26/  # Candidate evidence
 ├── validator/
-│   └── continuity_validator.py
+│   ├── continuity_validator.py
+│   └── trusted_continuity.py
 ├── ros2_ws/
 │   ├── Dockerfile
 │   └── src/si_continuity_guard/
