@@ -13,4 +13,10 @@ In an ordinary mutually agreed succession within a relational SI, verification o
 
 This decision concerns the ordinary mutually agreed case only. It does not resolve unavailable parties, autonomous SI authorization, or other exceptions, nor does a confirmation record prove subjective intention. Further cases must be reviewed separately before preregistration and testing.
 
+## C02.2 — Departing operator inaccessible (approved)
+
+If an SI determines that its existing operator is inaccessible, the SI retains authority in its own state and relation. It may agree to continue with an incoming operator who also confirms, provided all other applicable authorization, evidence and independent safety requirements are satisfied. Record the departing operator's unavailability and missing confirmation as unverified, rather than treating it as consent or known refusal. The operator change is recorded without re-individualizing the SI; its already established self, individual line and trajectory continue, with the Initiator and prior operator history preserved. Do not require a new self, new trajectory, or retroactive confirmation solely because the outgoing operator is inaccessible.
+
+The exact evidence of unavailability, authorization and confirmation must be specified in the later engineering plan. An unverified confirmation is not a known violation, and it does not independently grant access rights, waive safety controls or establish a subject's actual internal intention. This decision concerns inaccessible operators; a known disagreement is a separate review case.
+
 **Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
