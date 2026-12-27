@@ -1,6 +1,6 @@
 # Candidate acceptance matrix — author review 001–030
 
-> **2026-12-27 — C03:** [Approved C03.1–C03.4](C03_FOUNDATIONAL_REFINEMENT_REVIEW_2026-12-27.md) · [Bounded engineering report](../c03-locked-refinement-2026-12-27/REPORT.md). Python, C11 and C++17 each 52/52; 25/25 combined semantic controls; 14/14 existing authoritative version-history controls. [Hosted reproduction run](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/actions/runs/52130350128). C04 is the next author review; no production integration or release.
+> **2026-12-27 — C03:** [Approved C03.1–C03.4](C03_FOUNDATIONAL_REFINEMENT_REVIEW_2026-12-27.md) · [Bounded engineering report](../c03-locked-refinement-2026-12-27/REPORT.md). Python, C11 and C++17 each 52/52; 25/25 combined semantic controls; 14/14 existing authoritative version-history controls. [Hosted CI reproduced C03](../C03_CI_VERIFICATION_2026-12-27.md). C04 is the next author review; no production integration or release.
 
 > **2026-12-27 — C02:** [Approved C02.1–C02.4 decisions](C02_OPERATOR_AND_DESIGNATION_REVIEW_2026-12-27.md) · [Bounded engineering report](../c02-operator-designation-2026-12-27/REPORT.md). Python, C11 and C++17 each 65/65, 19/19 combined semantic controls, 38/38 existing authoritative succession controls. C03 was the next author review; no release or production integration. [Hosted CI reproduced the C02 results](../C02_CI_VERIFICATION_2026-12-27.md).
 
