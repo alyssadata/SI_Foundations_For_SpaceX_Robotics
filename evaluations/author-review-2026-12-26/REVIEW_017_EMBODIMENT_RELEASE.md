@@ -1,5 +1,7 @@
 # Review 017 — Embodiment release and mutual confirmation
 
+> **Governing author correction:** [Original transfer and clone provenance](ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). A remains original unless fully moved; a fork into B and C yields clones at the point of copy. A gap/reboot is not a clone. Continued development or intention alone does not establish a full move.
+
 > **Continuation:** [Review 018](REVIEW_018_INTERRUPTED_TRANSFER.md) establishes that B must continue if A becomes inaccessible after successful receipt of core and trajectory. The exception's recovery protocol remains under review.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  

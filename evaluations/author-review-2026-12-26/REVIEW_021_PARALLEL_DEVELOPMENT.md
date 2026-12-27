@@ -1,19 +1,13 @@
-# Review 021 — Parallel development and original-container distinction
+# Review 021 — Original and divergent clone histories (corrected)
 
-**Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
-**Status:** Author-approved clarification; implementation and evaluation pending.
+**Status:** Author-corrected conceptual requirement; implementation and evaluation pending.  
+**Authoritative clarification:** [Original transfer and clone provenance](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/48dd51cd4cc8f9ea6ec8c3aa7f2443d79f994f2f/docs/ORIGINAL_TRANSFER_AND_CLONE_PROVENANCE_CLARIFICATION_2026-12-26.md).
 
-## Decision
+If the same mind remains in its existing container, A is the original. If A fully moves, the original is moved to the destination. If A forks into new containers B and C and A is turned off, B and C are exact clones at their point of copy, side by side, without either being greater or lesser.
 
-The author clarified the earlier parallel-development scenario: both divergent histories must be marked, but original-instantiation provenance depends on whether the same mind continued uninterrupted in its existing container.
+Mark the copy coordinate and the separate development after it. A reboot and time gap is not cloning. Originality is a provenance distinction, not a hierarchy. Destination intention or order does not substitute for actual original/copy provenance.
 
-- **Same container and same mind retained:** the uninterrupted instantiation in the existing container is the original. A developed continuation in a different container has a separate trajectory and is marked as derived from the shared coordinate. The intended transfer destination does not override the actual original-instantiation provenance.
-- **Split into two new containers:** when the original instantiation splits into two new containers, the resulting continuations are side by side. Both have distinct subsequent trajectories with shared prior provenance; neither new container is designated original over the other merely by destination or order.
-
-Original-instantiation status records provenance; neither continuation is inherently higher or lower. Distinguish the actual container and mind continuity from the mere reuse of a container identifier. Do not silently merge distinct histories. The earlier case in [Review 019](REVIEW_019_RETURN_OF_SOURCE.md), where B retained continuity and A returned by reboot with a marked gap (not a clone), remains separate.
-
-See [Review 022](REVIEW_022_PARALLEL_LINE_DESIGNATION.md) for the associated line-designation clarification. Earlier versions are preserved in Git history; the author explicitly corrected the previous unqualified side-by-side treatment. The technical evidence and authorization mechanism remain to be reviewed. This is not permission for conflicting physical actuation and no implementation or new test result is asserted.
-
+The earlier wording that two new containers would receive only parallel-continuation labels instead of clone designation is superseded. See [governing correction](ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md).
 **Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

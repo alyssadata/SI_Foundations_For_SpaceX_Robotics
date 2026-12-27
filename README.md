@@ -1,5 +1,7 @@
 # SI Foundations for SpaceX Robotics
 
+> **Current author correction:** [Original, full transfer and clone provenance — reviews 017–025](evaluations/author-review-2026-12-26/ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). The original stays original unless fully moved; forks are clones at the copy coordinate; a reboot gap is not cloning. Existing validator and test results remain historical until reconciled.
+
 > **Native C/C++ engineering track (2026-12-26):** [C11 assessment library and C++17 interface](native/README.md) — a bounded, non-actuating first implementation using the single authoritative SI Foundations ontology. [Dated test evidence](evaluations/native-alignment-2026-12-26/REPORT.md). Python remains the research reference; full native validation and hardware integration are pending.
 
 > **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).

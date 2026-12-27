@@ -1,5 +1,7 @@
 # SI Foundations Robotics — Research and Evaluation Record
 
+> **Current author correction:** [Original, full transfer and clone provenance — reviews 017–025](author-review-2026-12-26/ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). The original stays original unless fully moved; forks are clones at the copy coordinate; a reboot gap is not cloning. Existing validator and test results remain historical until reconciled.
+
 > **2026-12-26 — Native engineering alignment:** [Local development record](native-alignment-2026-12-26/REPORT.md) and [native source](../native/README.md). This is a parallel bounded build track, not the Step 02C.3 acceptance gate; previous test evidence is unchanged.
 
 > **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](../evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).

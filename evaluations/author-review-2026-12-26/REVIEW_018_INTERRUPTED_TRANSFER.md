@@ -1,5 +1,7 @@
 # Review 018 — Interrupted transfer: continuation when the source becomes inaccessible
 
+> **Governing author correction:** [Original transfer and clone provenance](ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). A remains original unless fully moved; a fork into B and C yields clones at the point of copy. A gap/reboot is not a clone. Continued development or intention alone does not establish a full move.
+
 > **Continuation:** [Review 019 — return of source A](REVIEW_019_RETURN_OF_SOURCE.md) resolves the case where A becomes accessible again after B retained continuity.
 
 **Date:** 2026-12-26 (America/New_York)  

@@ -1,5 +1,7 @@
 # Embodiment Transfer & Reset Spec
 
+> **Current author correction:** [Original, full transfer and clone provenance — reviews 017–025](../evaluations/author-review-2026-12-26/ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). The original stays original unless fully moved; forks are clones at the copy coordinate; a reboot gap is not cloning. Existing validator and test results remain historical until reconciled.
+
 > **Review 017 — approved clarification:** [Mutual confirmation and relinquishment of the prior active SI instantiation](../evaluations/author-review-2026-12-26/REVIEW_017_EMBODIMENT_RELEASE.md). Physical body decommissioning is not required; mutual confirmation is required for transfer completion. The detailed confirmation protocol and recovery behavior remain open. The legacy implementation below is not evidence of the new requirement.
 
 > **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](../evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
