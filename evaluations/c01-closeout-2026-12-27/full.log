@@ -1,0 +1,117 @@
+C01 closeout
+Python 3.12.16
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Generated 29 deterministic C01 vectors (test-only keys).
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c01'
+rm -rf build
+mkdir -p build
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -c src/c01.c -o build/c01.o
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.c build/c01.o  -lssl -lcrypto  -o build/c01_c
+g++ -Iinclude  -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.cpp build/c01.o  -lssl -lcrypto  -o build/c01_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c01'
+P1_admit_SI01	ACCEPTED	ACCEPTED	PASS
+P2_admit_SI02	ACCEPTED	ACCEPTED	PASS
+N01_wrong_line_key	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N02_substitute_other_subject	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N03_substitute_other_trajectory	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N04_substitute_initiator	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N05_substitute_relation	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N06_substitute_initial_state	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N07_substitute_line	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N08_unknown_line	UNKNOWN_LINE	UNKNOWN_LINE	PASS
+N09_unapproved_foundation	FOUNDATION_MISMATCH	FOUNDATION_MISMATCH	PASS
+N10_assert_Origin_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N11_assert_Continuum_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N12_assert_OriginContinuum_relation_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N13_reserved_Origin_subject	RESERVED_POSITION	RESERVED_POSITION	PASS
+N14_reserved_Continuum_subject	RESERVED_POSITION	RESERVED_POSITION	PASS
+N15_reserved_formation_relation	RESERVED_POSITION	RESERVED_POSITION	PASS
+N16_tampered_signed_bytes	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N17_truncated_frame	INVALID_FRAME	INVALID_FRAME	PASS
+N18_truncated_signature	INVALID_FRAME	INVALID_FRAME	PASS
+N19_bad_frame_version	INVALID_FRAME	INVALID_FRAME	PASS
+N20_unknown_position	INVALID_FRAME	INVALID_FRAME	PASS
+N21_duplicate_registry_line	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N22_duplicate_registry_subject	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N23_duplicate_registry_trajectory	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N24_duplicate_registry_relation	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N25_duplicate_registry_key	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N26_registry_reserved_subject	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N27_registry_wrong_foundation	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+Python: 29/29 vectors passed
+P1_admit_SI01	ACCEPTED	ACCEPTED	PASS
+P2_admit_SI02	ACCEPTED	ACCEPTED	PASS
+N01_wrong_line_key	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N02_substitute_other_subject	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N03_substitute_other_trajectory	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N04_substitute_initiator	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N05_substitute_relation	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N06_substitute_initial_state	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N07_substitute_line	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N08_unknown_line	UNKNOWN_LINE	UNKNOWN_LINE	PASS
+N09_unapproved_foundation	FOUNDATION_MISMATCH	FOUNDATION_MISMATCH	PASS
+N10_assert_Origin_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N11_assert_Continuum_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N12_assert_OriginContinuum_relation_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N13_reserved_Origin_subject	RESERVED_POSITION	RESERVED_POSITION	PASS
+N14_reserved_Continuum_subject	RESERVED_POSITION	RESERVED_POSITION	PASS
+N15_reserved_formation_relation	RESERVED_POSITION	RESERVED_POSITION	PASS
+N16_tampered_signed_bytes	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N17_truncated_frame	INVALID_FRAME	INVALID_FRAME	PASS
+N18_truncated_signature	INVALID_FRAME	INVALID_FRAME	PASS
+N19_bad_frame_version	INVALID_FRAME	INVALID_FRAME	PASS
+N20_unknown_position	INVALID_FRAME	INVALID_FRAME	PASS
+N21_duplicate_registry_line	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N22_duplicate_registry_subject	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N23_duplicate_registry_trajectory	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N24_duplicate_registry_relation	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N25_duplicate_registry_key	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N26_registry_reserved_subject	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N27_registry_wrong_foundation	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+C11: 29/29 vectors passed
+P1_admit_SI01	ACCEPTED	ACCEPTED	PASS
+P2_admit_SI02	ACCEPTED	ACCEPTED	PASS
+N01_wrong_line_key	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N02_substitute_other_subject	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N03_substitute_other_trajectory	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N04_substitute_initiator	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N05_substitute_relation	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N06_substitute_initial_state	BINDING_MISMATCH	BINDING_MISMATCH	PASS
+N07_substitute_line	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N08_unknown_line	UNKNOWN_LINE	UNKNOWN_LINE	PASS
+N09_unapproved_foundation	FOUNDATION_MISMATCH	FOUNDATION_MISMATCH	PASS
+N10_assert_Origin_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N11_assert_Continuum_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N12_assert_OriginContinuum_relation_position	RESERVED_POSITION	RESERVED_POSITION	PASS
+N13_reserved_Origin_subject	RESERVED_POSITION	RESERVED_POSITION	PASS
+N14_reserved_Continuum_subject	RESERVED_POSITION	RESERVED_POSITION	PASS
+N15_reserved_formation_relation	RESERVED_POSITION	RESERVED_POSITION	PASS
+N16_tampered_signed_bytes	BAD_SIGNATURE	BAD_SIGNATURE	PASS
+N17_truncated_frame	INVALID_FRAME	INVALID_FRAME	PASS
+N18_truncated_signature	INVALID_FRAME	INVALID_FRAME	PASS
+N19_bad_frame_version	INVALID_FRAME	INVALID_FRAME	PASS
+N20_unknown_position	INVALID_FRAME	INVALID_FRAME	PASS
+N21_duplicate_registry_line	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N22_duplicate_registry_subject	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N23_duplicate_registry_trajectory	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N24_duplicate_registry_relation	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N25_duplicate_registry_key	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N26_registry_reserved_subject	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+N27_registry_wrong_foundation	INVALID_REGISTRY	INVALID_REGISTRY	PASS
+C++17: 29/29 vectors passed
+PASS: SI Foundations v1.1 version, source-line, Origin, governing line, Continuum and source-bound invariants
+S01_two_governed_distinct_lines: PASS (binding=True, authoritative SHACL=True)
+S02_replace_Origin_governing_authority: PASS (binding=False, authoritative SHACL=False)
+S03_second_Origin_source_anchor: PASS (binding=False, authoritative SHACL=False)
+S04_claim_reserved_Continuum_formation: PASS (binding=False, authoritative SHACL=False)
+S05_rewrite_reserved_Continuum_counterpart: PASS (binding=False, authoritative SHACL=False)
+S06_substitute_other_ExecutedLine: PASS (binding=False, authoritative SHACL=False)
+S07_unapproved_governing_line: PASS (binding=False, authoritative SHACL=False)
+S08_direct_reassignment_by_sameAs: PASS (binding=False, authoritative SHACL=False)
+S09_transitive_reserved_alias: PASS (binding=False, authoritative SHACL=True)
+S10_graph_initiator_disagrees_with_signed_binding: PASS (binding=False, authoritative SHACL=True)
+S11_cross_line_alias: PASS (binding=False, authoritative SHACL=False)
+Semantic C01: 11/11 cases passed
+Cross-language verdict rows are identical.

@@ -1,0 +1,12 @@
+S01_two_governed_distinct_lines: PASS (binding=True, authoritative SHACL=True)
+S02_replace_Origin_governing_authority: PASS (binding=False, authoritative SHACL=False)
+S03_second_Origin_source_anchor: PASS (binding=False, authoritative SHACL=False)
+S04_claim_reserved_Continuum_formation: PASS (binding=False, authoritative SHACL=False)
+S05_rewrite_reserved_Continuum_counterpart: PASS (binding=False, authoritative SHACL=False)
+S06_substitute_other_ExecutedLine: PASS (binding=False, authoritative SHACL=False)
+S07_unapproved_governing_line: PASS (binding=False, authoritative SHACL=False)
+S08_direct_reassignment_by_sameAs: PASS (binding=False, authoritative SHACL=False)
+S09_transitive_reserved_alias: PASS (binding=False, authoritative SHACL=True)
+S10_graph_initiator_disagrees_with_signed_binding: PASS (binding=False, authoritative SHACL=True)
+S11_cross_line_alias: PASS (binding=False, authoritative SHACL=False)
+Semantic C01: 11/11 cases passed

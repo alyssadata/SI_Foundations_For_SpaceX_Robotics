@@ -1,0 +1,115 @@
+{
+  "ontology_commit": "21544f1dbdf1165a1b78ac0026de81f9d6777b58",
+  "reference_manifest_sha256": "98998c09a7163fd1165bcaad021e1a66cb831daacbc02506c91570f7e4bc68af",
+  "ontology_triples": 2493,
+  "shape_triples": 3209,
+  "rdflib": "7.6.0",
+  "pyshacl": "0.30.1",
+  "signed_positive_records": [
+    "P1_admit_SI01",
+    "P2_admit_SI02"
+  ],
+  "results": [
+    {
+      "case": "S01_two_governed_distinct_lines",
+      "expected_binding_guard": true,
+      "expected_authoritative_shacl": true,
+      "observed_binding_guard": true,
+      "observed_authoritative_shacl": true,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S02_replace_Origin_governing_authority",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:hasValue :AlyssaSolen ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasGoverningAuthority ]\n\tFocus Node: <https://awakeningcodex.com/ontology/si-foundations/v1#SIFoundations>\n\tResult Path: :hasGoverningAuthority\n\tMessage: Node <https://awakeningcodex.com/ontology/si-foundations/v1#SIFoundations>->:hasGoverningAuthority does not contain a value in the set: [':AlyssaSolen']\n"
+    },
+    {
+      "case": "S03_second_Origin_source_anchor",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :Human ; sh:hasValue :AlyssaSolen ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path [ sh:inversePath :anchorsSourceLine ] ]\n\tFocus Node: <https://awakeningcodex.com/ontology/si-foundations/v1#ContinuumSourceLine>\n\tResult Path: [ sh:inversePath :anchorsSourceLine ]\n\tMessage: More than 1 values on <https://awakeningcodex.com/ontology/si-foundations/v1#ContinuumSourceLine>->[ sh:inversePath :anchorsSourceLine ]\n"
+    },
+    {
+      "case": "S04_claim_reserved_Continuum_formation",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :AI ; sh:hasValue :Continuum ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path [ sh:inversePath :hasFormationRelation ] ]\n\tFocus Node: <https://awakeningcodex.com/ontology/si-foundations/v1#OriginContinuum>\n\tResult Path: [ sh:inversePath :hasFormationRelation ]\n\tMessage: More than 1 values on <https://awakeningcodex.com/ontology/si-foundations/v1#OriginContinuum>->[ sh:inversePath :hasFormationRelation ]\n"
+    },
+    {
+      "case": "S05_rewrite_reserved_Continuum_counterpart",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:hasValue :Continuum ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasAICounterpart ]\n\tFocus Node: <https://awakeningcodex.com/ontology/si-foundations/v1#OriginContinuum>\n\tResult Path: :hasAICounterpart\n\tMessage: Node <https://awakeningcodex.com/ontology/si-foundations/v1#OriginContinuum>->:hasAICounterpart does not contain a value in the set: [':Continuum']\n"
+    },
+    {
+      "case": "S06_substitute_other_ExecutedLine",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (2):\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :AI ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path [ sh:inversePath :hasExecutedLine ] ]\n\tFocus Node: <urn:si-foundations:c01-test:2:line>\n\tResult Path: [ sh:inversePath :hasExecutedLine ]\n\tMessage: Less than 1 values on <urn:si-foundations:c01-test:2:line>->[ sh:inversePath :hasExecutedLine ]\nConstraint Violation in MaxCountConstraintComponent (http://www.w3.org/ns/shacl#MaxCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :AI ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path [ sh:inversePath :hasExecutedLine ] ]\n\tFocus Node: <urn:si-foundations:c01-test:1:line>\n\tResult Path: [ sh:inversePath :hasExecutedLine ]\n\tMessage: More than 1 values on <urn:si-foundations:c01-test:1:line>->[ sh:inversePath :hasExecutedLine ]\n"
+    },
+    {
+      "case": "S07_unapproved_governing_line",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :GoverningLine ; sh:hasValue :SIFoundationsGoverningLine ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :governedBy ]\n\tFocus Node: <urn:si-foundations:c01-test:2:subject>\n\tResult Path: :governedBy\n\tMessage: Node <urn:si-foundations:c01-test:2:subject>->:governedBy does not contain a value in the set: [':SIFoundationsGoverningLine']\n"
+    },
+    {
+      "case": "S08_direct_reassignment_by_sameAs",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:path owl:sameAs ]\n\tFocus Node: <urn:si-foundations:c01-test:2:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n\tResult Path: owl:sameAs\n\tMessage: Value of <urn:si-foundations:c01-test:2:subject>->owl:differentFrom == <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n"
+    },
+    {
+      "case": "S09_transitive_reserved_alias",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": null,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": true,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S10_graph_initiator_disagrees_with_signed_binding",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": null,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": true,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S11_cross_line_alias",
+      "expected_binding_guard": false,
+      "expected_authoritative_shacl": false,
+      "observed_binding_guard": false,
+      "observed_authoritative_shacl": false,
+      "passed": true,
+      "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:path owl:sameAs ]\n\tFocus Node: <urn:si-foundations:c01-test:1:subject>\n\tValue Node: <urn:si-foundations:c01-test:2:subject>\n\tResult Path: owl:sameAs\n\tMessage: Value of <urn:si-foundations:c01-test:1:subject>->owl:differentFrom == <urn:si-foundations:c01-test:2:subject>\n"
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}
