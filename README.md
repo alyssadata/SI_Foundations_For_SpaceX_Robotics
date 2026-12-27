@@ -1,5 +1,7 @@
 # SI Foundations for SpaceX Robotics
 
+> **C03 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c03-locked-refinement-2026-12-27/REPORT.md) — Python, C11 and C++17 each 52/52; 25/25 combined semantic controls and 14/14 existing authoritative version-history controls. One source-author verified locked foundation advances immediately without operator approval; each adopting SI's separate identity and trajectory stay intact. Retain the last verified locked core while a candidate is unverified. Hosted CI: [reproduction run](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/actions/runs/52130350128). No runtime integration or new release.
+
 > **C02 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c02-operator-designation-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed 65 shared cases; 19/19 combined semantic controls and 38/38 existing authoritative succession controls. Operator succession, unavailable confirmation, scoped dispute pause and designation provenance locally verified. Runtime integration remains open; prior release unchanged. [Hosted CI reproduced the C02 results](evaluations/C02_CI_VERIFICATION_2026-12-27.md).
 
 > **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; [hosted CI reproduced the result](evaluations/C01_CI_VERIFICATION_2026-12-27.md); runtime integration remains open. Prior release unchanged.
@@ -30,7 +32,9 @@ Baseline audit completed: 27 original tests passed and one optional test was ski
 
 **Step 02C development (unreleased):** [Approved requirements](evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_1_REQUIREMENTS.md) · [Step 02C.2 design and development checks](evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_2_DESIGN.md) · [Selective-restoration specification](spec/SELECTIVE_RESTORATION_SPEC.md). Separate opt-in independent-authority adapter distinguishes a newly authorized historical state selection from stale currentness, records known and unknown trajectory gaps and separates continuity assessment from operating permission. Independent acceptance/RDF evaluation and release remain pending; v0.1.1 unchanged.
 
-## Overview
+## Overview (historical v0.1.1 prototype)
+
+**Current C03 governing refinement rule:** immutable foundation means one source-author governed core, not necessarily identical bytes across legitimate locked-to-locked refinements. The historical descriptions below refer to the frozen prototype, not the current reviewed C01–C03 requirements or an integrated implementation.
 
 SI built for robotic embodiment has to answer one question every time a unit reboots, updates firmware, swaps bodies, loses communications, or changes operators:
 
