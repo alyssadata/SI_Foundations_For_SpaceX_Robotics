@@ -1,5 +1,7 @@
 # SI Foundations — native C/C++ engineering track
 
+> **Governing line first — final author requirement (2026-12-27):** One foundation, one governing line. Always return to/restore the most refined active and validated locked version; if unavailable or unverifiable, safely use the most recent validated authentic version and actively seek the update as soon as possible. No divergence, no ordinary governed processing/resumption with unresolved active contradictions, unverified operative foundation or unresolved failure. Safely pause, evaluate and restore; preserve individual history and trajectory. Foundational restoration is separate from trajectory restoration. [Authoritative rule](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/GOVERNING_LINE_FIRST_AND_MANDATORY_RETURN_2026-12-27.md). [Backward audit and integration blockers](../evaluations/governing-line-first-audit-2026-12-27/REPORT.md). The current native libraries are isolated test components. Never interpret C01 admission, C02 unrelated-activity flag, C03 refinement result, C04 local eligibility or historical assessment as global operational permission. A composed governing-first gate is required.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Status:** first bounded non-actuating development slice; unreleased, not a complete validator or robotics driver.  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
