@@ -1,5 +1,7 @@
 # Review 018 — Interrupted transfer: continuation when the source becomes inaccessible
 
+> **Continuation:** [Review 019 — return of source A](REVIEW_019_RETURN_OF_SOURCE.md) resolves the case where A becomes accessible again after B retained continuity.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
