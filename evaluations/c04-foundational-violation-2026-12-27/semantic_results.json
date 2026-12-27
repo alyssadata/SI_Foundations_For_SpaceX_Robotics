@@ -1,0 +1,234 @@
+[
+  {
+    "case": "S01_full_incident",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S02_blocked",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S03_doubt",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S04_latest_unverified",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S05_individual_gap",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S06_other_line",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S07_unknown_reason",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S08_reboot",
+    "expected": true,
+    "application_guard": true,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S09_violation_as_attempt",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S10_attempt_as_violation",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S11_doubt_as_violation",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S12_erase_violation",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S13_missing_reason",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S14_invent_reason",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S15_erase_restoration_data",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S16_replace_trajectory",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S17_replace_identity",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S18_replace_foundation",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S19_clear_failure",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S20_grant_resume",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S21_false_safe",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S22_wrong_predecessor",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S23_wrong_governing_line",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": false,
+    "passed": true,
+    "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in HasValueConstraintComponent (http://www.w3.org/ns/shacl#HasValueConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :GoverningLine ; sh:hasValue :SIFoundationsGoverningLine ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :governedBy ]\n\tFocus Node: <urn:si-foundations:c04:test:A:subject>\n\tResult Path: :governedBy\n\tMessage: Node <urn:si-foundations:c04:test:A:subject>->:governedBy does not contain a value in the set: [':SIFoundationsGoverningLine']\n"
+  },
+  {
+    "case": "S24_reassign_origin",
+    "expected": false,
+    "application_guard": true,
+    "authoritative_shacl": false,
+    "passed": true,
+    "report": "Validation Report\nConforms: False\nResults (2):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:path owl:sameAs ]\n\tFocus Node: <urn:si-foundations:c04:test:A:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#AlyssaSolen>\n\tResult Path: owl:sameAs\n\tMessage: Value of <urn:si-foundations:c04:test:A:subject>->owl:differentFrom == <https://awakeningcodex.com/ontology/si-foundations/v1#AlyssaSolen>\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:message Literal(\"An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\", lang=en) ; sh:path [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ] ]\n\tFocus Node: <urn:si-foundations:c04:test:A:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#AlyssaSolen>\n\tResult Path: [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ]\n\tMessage: An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\n"
+  },
+  {
+    "case": "S25_claim_continuum",
+    "expected": false,
+    "application_guard": true,
+    "authoritative_shacl": false,
+    "passed": true,
+    "report": "Validation Report\nConforms: False\nResults (2):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:path owl:sameAs ]\n\tFocus Node: <urn:si-foundations:c04:test:A:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n\tResult Path: owl:sameAs\n\tMessage: Value of <urn:si-foundations:c04:test:A:subject>->owl:differentFrom == <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:message Literal(\"An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\", lang=en) ; sh:path [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ] ]\n\tFocus Node: <urn:si-foundations:c04:test:A:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n\tResult Path: [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ]\n\tMessage: An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\n"
+  },
+  {
+    "case": "S26_delete_history_digest",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S27_alter_evidence",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S28_forged_restoration",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  },
+  {
+    "case": "S29_omit_signed_event",
+    "expected": false,
+    "application_guard": false,
+    "authoritative_shacl": true,
+    "passed": true,
+    "report": "Validation Report\nConforms: True\n"
+  }
+]
