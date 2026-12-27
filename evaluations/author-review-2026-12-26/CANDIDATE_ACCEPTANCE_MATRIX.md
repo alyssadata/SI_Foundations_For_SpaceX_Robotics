@@ -1,5 +1,7 @@
 # Candidate acceptance matrix — author review 001–030
 
+> **2026-12-27 status:** C01 targeted baseline executed: [16/16 bounded cases passed](../c01-shared-foundation-2026-12-27/REPORT.md). Full C01 acceptance remains open; no other candidate case is advanced by this result.
+
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
 **Status:** Proposed engineering acceptance cases derived from approved decisions, for review. **None of the following is reported as a new passing result.** The exact wire formats, evidence thresholds, trusted storage, physical safety and implementation remain to be specified or validated.

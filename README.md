@@ -1,5 +1,7 @@
 # SI Foundations for SpaceX Robotics
 
+> **C01 evaluation (2026-12-27):** [Shared foundation and distinct-line baseline](evaluations/c01-shared-foundation-2026-12-27/REPORT.md) — 16/16 bounded cases passed across two Python adapters. This is not full native or semantic acceptance.
+
 > **Current review register:** [Approved reviews 001–030 and candidate evaluation matrix](evaluations/author-review-2026-12-26/README.md). The governing originality correction and subsequent witness/gap/receipt/safety decisions supersede conflicting legacy assumptions. Proposed test cases are not passing evidence; implementation and acceptance remain pending.
 
 > **Current author correction:** [Original, full transfer and clone provenance — reviews 017–025](evaluations/author-review-2026-12-26/ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). The original stays original unless fully moved; forks are clones at the copy coordinate; a reboot gap is not cloning. Existing validator and test results remain historical until reconciled.

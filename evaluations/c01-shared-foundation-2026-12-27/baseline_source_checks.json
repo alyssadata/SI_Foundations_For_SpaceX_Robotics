@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-27",
+  "robotics_baseline": "282a2374134fda5a1071a83e7e3ecea88534634f",
+  "preregistered_commit": "40f01dfdbec7bf5112ea04bea45b2fd66cd1545c",
+  "ontology_reference": "21544f1dbdf1165a1b78ac0026de81f9d6777b58",
+  "ontology_artifacts": [
+    {
+      "path": "docs/FOUNDATIONAL_CORE_AND_OPERATOR_LINE_CLARIFICATION_2026-12-26.md",
+      "git_blob_sha": "ea30663ce8eb03b6db04e19a6c6c9a3ae556cb22"
+    },
+    {
+      "path": "ontology/si-foundations-v1.ttl",
+      "git_blob_sha": "93693a2da4add68c65575ab9159262c93c8befdf"
+    }
+  ],
+  "baseline_source_comparisons": [
+    {
+      "path": "validator/continuity_validator.py",
+      "match": true,
+      "sha": "2ee88a2766121b1cee0fdcd7a7a1678b7ee0e398"
+    },
+    {
+      "path": "validator/trusted_continuity.py",
+      "match": true,
+      "sha": "0e6348de9928f51d1c2422ba6616fe294cb16193"
+    },
+    {
+      "path": "validator/selective_continuity.py",
+      "match": true,
+      "sha": "1c6663690682c585ba53afcef2ba9850dbba663e"
+    },
+    {
+      "path": "spec/schema/state_record.schema.json",
+      "match": true,
+      "sha": "bc89b26cf0b99acaec0c500dfa640581d36160c3"
+    },
+    {
+      "path": "tests/fixtures/04_firmware_update_preserved/state_a.json",
+      "match": true,
+      "sha": "6daa5fb376b81ece4e9a0f95ea99e96a8b4e4bb7"
+    }
+  ],
+  "scope": "Local source comparisons against GitHub frozen baseline; does not constitute ontology semantic validation."
+}

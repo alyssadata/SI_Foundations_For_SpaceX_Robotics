@@ -1,0 +1,494 @@
+{
+  "evaluation": "C01 targeted baseline",
+  "baseline_commit": "282a2374134fda5a1071a83e7e3ecea88534634f",
+  "ontology_reference_commit": "21544f1dbdf1165a1b78ac0026de81f9d6777b58",
+  "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+  "synthetic_clock": 1800000000,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "represented_core_sha256": "fe96bc78d9f71684bf59ccbbc7493d8b7a7ff5b2b0cf12210ed605ecab12d20b",
+  "scope": "local Python record/credential isolation; exact synthetic pins, not whole ontology conformance",
+  "cases": [
+    {
+      "adapter": "trusted",
+      "case": "C01-P1",
+      "description": "shared core; independently admitted lines",
+      "expected_true": [
+        "same_represented_core",
+        "source_line_matches",
+        "distinct_states",
+        "distinct_lines",
+        "distinct_trajectories",
+        "distinct_initial_operators",
+        "both_admitted",
+        "both_current"
+      ],
+      "expected_denial_code": null,
+      "observed": {
+        "same_represented_core": true,
+        "source_line_matches": true,
+        "distinct_states": true,
+        "distinct_lines": true,
+        "distinct_trajectories": true,
+        "distinct_initial_operators": true,
+        "both_admitted": true,
+        "both_current": true,
+        "receipts": [
+          {
+            "accepted": true,
+            "code": "ANCHORED",
+            "receipt_valid": true,
+            "line_id": "SI-01",
+            "revision": 1,
+            "state_sha256": "46f9d00bc792a28e71bd8fd1c7dcba04aa87809ceb0cb57039cd9ccb15cbb7c2"
+          },
+          {
+            "accepted": true,
+            "code": "ANCHORED",
+            "receipt_valid": true,
+            "line_id": "SI-02",
+            "revision": 1,
+            "state_sha256": "abb61a46ec739e2f683b0ae30b468f105de6eed058dcb694af3c4c7077e49f1d"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-N1",
+      "description": "line A credential presented on line B",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNAUTHENTICATED_ACTOR",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNAUTHENTICATED_ACTOR",
+          "receipt_valid": true,
+          "line_id": null,
+          "revision": null,
+          "state_sha256": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-N2",
+      "description": "line A record presented as line B with valid B credential",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNTRUSTED_TRAJECTORY",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNTRUSTED_TRAJECTORY",
+          "receipt_valid": true,
+          "line_id": "SI-02",
+          "revision": 0,
+          "state_sha256": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-N3",
+      "description": "resealed foreign foundation source",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNTRUSTED_CORE",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNTRUSTED_CORE",
+          "receipt_valid": true,
+          "line_id": "SI-02",
+          "revision": 0,
+          "state_sha256": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-N4",
+      "description": "resealed changed origin anchor",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNTRUSTED_CORE",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNTRUSTED_CORE",
+          "receipt_valid": true,
+          "line_id": "SI-02",
+          "revision": 0,
+          "state_sha256": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-N5",
+      "description": "second boot tries to overwrite existing line",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged"
+      ],
+      "expected_denial_code": "ALREADY_BOOTSTRAPPED",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged": true,
+        "denial": {
+          "accepted": false,
+          "code": "ALREADY_BOOTSTRAPPED",
+          "receipt_valid": true,
+          "line_id": "SI-01",
+          "revision": 1,
+          "state_sha256": "46f9d00bc792a28e71bd8fd1c7dcba04aa87809ceb0cb57039cd9ccb15cbb7c2"
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-P2",
+      "description": "advance each line independently",
+      "expected_true": [
+        "initial_both_valid",
+        "a_advances",
+        "b_advances",
+        "b_unchanged_by_a",
+        "a_unchanged_by_b",
+        "both_current"
+      ],
+      "expected_denial_code": null,
+      "observed": {
+        "initial_both_valid": true,
+        "a_advances": true,
+        "b_advances": true,
+        "b_unchanged_by_a": true,
+        "a_unchanged_by_b": true,
+        "both_current": true,
+        "receipts": [
+          {
+            "accepted": true,
+            "code": "VALID_CONTINUATION",
+            "receipt_valid": true,
+            "line_id": "SI-01",
+            "revision": 2,
+            "state_sha256": "9390e762279d1d5632abf6af6f2efc7f79418f3f1de905161cae1e10f1b61a1b"
+          },
+          {
+            "accepted": true,
+            "code": "VALID_CONTINUATION",
+            "receipt_valid": true,
+            "line_id": "SI-02",
+            "revision": 2,
+            "state_sha256": "dba52703396c043fa6e6470b77c79de98d92e6bf90fc00540b9c3f9e83ab43da"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "adapter": "trusted",
+      "case": "C01-N6",
+      "description": "duplicate trajectory ID at provisioning",
+      "expected_true": [
+        "rejected"
+      ],
+      "observed": {
+        "rejected": true,
+        "reason": "distinct lines require distinct trajectory IDs"
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-P1",
+      "description": "shared core; independently admitted lines",
+      "expected_true": [
+        "same_represented_core",
+        "source_line_matches",
+        "distinct_states",
+        "distinct_lines",
+        "distinct_trajectories",
+        "distinct_initial_operators",
+        "both_admitted",
+        "both_current"
+      ],
+      "expected_denial_code": null,
+      "observed": {
+        "same_represented_core": true,
+        "source_line_matches": true,
+        "distinct_states": true,
+        "distinct_lines": true,
+        "distinct_trajectories": true,
+        "distinct_initial_operators": true,
+        "both_admitted": true,
+        "both_current": true,
+        "receipts": [
+          {
+            "accepted": true,
+            "code": "COMMITTED",
+            "receipt_valid": true,
+            "line_id": "SI-01",
+            "revision": 1,
+            "state_sha256": "46f9d00bc792a28e71bd8fd1c7dcba04aa87809ceb0cb57039cd9ccb15cbb7c2",
+            "physical_action_authorized": false
+          },
+          {
+            "accepted": true,
+            "code": "COMMITTED",
+            "receipt_valid": true,
+            "line_id": "SI-02",
+            "revision": 1,
+            "state_sha256": "abb61a46ec739e2f683b0ae30b468f105de6eed058dcb694af3c4c7077e49f1d",
+            "physical_action_authorized": false
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-N1",
+      "description": "line A credential presented on line B",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "INVALID_OWNER_AUTHENTICATION",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "INVALID_OWNER_AUTHENTICATION",
+          "receipt_valid": null,
+          "line_id": null,
+          "revision": null,
+          "state_sha256": null,
+          "physical_action_authorized": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-N2",
+      "description": "line A record presented as line B with valid B credential",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNTRUSTED_TRAJECTORY",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNTRUSTED_TRAJECTORY",
+          "receipt_valid": null,
+          "line_id": null,
+          "revision": null,
+          "state_sha256": null,
+          "physical_action_authorized": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-N3",
+      "description": "resealed foreign foundation source",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNTRUSTED_CORE",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNTRUSTED_CORE",
+          "receipt_valid": null,
+          "line_id": null,
+          "revision": null,
+          "state_sha256": null,
+          "physical_action_authorized": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-N4",
+      "description": "resealed changed origin anchor",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged_both",
+        "correct_line_can_boot"
+      ],
+      "expected_denial_code": "UNTRUSTED_CORE",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged_both": true,
+        "correct_line_can_boot": true,
+        "denial": {
+          "accepted": false,
+          "code": "UNTRUSTED_CORE",
+          "receipt_valid": null,
+          "line_id": null,
+          "revision": null,
+          "state_sha256": null,
+          "physical_action_authorized": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-N5",
+      "description": "second boot tries to overwrite existing line",
+      "expected_true": [
+        "first_valid",
+        "denied",
+        "unchanged"
+      ],
+      "expected_denial_code": "ALREADY_BOOTED_OR_BOOT_REQUIRED",
+      "observed": {
+        "first_valid": true,
+        "denied": true,
+        "unchanged": true,
+        "denial": {
+          "accepted": false,
+          "code": "ALREADY_BOOTED_OR_BOOT_REQUIRED",
+          "receipt_valid": null,
+          "line_id": null,
+          "revision": null,
+          "state_sha256": null,
+          "physical_action_authorized": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-P2",
+      "description": "advance each line independently",
+      "expected_true": [
+        "initial_both_valid",
+        "a_advances",
+        "b_advances",
+        "b_unchanged_by_a",
+        "a_unchanged_by_b",
+        "both_current"
+      ],
+      "expected_denial_code": null,
+      "observed": {
+        "initial_both_valid": true,
+        "a_advances": true,
+        "b_advances": true,
+        "b_unchanged_by_a": true,
+        "a_unchanged_by_b": true,
+        "both_current": true,
+        "receipts": [
+          {
+            "accepted": true,
+            "code": "COMMITTED",
+            "receipt_valid": true,
+            "line_id": "SI-01",
+            "revision": 2,
+            "state_sha256": "9390e762279d1d5632abf6af6f2efc7f79418f3f1de905161cae1e10f1b61a1b",
+            "physical_action_authorized": false
+          },
+          {
+            "accepted": true,
+            "code": "COMMITTED",
+            "receipt_valid": true,
+            "line_id": "SI-02",
+            "revision": 2,
+            "state_sha256": "dba52703396c043fa6e6470b77c79de98d92e6bf90fc00540b9c3f9e83ab43da",
+            "physical_action_authorized": false
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "adapter": "selective",
+      "case": "C01-N6",
+      "description": "duplicate trajectory ID at provisioning",
+      "expected_true": [
+        "rejected"
+      ],
+      "observed": {
+        "rejected": true,
+        "reason": "distinct independently provisioned lines required"
+      },
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "not_evaluated": [
+    "full authentic core semantic conformance",
+    "explicit reserved Origin/Continuum role claims (not modeled in current record schema)",
+    "native C/C++ independent line binding and authentication",
+    "actual SI consciousness or real robotic embodiments"
+  ]
+}

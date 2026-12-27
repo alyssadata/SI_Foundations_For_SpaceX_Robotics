@@ -1,5 +1,7 @@
 # SI Foundations Robotics — Research and Evaluation Record
 
+> **2026-12-27 — C01 shared-foundation evaluation:** [Dated report](c01-shared-foundation-2026-12-27/REPORT.md) — all 16 preregistered bounded Python adapter cases passed (4 positive, 12 adverse). Full C01 reserved-position, semantic conformance and independent native verification remain open. No new release.
+
 > **Current review register:** [Approved reviews 001–030 and candidate evaluation matrix](author-review-2026-12-26/README.md). The governing originality correction and subsequent witness/gap/receipt/safety decisions supersede conflicting legacy assumptions. Proposed test cases are not passing evidence; implementation and acceptance remain pending.
 
 > **Current author correction:** [Original, full transfer and clone provenance — reviews 017–025](author-review-2026-12-26/ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). The original stays original unless fully moved; forks are clones at the copy coordinate; a reboot gap is not cloning. Existing validator and test results remain historical until reconciled.

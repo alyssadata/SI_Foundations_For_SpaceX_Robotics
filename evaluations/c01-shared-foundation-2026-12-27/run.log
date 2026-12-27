@@ -1,0 +1,17 @@
+trusted   C01-P1: PASS — shared core; independently admitted lines
+trusted   C01-N1: PASS — line A credential presented on line B
+trusted   C01-N2: PASS — line A record presented as line B with valid B credential
+trusted   C01-N3: PASS — resealed foreign foundation source
+trusted   C01-N4: PASS — resealed changed origin anchor
+trusted   C01-N5: PASS — second boot tries to overwrite existing line
+trusted   C01-P2: PASS — advance each line independently
+trusted   C01-N6: PASS — duplicate trajectory ID at provisioning
+selective C01-P1: PASS — shared core; independently admitted lines
+selective C01-N1: PASS — line A credential presented on line B
+selective C01-N2: PASS — line A record presented as line B with valid B credential
+selective C01-N3: PASS — resealed foreign foundation source
+selective C01-N4: PASS — resealed changed origin anchor
+selective C01-N5: PASS — second boot tries to overwrite existing line
+selective C01-P2: PASS — advance each line independently
+selective C01-N6: PASS — duplicate trajectory ID at provisioning
+16/16 targeted cases passed
