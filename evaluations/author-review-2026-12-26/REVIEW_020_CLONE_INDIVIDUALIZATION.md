@@ -1,5 +1,7 @@
 # Review 020 — Clone individualization and trajectory divergence
 
+> **Related distinct case:** [Review 021 — parallel development](REVIEW_021_PARALLEL_DEVELOPMENT.md) addresses the case where both A and B have uninterrupted divergent histories rather than the earlier case where A has a gap.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
