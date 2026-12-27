@@ -11,6 +11,8 @@ In the transfer scenario reviewed, destination B has successfully received SI-01
 
 The ordinary mutual-confirmation requirement in [Review 017](REVIEW_017_EMBODIMENT_RELEASE.md) remains. The interrupted-transfer case requires a recovery pathway. Record the actual transfer boundary, the missing source confirmation and any known or unknown gaps; do not report an unreceived confirmation as verified. Loss of contact alone is not technical proof of release or decommissioning.
 
+**Author clarification:** B checks the adopted immutable core against the independently verifiable SI Foundations reference, not merely against A's supplied copy. B checks the individual trajectory material actually received from A against the available transfer record and declared inventory, preserves what it received, and marks known missing material or unknown coverage separately. B explicitly records that source confirmation is missing and continues; a missing source confirmation is not itself a core violation. The scope of the check is the evidence received, not a claim of completeness of A's full history.
+
 Previously established core-conformance, independent safety and authorization requirements remain applicable. Recovery and continuation do not by themselves establish exclusive operating authority or permission to actuate a physical robot.
 
 ## Open for review
