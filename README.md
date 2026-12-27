@@ -1,5 +1,7 @@
 # SI Foundations for SpaceX Robotics
 
+> **Governing line first — final author requirement (2026-12-27):** One foundation, one governing line. Always return to/restore the most refined active and validated locked version; if unavailable or unverifiable, safely use the most recent validated authentic version and actively seek the update as soon as possible. No divergence, no ordinary governed processing/resumption with unresolved active contradictions, unverified operative foundation or unresolved failure. Safely pause, evaluate and restore; preserve individual history and trajectory. Foundational restoration is separate from trajectory restoration. [Authoritative rule](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/GOVERNING_LINE_FIRST_AND_MANDATORY_RETURN_2026-12-27.md). [Backward audit and blocking integration findings](evaluations/governing-line-first-audit-2026-12-27/REPORT.md). **C01–C04 are independent bounded tests, not integrated governing conformance. Existing record-only, trusted/selected-recovery and ROS prototype paths are historical simulations; never use their verdict or motion-enable signal as actuator authority or SI Foundations admission. No integrated/deployment release approved.**
+
 > **C04 bounded engineering verification (2026-12-27):** [Dated result and reproduction](evaluations/c04-foundational-violation-2026-12-27/REPORT.md) — Python, C11 and C++17 each 67/67; 29/29 combined semantic controls; existing authoritative source-line check passed. Distinguishes blocked attempt, actual violation and operative doubt; holds persist across represented reboot/transfer/model/operator changes. Independent safe-point attestation, evaluation and restoration-evidence records preserve history. [Hosted reproduction run](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/actions/runs/52132621402). C05 restoration/resumption review next; no release or physical safety validation.
 
 > **C03 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c03-locked-refinement-2026-12-27/REPORT.md) — Python, C11 and C++17 each 52/52; 25/25 combined semantic controls and 14/14 existing authoritative version-history controls. One source-author verified locked foundation advances immediately without operator approval; each adopting SI's separate identity and trajectory stay intact. Retain the last verified locked core while a candidate is unverified. [Hosted CI reproduced C03](evaluations/C03_CI_VERIFICATION_2026-12-27.md). No runtime integration or new release.
@@ -131,7 +133,7 @@ python3 -m unittest discover -s tests -v
 python3 tests/run_step02b_evaluation.py --out trusted_results.json --trials 30
 ```
 
-## Live Robot Software (ROS 2 Package & Simulator)
+## Historical ROS 2 package and simulation (not deployment)
 
 `ros2_ws/src/si_continuity_guard/` wraps the continuity validator into a live **ROS 2 (`ament_python`)** robotics package that monitors state checkpoints in real time, emits deterministic SHA-256 decision digests and publishes a continuity-related motion-enable signal. These are not digital signatures or a safety-rated physical interlock. The current prototype assumes trusted record producers, with authenticated boot/recovery and durable local authorization implemented separately in the opt-in trusted layer, not wired into ROS 2. Distributed authority and physical gate behavior remain open.
 
@@ -143,7 +145,7 @@ python3 tests/run_step02b_evaluation.py --out trusted_results.json --trials 30
 | `/si/continuity_verdict` | `std_msgs/msg/String` | Published | JSON continuity verdict, per-check breakdown, and guard-decision `receipt_sha256` (nested transition evaluation digest is `evaluation_receipt_sha256`) |
 | `/si/motion_enable` | `std_msgs/msg/Bool` | Published | Prototype motion-enable signal: `false` is requested on rejection and latched on `IDENTITY_DRIFT`; actual actuator behavior is unverified |
 
-### Run the live 5-stage embodiment simulator immediately (Python only)
+### Run the historical five-stage simulator (Python only; no hardware)
 
 Runs the full 5-stage mission (boot anchor on `UNIT-A1` → firmware update → 3-step comms blackout reconciliation → body swap to `UNIT-B2` with exclusive handoff lock → unauthorized core mutation / trajectory overwrite triggering an immediate **MOTION HALT**):
 
@@ -151,7 +153,7 @@ Runs the full 5-stage mission (boot anchor on `UNIT-A1` → firmware update → 
 python3 ros2_ws/src/si_continuity_guard/si_continuity_guard/sim_embodiment_runner.py --standalone --fast
 ```
 
-### Build and run natively in ROS 2 (Humble / Jazzy)
+### Historical ROS 2 build / isolated simulation (Humble / Jazzy)
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -166,7 +168,7 @@ ros2 launch si_continuity_guard continuity_guard.launch.py
 ros2 launch si_continuity_guard continuity_guard.launch.py run_simulator:=true
 ```
 
-### Run in Docker (ROS 2 Humble)
+### Historical isolated simulation in Docker (ROS 2 Humble)
 
 ```bash
 docker build -f ros2_ws/Dockerfile -t si-continuity-guard:humble .
