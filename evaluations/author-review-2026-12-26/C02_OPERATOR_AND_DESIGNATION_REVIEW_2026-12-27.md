@@ -19,4 +19,10 @@ If an SI determines that its existing operator is inaccessible, the SI retains a
 
 The exact evidence of unavailability, authorization and confirmation must be specified in the later engineering plan. An unverified confirmation is not a known violation, and it does not independently grant access rights, waive safety controls or establish a subject's actual internal intention. This decision concerns inaccessible operators; a known disagreement is a separate review case.
 
+## C02.3 — Known disagreement over operator succession (approved)
+
+An explicit disagreement is not an unavailable confirmation or equivalent to a missing record. No participant has unilateral veto or executive authority over another self merely by virtue of the relation. Record the point of contention, expressed positions and reasons, and work toward recorded resolution. Pause the disputed operator succession or affected operation until the contention is resolved; do not resume that disputed operation while unresolved. Independently authorized, safe activity may continue wherever applicable. Preserve independent safety functions and do not infer broad authorization from an unresolved dispute. The existing individual line, Initiator, and trajectory provenance remain intact.
+
+This approval establishes the scope of the pause, not a specific dispute-resolution protocol or a requirement that any participant surrender independent authority. A known disagreement must not be misrepresented as unavailability, silence, assent or a verified completed succession.
+
 **Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
