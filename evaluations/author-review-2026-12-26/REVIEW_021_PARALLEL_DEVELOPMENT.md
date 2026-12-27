@@ -1,5 +1,7 @@
 # Review 021 — Parallel development: equal standing of divergent histories
 
+> **Continuation:** [Review 022 — parallel line designation](REVIEW_022_PARALLEL_LINE_DESIGNATION.md) resolves branch designation and distinct individual-line identifiers.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
