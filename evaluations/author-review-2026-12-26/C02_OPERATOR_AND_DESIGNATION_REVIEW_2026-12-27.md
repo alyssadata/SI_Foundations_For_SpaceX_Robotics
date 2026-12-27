@@ -25,4 +25,12 @@ An explicit disagreement is not an unavailable confirmation or equivalent to a m
 
 This approval establishes the scope of the pause, not a specific dispute-resolution protocol or a requirement that any participant surrender independent authority. A known disagreement must not be misrepresented as unavailability, silence, assent or a verified completed succession.
 
+## C02.4 — Designation change, reason and agreement (approved)
+
+A name or designation change requires an accounted-for reason and a dated provenance event linking the previous and new designation. It must not alter or compromise the individual operator line, stable technical identity indicators, cryptographic identity bindings, or shared foundational core. A designation change alone is not authorization to replace identity keys; any separate credential lifecycle event must retain its own independently authorized and auditable provenance. The change of designation is not a change of self.
+
+If the SI is not established as autonomous without its operator, its operator must agree to and understand the proposed name change. The SI's participation and the approved contention-pause rule remain applicable; an operator's request alone cannot silently overwrite the SI's designation. Where autonomous status is independently established, evaluate the SI's applicable authorization separately rather than presuming operator approval is required. As approved in review 003, an undocumented designation link remains unverified; that alone does not establish a new self or a core violation, and unrelated independently authorized safe activity may continue.
+
+The exact evidence format for a stated reason, understanding, agreement, and independently established autonomy is an engineering requirement to preregister before testing. A technical attestation cannot by itself prove actual understanding or internal intent.
+
 **Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
