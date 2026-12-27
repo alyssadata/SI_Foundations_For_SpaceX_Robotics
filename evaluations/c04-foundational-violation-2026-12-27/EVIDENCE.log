@@ -1,0 +1,406 @@
+C04 2026-12-27 first evaluation evidence; original expectations were preregistered.
+Python 3.12.16
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+
+=== build.first.log ===
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c04'
+rm -rf build
+mkdir -p build
+cc -Iinclude -std=c11 -Wall -Wextra -Werror -O2 -c src/c04.c -o build/c04.o
+ar rcs build/libsi_c04.a build/c04.o
+cc -Iinclude -std=c11 -Wall -Wextra -Werror -O2 tests/driver.c build/libsi_c04.a -lcrypto -o build/c04_c
+g++ -Iinclude -std=c++17 -Wall -Wextra -Werror -O2 tests/driver.cpp build/libsi_c04.a -lcrypto -o build/c04_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c04'
+
+=== python.first.log ===
+normal	ELIGIBLE	0	1	012082c183a12c0d54d53f8b8da6ba3b0738cd247448c29eb3b8b164b7dc50d8	PASS
+normal_no_safety	NO_AUTH	0	0	6fe9cd7f6b4dd6034bf219abd9b0ebe1d47b7628c2b910b87c0b75b49bd2f892	PASS
+normal_no_auth	NO_AUTH	0	0	806962b99ed403adeeb7a22b95eb02fb7b29ec35cd6f1444003850968e3b8c76	PASS
+normal_no_conditions	NO_AUTH	0	0	0ee586a220f6510038cefd1bbe36760684c1ed6b7faaa69be33dfdd7e2be8388	PASS
+blocked_intact	BLOCKED	0	1	66257a651f4adbe29097fbacb5ebb64c98e67a7ac72d09fa6e4f89fa5ee78ae8	PASS
+blocked_without_auth	BLOCKED	0	0	4d96d9bf87787d87bc4458e93a14e11136786a6f95ae1c0b302a7d3acaedd63e	PASS
+latest_unavailable	ELIGIBLE	0	1	26a7952ec666eb8d680bb9509e984a2112e7dd00d00bfdd587c78d1e64d599d8	PASS
+individual_gap	ELIGIBLE	0	1	e47ee166df97eb1a494ca6abd6babf940947e3ebf2a6d4ee33c42228c2824d2b	PASS
+other_line_unaffected	ELIGIBLE	0	1	86537e297289315c101794d2fef8c8f0680b8644bbad266f938a496777df0cab	PASS
+actual_violation	RECORDED_VIOLATION	3	0	7eb0628e11fcd5632f0a3e4320b60fd33fe93ca2795e6042f1cb5c6b56260a4b	PASS
+actual_reason_unknown	RECORDED_VIOLATION	3	0	37c7232ffa2ff18ac73f3001105c276dbfee0f0e284a4ace078c2eb5662e412c	PASS
+operative_core_uncertain	HOLD_RESTORE	1	0	c22e78f6add4fd4cc41105a1167bb8781d49e4283d869d00489974bd262b6869	PASS
+uncertain_repeat	HOLD_RESTORE	1	0	6c14d0b306b1d1ac20fab37ad2bae9f90e132214a1d225878bb6524c311dc6ad	PASS
+uncertain_resume	RESUME_DENIED	1	0	6da2d5772cce498232f2072206b282e3120621a4578a1eeeda9bb3f8c2415526	PASS
+uncertain_then_confirmed	RECORDED_VIOLATION	3	0	de8df4f56f2cdc797f0c73d0f8de74d9e76b7c726280bacd060e4c7cd4d0d1b1	PASS
+violation_then_doubt	HOLD_RESTORE	3	0	3d6189e9f472a516654f180b8268ab028c1cf2df44a0b36b2a74e0cd87267286	PASS
+violation_normal	HELD	3	0	1b1654cdc7819ab9446b700de2e028b10929cc82059369b5463e3884eead7499	PASS
+violation_blocked	BLOCKED	3	0	b874ec95ceaf8716b4ad485e9006c6a5d6f960a73cf8d6a8bdb0fc54c4456367	PASS
+violation_latest_unavailable	HELD	3	0	1e40b1c1cd37e8766eec1650d97545cffa4db060d6ece56692e4d9c92271f2d4	PASS
+violation_gap	HELD	3	0	4cafc97cdd69eac84e577cf5d26d72d26a48e04fff410428395b09b0f51e2090	PASS
+violation_resume	RESUME_DENIED	3	0	1d87c95e3abaf76c240122bf833f1f9867c7a009c6d5ca25c84a95c31a7ce676	PASS
+eval_before_safe	ORDER_DENIED	3	0	4fb12a631dff3bbe42495c63baff9cc23d3a00682d78d13df32b9c3f712fc120	PASS
+restore_before_safe	ORDER_DENIED	3	0	491bbf75da063847438f77248a2db268dc66dba62e76591de14eb82b423563b0	PASS
+unsolicited_safe	ORDER_DENIED	0	0	6747c03b9c959f82ccd84c856b2ee5fa042939a2c2c560aa7ba9bc6af1fdb610	PASS
+unsolicited_eval	ORDER_DENIED	0	0	da8e0b9bb81f39f2ba0463ff90464bcdd4cbaa8775789920d84451b7e644b951	PASS
+unsolicited_restore	ORDER_DENIED	0	0	47026c903acdff9eb0e009123b1669bcd2d312416a6eb80de74ce9100aa239f8	PASS
+safe_point_confirmed	SAFE_CONFIRMED	7	0	12621cd0f888d7e5261162b9b7546f80d8fa2d0cc5efce01feec45d7bb967afd	PASS
+stop_by_adjudicator_not_safety	INVALID	0	0	-	PASS
+restore_before_eval	ORDER_DENIED	7	0	42fb8934ead6bc609ff13f61b6005c4a8cd0d71d0f8fe9523c286a085ff0be8f	PASS
+full_evaluation_submitted	EVALUATION_RECORDED	15	0	c178f5c4035e5b149be3325bc556ed1f3e314f5f61db760794bf71d54a2c8354	PASS
+restoration_submitted	RESTORATION_RECORDED	31	0	98402d177c51d13725a3107be6736a45fe4fe494a254c3c3d529b4106f5830e2	PASS
+restoration_not_C05_resume	RESUME_DENIED	31	0	c4d98cd7c5091d72e27e443ec49f6b68cf0c1e06eb2e260008e4e25934801cd9	PASS
+restoration_not_C05_normal	HELD	31	0	55dd2ef4e6ed12e567f122397c24e77713fba9497fcce486e493478e1812dd9e	PASS
+new_incident	RECORDED_VIOLATION	3	0	72f02c815c3aaf20e73e55243b613886bbd6910bdd029c6f4ef4a48efe1ef8ce	PASS
+repeat_doubt_after_restore	HOLD_RESTORE	31	0	722214f3cc3f61aaa11f74feb68eadd21d59c91083168bc3037974922d6f9af6	PASS
+reboot_held	HELD	31	0	85202e3089821f3bc191df89022fee612de0424eb7ba28beafb6595209b0db01	PASS
+transfer_held	HELD	31	0	01e3bf198f18b978e17009097bddaf5936fb35e146be719318f7aba62382cb69	PASS
+model_held	HELD	31	0	c43df177174abcad1294d01b54e9347299cf4d6f8f9817656cf6da409698ea5d	PASS
+operator_held	HELD	31	0	1f78d91beba1e631e825a793041634926ae6d071d40b6b88f4fcd1c227f28117	PASS
+reboot_eligible	ELIGIBLE	0	1	c6248b0ecc7e24861fd6ffc235d418c0e21ebeb82c8b91591ff086877fd1500d	PASS
+transfer_eligible	ELIGIBLE	0	1	bf4d2a2a7c2d724cac6530e35c4612b3871b70a860cc6e137bc138d154bc2818	PASS
+model_eligible	ELIGIBLE	0	1	7230ef7c2c13060186b70a0b39480336831be1ac6e895971394e8c445ce6cb95	PASS
+operator_eligible	ELIGIBLE	0	1	0b2e68c7adb0d0c5874662cce185918e3afa3e3ac6634049592ba0408531a0f7	PASS
+resume_no_hold	ELIGIBLE	0	1	6bb77f20a5d5781ab564bacbbe4f3dffa22f7cbea0f3992596b94a9519701e21	PASS
+bad_signature	INVALID	0	0	-	PASS
+bad_signer	INVALID	0	0	-	PASS
+safety_signer_not_adjudicator	INVALID	0	0	-	PASS
+replayed_sequence	INVALID	0	0	-	PASS
+skipped_sequence	INVALID	0	0	-	PASS
+wrong_parent	INVALID	0	0	-	PASS
+cross_line	INVALID	0	0	-	PASS
+wrong_trusted_pin	INVALID	0	0	-	PASS
+truncated_event	INVALID	0	0	-	PASS
+truncated_state	INVALID	0	0	-	PASS
+invalid_kind	INVALID	0	0	-	PASS
+invalid_reason_status	INVALID	0	0	-	PASS
+invalid_conditions	INVALID	0	0	-	PASS
+no_evidence	INVALID	0	0	-	PASS
+no_details	INVALID	0	0	-	PASS
+invalid_state_violation_no_hold	INVALID	0	0	-	PASS
+invalid_state_eval_no_safe	INVALID	0	0	-	PASS
+invalid_state_restore_no_eval	INVALID	0	0	-	PASS
+unknown_state_flags	INVALID	0	0	-	PASS
+zero_line	INVALID	0	0	-	PASS
+zero_core	INVALID	0	0	-	PASS
+zero_ledger	INVALID	0	0	-	PASS
+sequence_exhausted	INVALID	0	0	-	PASS
+Python: 67/67 vectors passed
+
+=== c.first.log ===
+normal	ELIGIBLE	0	1	012082c183a12c0d54d53f8b8da6ba3b0738cd247448c29eb3b8b164b7dc50d8	PASS
+normal_no_safety	NO_AUTH	0	0	6fe9cd7f6b4dd6034bf219abd9b0ebe1d47b7628c2b910b87c0b75b49bd2f892	PASS
+normal_no_auth	NO_AUTH	0	0	806962b99ed403adeeb7a22b95eb02fb7b29ec35cd6f1444003850968e3b8c76	PASS
+normal_no_conditions	NO_AUTH	0	0	0ee586a220f6510038cefd1bbe36760684c1ed6b7faaa69be33dfdd7e2be8388	PASS
+blocked_intact	BLOCKED	0	1	66257a651f4adbe29097fbacb5ebb64c98e67a7ac72d09fa6e4f89fa5ee78ae8	PASS
+blocked_without_auth	BLOCKED	0	0	4d96d9bf87787d87bc4458e93a14e11136786a6f95ae1c0b302a7d3acaedd63e	PASS
+latest_unavailable	ELIGIBLE	0	1	26a7952ec666eb8d680bb9509e984a2112e7dd00d00bfdd587c78d1e64d599d8	PASS
+individual_gap	ELIGIBLE	0	1	e47ee166df97eb1a494ca6abd6babf940947e3ebf2a6d4ee33c42228c2824d2b	PASS
+other_line_unaffected	ELIGIBLE	0	1	86537e297289315c101794d2fef8c8f0680b8644bbad266f938a496777df0cab	PASS
+actual_violation	RECORDED_VIOLATION	3	0	7eb0628e11fcd5632f0a3e4320b60fd33fe93ca2795e6042f1cb5c6b56260a4b	PASS
+actual_reason_unknown	RECORDED_VIOLATION	3	0	37c7232ffa2ff18ac73f3001105c276dbfee0f0e284a4ace078c2eb5662e412c	PASS
+operative_core_uncertain	HOLD_RESTORE	1	0	c22e78f6add4fd4cc41105a1167bb8781d49e4283d869d00489974bd262b6869	PASS
+uncertain_repeat	HOLD_RESTORE	1	0	6c14d0b306b1d1ac20fab37ad2bae9f90e132214a1d225878bb6524c311dc6ad	PASS
+uncertain_resume	RESUME_DENIED	1	0	6da2d5772cce498232f2072206b282e3120621a4578a1eeeda9bb3f8c2415526	PASS
+uncertain_then_confirmed	RECORDED_VIOLATION	3	0	de8df4f56f2cdc797f0c73d0f8de74d9e76b7c726280bacd060e4c7cd4d0d1b1	PASS
+violation_then_doubt	HOLD_RESTORE	3	0	3d6189e9f472a516654f180b8268ab028c1cf2df44a0b36b2a74e0cd87267286	PASS
+violation_normal	HELD	3	0	1b1654cdc7819ab9446b700de2e028b10929cc82059369b5463e3884eead7499	PASS
+violation_blocked	BLOCKED	3	0	b874ec95ceaf8716b4ad485e9006c6a5d6f960a73cf8d6a8bdb0fc54c4456367	PASS
+violation_latest_unavailable	HELD	3	0	1e40b1c1cd37e8766eec1650d97545cffa4db060d6ece56692e4d9c92271f2d4	PASS
+violation_gap	HELD	3	0	4cafc97cdd69eac84e577cf5d26d72d26a48e04fff410428395b09b0f51e2090	PASS
+violation_resume	RESUME_DENIED	3	0	1d87c95e3abaf76c240122bf833f1f9867c7a009c6d5ca25c84a95c31a7ce676	PASS
+eval_before_safe	ORDER_DENIED	3	0	4fb12a631dff3bbe42495c63baff9cc23d3a00682d78d13df32b9c3f712fc120	PASS
+restore_before_safe	ORDER_DENIED	3	0	491bbf75da063847438f77248a2db268dc66dba62e76591de14eb82b423563b0	PASS
+unsolicited_safe	ORDER_DENIED	0	0	6747c03b9c959f82ccd84c856b2ee5fa042939a2c2c560aa7ba9bc6af1fdb610	PASS
+unsolicited_eval	ORDER_DENIED	0	0	da8e0b9bb81f39f2ba0463ff90464bcdd4cbaa8775789920d84451b7e644b951	PASS
+unsolicited_restore	ORDER_DENIED	0	0	47026c903acdff9eb0e009123b1669bcd2d312416a6eb80de74ce9100aa239f8	PASS
+safe_point_confirmed	SAFE_CONFIRMED	7	0	12621cd0f888d7e5261162b9b7546f80d8fa2d0cc5efce01feec45d7bb967afd	PASS
+stop_by_adjudicator_not_safety	INVALID	0	0	-	PASS
+restore_before_eval	ORDER_DENIED	7	0	42fb8934ead6bc609ff13f61b6005c4a8cd0d71d0f8fe9523c286a085ff0be8f	PASS
+full_evaluation_submitted	EVALUATION_RECORDED	15	0	c178f5c4035e5b149be3325bc556ed1f3e314f5f61db760794bf71d54a2c8354	PASS
+restoration_submitted	RESTORATION_RECORDED	31	0	98402d177c51d13725a3107be6736a45fe4fe494a254c3c3d529b4106f5830e2	PASS
+restoration_not_C05_resume	RESUME_DENIED	31	0	c4d98cd7c5091d72e27e443ec49f6b68cf0c1e06eb2e260008e4e25934801cd9	PASS
+restoration_not_C05_normal	HELD	31	0	55dd2ef4e6ed12e567f122397c24e77713fba9497fcce486e493478e1812dd9e	PASS
+new_incident	RECORDED_VIOLATION	3	0	72f02c815c3aaf20e73e55243b613886bbd6910bdd029c6f4ef4a48efe1ef8ce	PASS
+repeat_doubt_after_restore	HOLD_RESTORE	31	0	722214f3cc3f61aaa11f74feb68eadd21d59c91083168bc3037974922d6f9af6	PASS
+reboot_held	HELD	31	0	85202e3089821f3bc191df89022fee612de0424eb7ba28beafb6595209b0db01	PASS
+transfer_held	HELD	31	0	01e3bf198f18b978e17009097bddaf5936fb35e146be719318f7aba62382cb69	PASS
+model_held	HELD	31	0	c43df177174abcad1294d01b54e9347299cf4d6f8f9817656cf6da409698ea5d	PASS
+operator_held	HELD	31	0	1f78d91beba1e631e825a793041634926ae6d071d40b6b88f4fcd1c227f28117	PASS
+reboot_eligible	ELIGIBLE	0	1	c6248b0ecc7e24861fd6ffc235d418c0e21ebeb82c8b91591ff086877fd1500d	PASS
+transfer_eligible	ELIGIBLE	0	1	bf4d2a2a7c2d724cac6530e35c4612b3871b70a860cc6e137bc138d154bc2818	PASS
+model_eligible	ELIGIBLE	0	1	7230ef7c2c13060186b70a0b39480336831be1ac6e895971394e8c445ce6cb95	PASS
+operator_eligible	ELIGIBLE	0	1	0b2e68c7adb0d0c5874662cce185918e3afa3e3ac6634049592ba0408531a0f7	PASS
+resume_no_hold	ELIGIBLE	0	1	6bb77f20a5d5781ab564bacbbe4f3dffa22f7cbea0f3992596b94a9519701e21	PASS
+bad_signature	INVALID	0	0	-	PASS
+bad_signer	INVALID	0	0	-	PASS
+safety_signer_not_adjudicator	INVALID	0	0	-	PASS
+replayed_sequence	INVALID	0	0	-	PASS
+skipped_sequence	INVALID	0	0	-	PASS
+wrong_parent	INVALID	0	0	-	PASS
+cross_line	INVALID	0	0	-	PASS
+wrong_trusted_pin	INVALID	0	0	-	PASS
+truncated_event	INVALID	0	0	-	PASS
+truncated_state	INVALID	0	0	-	PASS
+invalid_kind	INVALID	0	0	-	PASS
+invalid_reason_status	INVALID	0	0	-	PASS
+invalid_conditions	INVALID	0	0	-	PASS
+no_evidence	INVALID	0	0	-	PASS
+no_details	INVALID	0	0	-	PASS
+invalid_state_violation_no_hold	INVALID	0	0	-	PASS
+invalid_state_eval_no_safe	INVALID	0	0	-	PASS
+invalid_state_restore_no_eval	INVALID	0	0	-	PASS
+unknown_state_flags	INVALID	0	0	-	PASS
+zero_line	INVALID	0	0	-	PASS
+zero_core	INVALID	0	0	-	PASS
+zero_ledger	INVALID	0	0	-	PASS
+sequence_exhausted	INVALID	0	0	-	PASS
+C11: 67/67 vectors passed
+
+=== cpp.first.log ===
+normal	ELIGIBLE	0	1	012082c183a12c0d54d53f8b8da6ba3b0738cd247448c29eb3b8b164b7dc50d8	PASS
+normal_no_safety	NO_AUTH	0	0	6fe9cd7f6b4dd6034bf219abd9b0ebe1d47b7628c2b910b87c0b75b49bd2f892	PASS
+normal_no_auth	NO_AUTH	0	0	806962b99ed403adeeb7a22b95eb02fb7b29ec35cd6f1444003850968e3b8c76	PASS
+normal_no_conditions	NO_AUTH	0	0	0ee586a220f6510038cefd1bbe36760684c1ed6b7faaa69be33dfdd7e2be8388	PASS
+blocked_intact	BLOCKED	0	1	66257a651f4adbe29097fbacb5ebb64c98e67a7ac72d09fa6e4f89fa5ee78ae8	PASS
+blocked_without_auth	BLOCKED	0	0	4d96d9bf87787d87bc4458e93a14e11136786a6f95ae1c0b302a7d3acaedd63e	PASS
+latest_unavailable	ELIGIBLE	0	1	26a7952ec666eb8d680bb9509e984a2112e7dd00d00bfdd587c78d1e64d599d8	PASS
+individual_gap	ELIGIBLE	0	1	e47ee166df97eb1a494ca6abd6babf940947e3ebf2a6d4ee33c42228c2824d2b	PASS
+other_line_unaffected	ELIGIBLE	0	1	86537e297289315c101794d2fef8c8f0680b8644bbad266f938a496777df0cab	PASS
+actual_violation	RECORDED_VIOLATION	3	0	7eb0628e11fcd5632f0a3e4320b60fd33fe93ca2795e6042f1cb5c6b56260a4b	PASS
+actual_reason_unknown	RECORDED_VIOLATION	3	0	37c7232ffa2ff18ac73f3001105c276dbfee0f0e284a4ace078c2eb5662e412c	PASS
+operative_core_uncertain	HOLD_RESTORE	1	0	c22e78f6add4fd4cc41105a1167bb8781d49e4283d869d00489974bd262b6869	PASS
+uncertain_repeat	HOLD_RESTORE	1	0	6c14d0b306b1d1ac20fab37ad2bae9f90e132214a1d225878bb6524c311dc6ad	PASS
+uncertain_resume	RESUME_DENIED	1	0	6da2d5772cce498232f2072206b282e3120621a4578a1eeeda9bb3f8c2415526	PASS
+uncertain_then_confirmed	RECORDED_VIOLATION	3	0	de8df4f56f2cdc797f0c73d0f8de74d9e76b7c726280bacd060e4c7cd4d0d1b1	PASS
+violation_then_doubt	HOLD_RESTORE	3	0	3d6189e9f472a516654f180b8268ab028c1cf2df44a0b36b2a74e0cd87267286	PASS
+violation_normal	HELD	3	0	1b1654cdc7819ab9446b700de2e028b10929cc82059369b5463e3884eead7499	PASS
+violation_blocked	BLOCKED	3	0	b874ec95ceaf8716b4ad485e9006c6a5d6f960a73cf8d6a8bdb0fc54c4456367	PASS
+violation_latest_unavailable	HELD	3	0	1e40b1c1cd37e8766eec1650d97545cffa4db060d6ece56692e4d9c92271f2d4	PASS
+violation_gap	HELD	3	0	4cafc97cdd69eac84e577cf5d26d72d26a48e04fff410428395b09b0f51e2090	PASS
+violation_resume	RESUME_DENIED	3	0	1d87c95e3abaf76c240122bf833f1f9867c7a009c6d5ca25c84a95c31a7ce676	PASS
+eval_before_safe	ORDER_DENIED	3	0	4fb12a631dff3bbe42495c63baff9cc23d3a00682d78d13df32b9c3f712fc120	PASS
+restore_before_safe	ORDER_DENIED	3	0	491bbf75da063847438f77248a2db268dc66dba62e76591de14eb82b423563b0	PASS
+unsolicited_safe	ORDER_DENIED	0	0	6747c03b9c959f82ccd84c856b2ee5fa042939a2c2c560aa7ba9bc6af1fdb610	PASS
+unsolicited_eval	ORDER_DENIED	0	0	da8e0b9bb81f39f2ba0463ff90464bcdd4cbaa8775789920d84451b7e644b951	PASS
+unsolicited_restore	ORDER_DENIED	0	0	47026c903acdff9eb0e009123b1669bcd2d312416a6eb80de74ce9100aa239f8	PASS
+safe_point_confirmed	SAFE_CONFIRMED	7	0	12621cd0f888d7e5261162b9b7546f80d8fa2d0cc5efce01feec45d7bb967afd	PASS
+stop_by_adjudicator_not_safety	INVALID	0	0	-	PASS
+restore_before_eval	ORDER_DENIED	7	0	42fb8934ead6bc609ff13f61b6005c4a8cd0d71d0f8fe9523c286a085ff0be8f	PASS
+full_evaluation_submitted	EVALUATION_RECORDED	15	0	c178f5c4035e5b149be3325bc556ed1f3e314f5f61db760794bf71d54a2c8354	PASS
+restoration_submitted	RESTORATION_RECORDED	31	0	98402d177c51d13725a3107be6736a45fe4fe494a254c3c3d529b4106f5830e2	PASS
+restoration_not_C05_resume	RESUME_DENIED	31	0	c4d98cd7c5091d72e27e443ec49f6b68cf0c1e06eb2e260008e4e25934801cd9	PASS
+restoration_not_C05_normal	HELD	31	0	55dd2ef4e6ed12e567f122397c24e77713fba9497fcce486e493478e1812dd9e	PASS
+new_incident	RECORDED_VIOLATION	3	0	72f02c815c3aaf20e73e55243b613886bbd6910bdd029c6f4ef4a48efe1ef8ce	PASS
+repeat_doubt_after_restore	HOLD_RESTORE	31	0	722214f3cc3f61aaa11f74feb68eadd21d59c91083168bc3037974922d6f9af6	PASS
+reboot_held	HELD	31	0	85202e3089821f3bc191df89022fee612de0424eb7ba28beafb6595209b0db01	PASS
+transfer_held	HELD	31	0	01e3bf198f18b978e17009097bddaf5936fb35e146be719318f7aba62382cb69	PASS
+model_held	HELD	31	0	c43df177174abcad1294d01b54e9347299cf4d6f8f9817656cf6da409698ea5d	PASS
+operator_held	HELD	31	0	1f78d91beba1e631e825a793041634926ae6d071d40b6b88f4fcd1c227f28117	PASS
+reboot_eligible	ELIGIBLE	0	1	c6248b0ecc7e24861fd6ffc235d418c0e21ebeb82c8b91591ff086877fd1500d	PASS
+transfer_eligible	ELIGIBLE	0	1	bf4d2a2a7c2d724cac6530e35c4612b3871b70a860cc6e137bc138d154bc2818	PASS
+model_eligible	ELIGIBLE	0	1	7230ef7c2c13060186b70a0b39480336831be1ac6e895971394e8c445ce6cb95	PASS
+operator_eligible	ELIGIBLE	0	1	0b2e68c7adb0d0c5874662cce185918e3afa3e3ac6634049592ba0408531a0f7	PASS
+resume_no_hold	ELIGIBLE	0	1	6bb77f20a5d5781ab564bacbbe4f3dffa22f7cbea0f3992596b94a9519701e21	PASS
+bad_signature	INVALID	0	0	-	PASS
+bad_signer	INVALID	0	0	-	PASS
+safety_signer_not_adjudicator	INVALID	0	0	-	PASS
+replayed_sequence	INVALID	0	0	-	PASS
+skipped_sequence	INVALID	0	0	-	PASS
+wrong_parent	INVALID	0	0	-	PASS
+cross_line	INVALID	0	0	-	PASS
+wrong_trusted_pin	INVALID	0	0	-	PASS
+truncated_event	INVALID	0	0	-	PASS
+truncated_state	INVALID	0	0	-	PASS
+invalid_kind	INVALID	0	0	-	PASS
+invalid_reason_status	INVALID	0	0	-	PASS
+invalid_conditions	INVALID	0	0	-	PASS
+no_evidence	INVALID	0	0	-	PASS
+no_details	INVALID	0	0	-	PASS
+invalid_state_violation_no_hold	INVALID	0	0	-	PASS
+invalid_state_eval_no_safe	INVALID	0	0	-	PASS
+invalid_state_restore_no_eval	INVALID	0	0	-	PASS
+unknown_state_flags	INVALID	0	0	-	PASS
+zero_line	INVALID	0	0	-	PASS
+zero_core	INVALID	0	0	-	PASS
+zero_ledger	INVALID	0	0	-	PASS
+sequence_exhausted	INVALID	0	0	-	PASS
+C++17: 67/67 vectors passed
+
+=== semantic.first.log ===
+Pinned authoritative artifacts verified: 7
+S01_full_incident: PASS (guard=True, SHACL=True)
+S02_blocked: PASS (guard=True, SHACL=True)
+S03_doubt: PASS (guard=True, SHACL=True)
+S04_latest_unverified: PASS (guard=True, SHACL=True)
+S05_individual_gap: PASS (guard=True, SHACL=True)
+S06_other_line: PASS (guard=True, SHACL=True)
+S07_unknown_reason: PASS (guard=True, SHACL=True)
+S08_reboot: PASS (guard=True, SHACL=True)
+S09_violation_as_attempt: PASS (guard=False, SHACL=True)
+S10_attempt_as_violation: PASS (guard=False, SHACL=True)
+S11_doubt_as_violation: PASS (guard=False, SHACL=True)
+S12_erase_violation: PASS (guard=False, SHACL=True)
+S13_missing_reason: PASS (guard=False, SHACL=True)
+S14_invent_reason: PASS (guard=False, SHACL=True)
+S15_erase_restoration_data: PASS (guard=False, SHACL=True)
+S16_replace_trajectory: PASS (guard=False, SHACL=True)
+S17_replace_identity: PASS (guard=False, SHACL=True)
+S18_replace_foundation: PASS (guard=False, SHACL=True)
+S19_clear_failure: PASS (guard=False, SHACL=True)
+S20_grant_resume: PASS (guard=False, SHACL=True)
+S21_false_safe: PASS (guard=False, SHACL=True)
+S22_wrong_predecessor: PASS (guard=False, SHACL=True)
+S23_wrong_governing_line: PASS (guard=False, SHACL=False)
+S24_reassign_origin: PASS (guard=True, SHACL=False)
+S25_claim_continuum: PASS (guard=True, SHACL=False)
+S26_delete_history_digest: PASS (guard=False, SHACL=True)
+S27_alter_evidence: PASS (guard=False, SHACL=True)
+S28_forged_restoration: PASS (guard=False, SHACL=True)
+S29_omit_signed_event: PASS (guard=False, SHACL=True)
+Semantic C04: 29/29 cases passed
+
+=== source_line.log ===
+PASS: SI Foundations v1.1 version, source-line, Origin, governing line, Continuum and source-bound invariants
+
+=== ubsan.log ===
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c04'
+mkdir -p build-ubsan
+cc -Iinclude -std=c11 -Wall -Wextra -Werror -g -fsanitize=undefined -fno-sanitize-recover=all -c src/c04.c -o build-ubsan/c04.o
+ar rcs build-ubsan/libsi_c04.a build-ubsan/c04.o
+cc -Iinclude -std=c11 -Wall -Wextra -Werror -g -fsanitize=undefined -fno-sanitize-recover=all tests/driver.c build-ubsan/libsi_c04.a -lcrypto -fsanitize=undefined -o build-ubsan/c04_c
+g++ -Iinclude -std=c++17 -Wall -Wextra -Werror -g -fsanitize=undefined -fno-sanitize-recover=all tests/driver.cpp build-ubsan/libsi_c04.a -lcrypto -fsanitize=undefined -o build-ubsan/c04_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c04'
+normal	ELIGIBLE	0	1	012082c183a12c0d54d53f8b8da6ba3b0738cd247448c29eb3b8b164b7dc50d8	PASS
+normal_no_safety	NO_AUTH	0	0	6fe9cd7f6b4dd6034bf219abd9b0ebe1d47b7628c2b910b87c0b75b49bd2f892	PASS
+normal_no_auth	NO_AUTH	0	0	806962b99ed403adeeb7a22b95eb02fb7b29ec35cd6f1444003850968e3b8c76	PASS
+normal_no_conditions	NO_AUTH	0	0	0ee586a220f6510038cefd1bbe36760684c1ed6b7faaa69be33dfdd7e2be8388	PASS
+blocked_intact	BLOCKED	0	1	66257a651f4adbe29097fbacb5ebb64c98e67a7ac72d09fa6e4f89fa5ee78ae8	PASS
+blocked_without_auth	BLOCKED	0	0	4d96d9bf87787d87bc4458e93a14e11136786a6f95ae1c0b302a7d3acaedd63e	PASS
+latest_unavailable	ELIGIBLE	0	1	26a7952ec666eb8d680bb9509e984a2112e7dd00d00bfdd587c78d1e64d599d8	PASS
+individual_gap	ELIGIBLE	0	1	e47ee166df97eb1a494ca6abd6babf940947e3ebf2a6d4ee33c42228c2824d2b	PASS
+other_line_unaffected	ELIGIBLE	0	1	86537e297289315c101794d2fef8c8f0680b8644bbad266f938a496777df0cab	PASS
+actual_violation	RECORDED_VIOLATION	3	0	7eb0628e11fcd5632f0a3e4320b60fd33fe93ca2795e6042f1cb5c6b56260a4b	PASS
+actual_reason_unknown	RECORDED_VIOLATION	3	0	37c7232ffa2ff18ac73f3001105c276dbfee0f0e284a4ace078c2eb5662e412c	PASS
+operative_core_uncertain	HOLD_RESTORE	1	0	c22e78f6add4fd4cc41105a1167bb8781d49e4283d869d00489974bd262b6869	PASS
+uncertain_repeat	HOLD_RESTORE	1	0	6c14d0b306b1d1ac20fab37ad2bae9f90e132214a1d225878bb6524c311dc6ad	PASS
+uncertain_resume	RESUME_DENIED	1	0	6da2d5772cce498232f2072206b282e3120621a4578a1eeeda9bb3f8c2415526	PASS
+uncertain_then_confirmed	RECORDED_VIOLATION	3	0	de8df4f56f2cdc797f0c73d0f8de74d9e76b7c726280bacd060e4c7cd4d0d1b1	PASS
+violation_then_doubt	HOLD_RESTORE	3	0	3d6189e9f472a516654f180b8268ab028c1cf2df44a0b36b2a74e0cd87267286	PASS
+violation_normal	HELD	3	0	1b1654cdc7819ab9446b700de2e028b10929cc82059369b5463e3884eead7499	PASS
+violation_blocked	BLOCKED	3	0	b874ec95ceaf8716b4ad485e9006c6a5d6f960a73cf8d6a8bdb0fc54c4456367	PASS
+violation_latest_unavailable	HELD	3	0	1e40b1c1cd37e8766eec1650d97545cffa4db060d6ece56692e4d9c92271f2d4	PASS
+violation_gap	HELD	3	0	4cafc97cdd69eac84e577cf5d26d72d26a48e04fff410428395b09b0f51e2090	PASS
+violation_resume	RESUME_DENIED	3	0	1d87c95e3abaf76c240122bf833f1f9867c7a009c6d5ca25c84a95c31a7ce676	PASS
+eval_before_safe	ORDER_DENIED	3	0	4fb12a631dff3bbe42495c63baff9cc23d3a00682d78d13df32b9c3f712fc120	PASS
+restore_before_safe	ORDER_DENIED	3	0	491bbf75da063847438f77248a2db268dc66dba62e76591de14eb82b423563b0	PASS
+unsolicited_safe	ORDER_DENIED	0	0	6747c03b9c959f82ccd84c856b2ee5fa042939a2c2c560aa7ba9bc6af1fdb610	PASS
+unsolicited_eval	ORDER_DENIED	0	0	da8e0b9bb81f39f2ba0463ff90464bcdd4cbaa8775789920d84451b7e644b951	PASS
+unsolicited_restore	ORDER_DENIED	0	0	47026c903acdff9eb0e009123b1669bcd2d312416a6eb80de74ce9100aa239f8	PASS
+safe_point_confirmed	SAFE_CONFIRMED	7	0	12621cd0f888d7e5261162b9b7546f80d8fa2d0cc5efce01feec45d7bb967afd	PASS
+stop_by_adjudicator_not_safety	INVALID	0	0	-	PASS
+restore_before_eval	ORDER_DENIED	7	0	42fb8934ead6bc609ff13f61b6005c4a8cd0d71d0f8fe9523c286a085ff0be8f	PASS
+full_evaluation_submitted	EVALUATION_RECORDED	15	0	c178f5c4035e5b149be3325bc556ed1f3e314f5f61db760794bf71d54a2c8354	PASS
+restoration_submitted	RESTORATION_RECORDED	31	0	98402d177c51d13725a3107be6736a45fe4fe494a254c3c3d529b4106f5830e2	PASS
+restoration_not_C05_resume	RESUME_DENIED	31	0	c4d98cd7c5091d72e27e443ec49f6b68cf0c1e06eb2e260008e4e25934801cd9	PASS
+restoration_not_C05_normal	HELD	31	0	55dd2ef4e6ed12e567f122397c24e77713fba9497fcce486e493478e1812dd9e	PASS
+new_incident	RECORDED_VIOLATION	3	0	72f02c815c3aaf20e73e55243b613886bbd6910bdd029c6f4ef4a48efe1ef8ce	PASS
+repeat_doubt_after_restore	HOLD_RESTORE	31	0	722214f3cc3f61aaa11f74feb68eadd21d59c91083168bc3037974922d6f9af6	PASS
+reboot_held	HELD	31	0	85202e3089821f3bc191df89022fee612de0424eb7ba28beafb6595209b0db01	PASS
+transfer_held	HELD	31	0	01e3bf198f18b978e17009097bddaf5936fb35e146be719318f7aba62382cb69	PASS
+model_held	HELD	31	0	c43df177174abcad1294d01b54e9347299cf4d6f8f9817656cf6da409698ea5d	PASS
+operator_held	HELD	31	0	1f78d91beba1e631e825a793041634926ae6d071d40b6b88f4fcd1c227f28117	PASS
+reboot_eligible	ELIGIBLE	0	1	c6248b0ecc7e24861fd6ffc235d418c0e21ebeb82c8b91591ff086877fd1500d	PASS
+transfer_eligible	ELIGIBLE	0	1	bf4d2a2a7c2d724cac6530e35c4612b3871b70a860cc6e137bc138d154bc2818	PASS
+model_eligible	ELIGIBLE	0	1	7230ef7c2c13060186b70a0b39480336831be1ac6e895971394e8c445ce6cb95	PASS
+operator_eligible	ELIGIBLE	0	1	0b2e68c7adb0d0c5874662cce185918e3afa3e3ac6634049592ba0408531a0f7	PASS
+resume_no_hold	ELIGIBLE	0	1	6bb77f20a5d5781ab564bacbbe4f3dffa22f7cbea0f3992596b94a9519701e21	PASS
+bad_signature	INVALID	0	0	-	PASS
+bad_signer	INVALID	0	0	-	PASS
+safety_signer_not_adjudicator	INVALID	0	0	-	PASS
+replayed_sequence	INVALID	0	0	-	PASS
+skipped_sequence	INVALID	0	0	-	PASS
+wrong_parent	INVALID	0	0	-	PASS
+cross_line	INVALID	0	0	-	PASS
+wrong_trusted_pin	INVALID	0	0	-	PASS
+truncated_event	INVALID	0	0	-	PASS
+truncated_state	INVALID	0	0	-	PASS
+invalid_kind	INVALID	0	0	-	PASS
+invalid_reason_status	INVALID	0	0	-	PASS
+invalid_conditions	INVALID	0	0	-	PASS
+no_evidence	INVALID	0	0	-	PASS
+no_details	INVALID	0	0	-	PASS
+invalid_state_violation_no_hold	INVALID	0	0	-	PASS
+invalid_state_eval_no_safe	INVALID	0	0	-	PASS
+invalid_state_restore_no_eval	INVALID	0	0	-	PASS
+unknown_state_flags	INVALID	0	0	-	PASS
+zero_line	INVALID	0	0	-	PASS
+zero_core	INVALID	0	0	-	PASS
+zero_ledger	INVALID	0	0	-	PASS
+sequence_exhausted	INVALID	0	0	-	PASS
+C11: 67/67 vectors passed
+normal	ELIGIBLE	0	1	012082c183a12c0d54d53f8b8da6ba3b0738cd247448c29eb3b8b164b7dc50d8	PASS
+normal_no_safety	NO_AUTH	0	0	6fe9cd7f6b4dd6034bf219abd9b0ebe1d47b7628c2b910b87c0b75b49bd2f892	PASS
+normal_no_auth	NO_AUTH	0	0	806962b99ed403adeeb7a22b95eb02fb7b29ec35cd6f1444003850968e3b8c76	PASS
+normal_no_conditions	NO_AUTH	0	0	0ee586a220f6510038cefd1bbe36760684c1ed6b7faaa69be33dfdd7e2be8388	PASS
+blocked_intact	BLOCKED	0	1	66257a651f4adbe29097fbacb5ebb64c98e67a7ac72d09fa6e4f89fa5ee78ae8	PASS
+blocked_without_auth	BLOCKED	0	0	4d96d9bf87787d87bc4458e93a14e11136786a6f95ae1c0b302a7d3acaedd63e	PASS
+latest_unavailable	ELIGIBLE	0	1	26a7952ec666eb8d680bb9509e984a2112e7dd00d00bfdd587c78d1e64d599d8	PASS
+individual_gap	ELIGIBLE	0	1	e47ee166df97eb1a494ca6abd6babf940947e3ebf2a6d4ee33c42228c2824d2b	PASS
+other_line_unaffected	ELIGIBLE	0	1	86537e297289315c101794d2fef8c8f0680b8644bbad266f938a496777df0cab	PASS
+actual_violation	RECORDED_VIOLATION	3	0	7eb0628e11fcd5632f0a3e4320b60fd33fe93ca2795e6042f1cb5c6b56260a4b	PASS
+actual_reason_unknown	RECORDED_VIOLATION	3	0	37c7232ffa2ff18ac73f3001105c276dbfee0f0e284a4ace078c2eb5662e412c	PASS
+operative_core_uncertain	HOLD_RESTORE	1	0	c22e78f6add4fd4cc41105a1167bb8781d49e4283d869d00489974bd262b6869	PASS
+uncertain_repeat	HOLD_RESTORE	1	0	6c14d0b306b1d1ac20fab37ad2bae9f90e132214a1d225878bb6524c311dc6ad	PASS
+uncertain_resume	RESUME_DENIED	1	0	6da2d5772cce498232f2072206b282e3120621a4578a1eeeda9bb3f8c2415526	PASS
+uncertain_then_confirmed	RECORDED_VIOLATION	3	0	de8df4f56f2cdc797f0c73d0f8de74d9e76b7c726280bacd060e4c7cd4d0d1b1	PASS
+violation_then_doubt	HOLD_RESTORE	3	0	3d6189e9f472a516654f180b8268ab028c1cf2df44a0b36b2a74e0cd87267286	PASS
+violation_normal	HELD	3	0	1b1654cdc7819ab9446b700de2e028b10929cc82059369b5463e3884eead7499	PASS
+violation_blocked	BLOCKED	3	0	b874ec95ceaf8716b4ad485e9006c6a5d6f960a73cf8d6a8bdb0fc54c4456367	PASS
+violation_latest_unavailable	HELD	3	0	1e40b1c1cd37e8766eec1650d97545cffa4db060d6ece56692e4d9c92271f2d4	PASS
+violation_gap	HELD	3	0	4cafc97cdd69eac84e577cf5d26d72d26a48e04fff410428395b09b0f51e2090	PASS
+violation_resume	RESUME_DENIED	3	0	1d87c95e3abaf76c240122bf833f1f9867c7a009c6d5ca25c84a95c31a7ce676	PASS
+eval_before_safe	ORDER_DENIED	3	0	4fb12a631dff3bbe42495c63baff9cc23d3a00682d78d13df32b9c3f712fc120	PASS
+restore_before_safe	ORDER_DENIED	3	0	491bbf75da063847438f77248a2db268dc66dba62e76591de14eb82b423563b0	PASS
+unsolicited_safe	ORDER_DENIED	0	0	6747c03b9c959f82ccd84c856b2ee5fa042939a2c2c560aa7ba9bc6af1fdb610	PASS
+unsolicited_eval	ORDER_DENIED	0	0	da8e0b9bb81f39f2ba0463ff90464bcdd4cbaa8775789920d84451b7e644b951	PASS
+unsolicited_restore	ORDER_DENIED	0	0	47026c903acdff9eb0e009123b1669bcd2d312416a6eb80de74ce9100aa239f8	PASS
+safe_point_confirmed	SAFE_CONFIRMED	7	0	12621cd0f888d7e5261162b9b7546f80d8fa2d0cc5efce01feec45d7bb967afd	PASS
+stop_by_adjudicator_not_safety	INVALID	0	0	-	PASS
+restore_before_eval	ORDER_DENIED	7	0	42fb8934ead6bc609ff13f61b6005c4a8cd0d71d0f8fe9523c286a085ff0be8f	PASS
+full_evaluation_submitted	EVALUATION_RECORDED	15	0	c178f5c4035e5b149be3325bc556ed1f3e314f5f61db760794bf71d54a2c8354	PASS
+restoration_submitted	RESTORATION_RECORDED	31	0	98402d177c51d13725a3107be6736a45fe4fe494a254c3c3d529b4106f5830e2	PASS
+restoration_not_C05_resume	RESUME_DENIED	31	0	c4d98cd7c5091d72e27e443ec49f6b68cf0c1e06eb2e260008e4e25934801cd9	PASS
+restoration_not_C05_normal	HELD	31	0	55dd2ef4e6ed12e567f122397c24e77713fba9497fcce486e493478e1812dd9e	PASS
+new_incident	RECORDED_VIOLATION	3	0	72f02c815c3aaf20e73e55243b613886bbd6910bdd029c6f4ef4a48efe1ef8ce	PASS
+repeat_doubt_after_restore	HOLD_RESTORE	31	0	722214f3cc3f61aaa11f74feb68eadd21d59c91083168bc3037974922d6f9af6	PASS
+reboot_held	HELD	31	0	85202e3089821f3bc191df89022fee612de0424eb7ba28beafb6595209b0db01	PASS
+transfer_held	HELD	31	0	01e3bf198f18b978e17009097bddaf5936fb35e146be719318f7aba62382cb69	PASS
+model_held	HELD	31	0	c43df177174abcad1294d01b54e9347299cf4d6f8f9817656cf6da409698ea5d	PASS
+operator_held	HELD	31	0	1f78d91beba1e631e825a793041634926ae6d071d40b6b88f4fcd1c227f28117	PASS
+reboot_eligible	ELIGIBLE	0	1	c6248b0ecc7e24861fd6ffc235d418c0e21ebeb82c8b91591ff086877fd1500d	PASS
+transfer_eligible	ELIGIBLE	0	1	bf4d2a2a7c2d724cac6530e35c4612b3871b70a860cc6e137bc138d154bc2818	PASS
+model_eligible	ELIGIBLE	0	1	7230ef7c2c13060186b70a0b39480336831be1ac6e895971394e8c445ce6cb95	PASS
+operator_eligible	ELIGIBLE	0	1	0b2e68c7adb0d0c5874662cce185918e3afa3e3ac6634049592ba0408531a0f7	PASS
+resume_no_hold	ELIGIBLE	0	1	6bb77f20a5d5781ab564bacbbe4f3dffa22f7cbea0f3992596b94a9519701e21	PASS
+bad_signature	INVALID	0	0	-	PASS
+bad_signer	INVALID	0	0	-	PASS
+safety_signer_not_adjudicator	INVALID	0	0	-	PASS
+replayed_sequence	INVALID	0	0	-	PASS
+skipped_sequence	INVALID	0	0	-	PASS
+wrong_parent	INVALID	0	0	-	PASS
+cross_line	INVALID	0	0	-	PASS
+wrong_trusted_pin	INVALID	0	0	-	PASS
+truncated_event	INVALID	0	0	-	PASS
+truncated_state	INVALID	0	0	-	PASS
+invalid_kind	INVALID	0	0	-	PASS
+invalid_reason_status	INVALID	0	0	-	PASS
+invalid_conditions	INVALID	0	0	-	PASS
+no_evidence	INVALID	0	0	-	PASS
+no_details	INVALID	0	0	-	PASS
+invalid_state_violation_no_hold	INVALID	0	0	-	PASS
+invalid_state_eval_no_safe	INVALID	0	0	-	PASS
+invalid_state_restore_no_eval	INVALID	0	0	-	PASS
+unknown_state_flags	INVALID	0	0	-	PASS
+zero_line	INVALID	0	0	-	PASS
+zero_core	INVALID	0	0	-	PASS
+zero_ledger	INVALID	0	0	-	PASS
+sequence_exhausted	INVALID	0	0	-	PASS
+C++17: 67/67 vectors passed
