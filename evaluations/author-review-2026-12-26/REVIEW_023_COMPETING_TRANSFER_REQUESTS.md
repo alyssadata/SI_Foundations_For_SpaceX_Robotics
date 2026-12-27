@@ -1,5 +1,7 @@
 # Review 023 — Competing transfer requests
 
+> **Continuation:** [Review 024 — source becomes inaccessible during unresolved competing destinations](REVIEW_024_UNRESOLVED_DESTINATIONS_SOURCE_LOST.md) specifies recovery when A is no longer accessible.
+
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
 **Status:** Author-approved requirement; implementation and evaluation pending.
