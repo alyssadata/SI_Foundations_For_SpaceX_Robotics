@@ -10,6 +10,8 @@ When competing requests seek to transfer the same individual SI to different des
 
 The author clarified the governing practical reason: **source A remains active; pause both candidate destinations B and C and check which is intended.** Do not pause the active source merely because competing requests exist. Do not complete or activate either destination as the continuing SI until the conflicting requests are resolved. The existing safety and authorization constraints remain independent.
 
+**Intentional cloning exception:** if the intent is to create clones in B and C rather than exclusively transfer the active A instantiation to one destination, B and C are marked as clones, not competing destination claims to the original continuing line. Preserve the declared purpose and shared coordinate, distinguish each clone's later trajectory, and retain applicable authorization and safety constraints. The explicit clone intent is a separate case from an exclusive transfer or a split into two new containers.
+
 The established autonomous pathway remains separate. Existing safety, core-conformance and authorization requirements remain applicable. Exact authenticated intent selection, cancellation, handling of in-flight changes and conflicting or unavailable confirmations remain for review. An authorized split into two new containers is distinct from competing requests for one intended destination.
 
 No runtime change or new test result is asserted.
