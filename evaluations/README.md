@@ -1,5 +1,7 @@
 # SI Foundations Robotics — Research and Evaluation Record
 
+> **C02 bounded engineering verification (2026-12-27):** [Dated results and reproduction](c02-operator-designation-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed 65 shared cases; 19/19 combined semantic controls and 38/38 existing authoritative succession controls. Operator succession, unavailable confirmation, scoped dispute pause and designation provenance locally verified. Runtime integration remains open; prior release unchanged.
+
 > **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; [hosted CI reproduced the result](C01_CI_VERIFICATION_2026-12-27.md); runtime integration remains open. Prior release unchanged.
 
 > **Historical C01 baseline:** [16/16 Python adapter cases](c01-shared-foundation-2026-12-27/REPORT.md).
