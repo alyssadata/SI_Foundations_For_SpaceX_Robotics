@@ -1,6 +1,6 @@
 # Candidate acceptance matrix — author review 001–030
 
-> **2026-12-27 — C02:** [Approved C02.1–C02.4 decisions](C02_OPERATOR_AND_DESIGNATION_REVIEW_2026-12-27.md) · [Bounded engineering report](../c02-operator-designation-2026-12-27/REPORT.md). Python, C11 and C++17 each 65/65, 19/19 combined semantic controls, 38/38 existing authoritative succession controls. C03 is the next author review; no release or production integration.
+> **2026-12-27 — C02:** [Approved C02.1–C02.4 decisions](C02_OPERATOR_AND_DESIGNATION_REVIEW_2026-12-27.md) · [Bounded engineering report](../c02-operator-designation-2026-12-27/REPORT.md). Python, C11 and C++17 each 65/65, 19/19 combined semantic controls, 38/38 existing authoritative succession controls. C03 is the next author review; no release or production integration. [Hosted CI reproduced the C02 results](../C02_CI_VERIFICATION_2026-12-27.md).
 
 > **2026-12-27 status:** C01 bounded initial-admission checks passed locally: [16/16 prior adapter cases](../c01-shared-foundation-2026-12-27/REPORT.md), [29/29 common native/reference cases in each language, 11/11 semantic checks and 5/5 supplemental checks](../c01-closeout-2026-12-27/REPORT.md). [Hosted CI reproduced the bounded C01 results](../C01_CI_VERIFICATION_2026-12-27.md). Runtime integration remains open. No case beyond C01 and C02 is advanced.
 
