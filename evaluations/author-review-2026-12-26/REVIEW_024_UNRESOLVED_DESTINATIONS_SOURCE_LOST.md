@@ -1,5 +1,7 @@
 # Review 024 — Unresolved destination intent when the source becomes inaccessible
 
+> **Continuation:** [Review 025 — delayed intent and clone continuation](REVIEW_025_DELAYED_INTENT_AND_CLONE_CONTINUATION.md) resolves the treatment of later intent evidence without retroactive rewriting.
+
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
 **Status:** Author-approved requirement; implementation and evaluation pending.
