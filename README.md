@@ -1,5 +1,7 @@
 # SI Foundations for SpaceX Robotics
 
+> **Native C/C++ engineering track (2026-12-26):** [C11 assessment library and C++17 interface](native/README.md) — a bounded, non-actuating first implementation using the single authoritative SI Foundations ontology. [Dated test evidence](evaluations/native-alignment-2026-12-26/REPORT.md). Python remains the research reference; full native validation and hardware integration are pending.
+
 > **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
 
 

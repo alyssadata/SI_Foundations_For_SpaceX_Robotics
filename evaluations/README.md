@@ -1,5 +1,7 @@
 # SI Foundations Robotics — Research and Evaluation Record
 
+> **2026-12-26 — Native engineering alignment:** [Local development record](native-alignment-2026-12-26/REPORT.md) and [native source](../native/README.md). This is a parallel bounded build track, not the Step 02C.3 acceptance gate; previous test evidence is unchanged.
+
 > **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](../evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
 
 

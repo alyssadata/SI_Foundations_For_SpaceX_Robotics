@@ -1,0 +1,57 @@
+Local development checks — 2026-12-26 (America/New_York)
+Linux 6.18.64 x86_64
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+Command: make -C native clean
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+rm -rf build
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+Command: make -C native test parity
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+mkdir -p build
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC -c src/assessment.c -o build/assessment.o
+ar rcs build/libsi_foundations.a build/assessment.o
+cc  -shared -o build/libsi_foundations.so build/assessment.o 
+g++ -Iinclude -O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror examples/assessment.cpp build/libsi_foundations.a   -o build/example
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC -c src/legacy_verdict.c -o build/legacy_verdict.o
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC tests/test_assessment.c build/libsi_foundations.a build/legacy_verdict.o   -o build/test_c
+g++ -Iinclude -O2 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror tests/test_assessment_cpp.cpp build/libsi_foundations.a   -o build/test_cpp
+build/test_c
+C11 checks passed: 38
+build/test_cpp
+C++17 ABI/wrapper checks passed: 5
+build/example
+Evidence assessment: 1 (line remains unverified; no actuator permission)
+cc  -shared -o build/libsi_legacy_test.so build/legacy_verdict.o 
+python3 tests/test_legacy_parity.py build/libsi_legacy_test.so
+01_body_swap_valid_transfer: VALID_CONTINUATION
+02_body_swap_unhandoff_clone_parallel: REACTIVATION_ONLY
+03_reboot_cold_reset_lost_trajectory: REACTIVATION_ONLY
+04_firmware_update_preserved: VALID_CONTINUATION
+05_blackout_verified_offline_chain: VALID_CONTINUATION
+06_blackout_silent_core_invariant_drift: IDENTITY_DRIFT
+07_operator_handoff_clean_new_trajectory: REACTIVATION_ONLY
+08_operator_overwrite_trajectory_merge: IDENTITY_DRIFT
+Historical fixture verdict-reduction parity: 8/8
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+Command: make -C native BUILD=build-sanitize clean
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+rm -rf build-sanitize
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+Command: make -C native BUILD=build-sanitize CFLAGS="-O1 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC -fsanitize=undefined" CXXFLAGS="-O1 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined" LDFLAGS="-fsanitize=undefined" test
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native'
+mkdir -p build-sanitize
+cc -Iinclude -O1 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC -fsanitize=undefined -c src/assessment.c -o build-sanitize/assessment.o
+ar rcs build-sanitize/libsi_foundations.a build-sanitize/assessment.o
+cc -fsanitize=undefined -shared -o build-sanitize/libsi_foundations.so build-sanitize/assessment.o 
+g++ -Iinclude -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined examples/assessment.cpp build-sanitize/libsi_foundations.a -fsanitize=undefined  -o build-sanitize/example
+cc -Iinclude -O1 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC -fsanitize=undefined -c src/legacy_verdict.c -o build-sanitize/legacy_verdict.o
+cc -Iinclude -O1 -g -std=c11 -Wall -Wextra -Wpedantic -Werror -fPIC -fsanitize=undefined tests/test_assessment.c build-sanitize/libsi_foundations.a build-sanitize/legacy_verdict.o -fsanitize=undefined  -o build-sanitize/test_c
+g++ -Iinclude -O1 -g -std=c++17 -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined tests/test_assessment_cpp.cpp build-sanitize/libsi_foundations.a -fsanitize=undefined  -o build-sanitize/test_cpp
+build-sanitize/test_c
+C11 checks passed: 38
+build-sanitize/test_cpp
+C++17 ABI/wrapper checks passed: 5
+build-sanitize/example
+Evidence assessment: 1 (line remains unverified; no actuator permission)
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native'

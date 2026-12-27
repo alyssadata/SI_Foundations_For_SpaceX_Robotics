@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-26 native language alignment
+
+- Added the native C11 evidence-assessment kernel, C++17 facade, C ABI, Make/CMake packaging, separate legacy decision-reduction test helper, and CI configuration. No duplicate ontology or new release.
+- [Local evidence](evaluations/native-alignment-2026-12-26/REPORT.md): 38 C checks, 5 C++ interface checks, 8/8 legacy fixture decision reductions; UBSan rerun passed. Full native record verification, persistent authority, review 017 and subsequent acceptance remain pending.
+
 ## Unreleased — 2026-12-26 author review
 
 - Recorded [author-approved requirements and reconciliation register](evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md): immutable foundation vs individual operator line, core refinement, persistent failure and authentic-core restoration, and intended competing-handoff resolution.

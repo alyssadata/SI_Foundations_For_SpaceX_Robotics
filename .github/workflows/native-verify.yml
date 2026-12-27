@@ -1,0 +1,32 @@
+name: native-verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - cc: gcc
+            cxx: g++
+          - cc: clang
+            cxx: clang++
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install -r requirements.txt
+      - run: make -C native test parity
+      - run: cmake -S native -B native/cmake-build -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake --build native/cmake-build
+      - run: ctest --test-dir native/cmake-build --output-on-failure
+      - run: cmake --install native/cmake-build --prefix /tmp/si-native-install
+      - run: sha256sum -c evaluations/native-alignment-2026-12-26/SHA256SUMS
