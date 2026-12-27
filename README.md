@@ -1,6 +1,6 @@
 # SI Foundations for SpaceX Robotics
 
-> **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; runtime integration and independent CI remain open. Prior release unchanged.
+> **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; [hosted CI reproduced the result](evaluations/C01_CI_VERIFICATION_2026-12-27.md); runtime integration remains open. Prior release unchanged.
 
 > **Current review register:** [Approved reviews 001–030 and candidate evaluation matrix](evaluations/author-review-2026-12-26/README.md). The governing originality correction and subsequent witness/gap/receipt/safety decisions supersede conflicting legacy assumptions. Proposed test cases are not passing evidence; implementation and acceptance remain pending.
 

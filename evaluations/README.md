@@ -1,6 +1,6 @@
 # SI Foundations Robotics — Research and Evaluation Record
 
-> **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; runtime integration and independent CI remain open. Prior release unchanged.
+> **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; [hosted CI reproduced the result](C01_CI_VERIFICATION_2026-12-27.md); runtime integration remains open. Prior release unchanged.
 
 > **Historical C01 baseline:** [16/16 Python adapter cases](c01-shared-foundation-2026-12-27/REPORT.md).
 
