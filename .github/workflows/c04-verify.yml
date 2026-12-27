@@ -1,0 +1,47 @@
+name: C04 foundational violation verification
+on:
+  push:
+    paths:
+      - 'native/c04/**'
+      - 'evaluations/c04-foundational-violation-2026-12-27/**'
+      - '.github/workflows/c04-verify.yml'
+  pull_request:
+    paths:
+      - 'native/c04/**'
+      - 'evaluations/c04-foundational-violation-2026-12-27/**'
+      - '.github/workflows/c04-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c04:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: alyssadata/SI_Foundations_Ontology_Alyssa_Solen
+          ref: 942e8520c0b3994faad4e2040a83e4c93ebd0bde
+          path: .c04-authority
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev cmake
+          python3 -m pip install -r evaluations/c04-foundational-violation-2026-12-27/requirements.txt
+      - name: Check recorded evidence digests
+        run: |
+          cd evaluations/c04-foundational-violation-2026-12-27
+          sha256sum -c SHA256SUMS
+      - name: Verify native, reference, signed audit and semantic conformance
+        run: bash evaluations/c04-foundational-violation-2026-12-27/run.sh .c04-authority /tmp/c04-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c04-verification-evidence
+          path: /tmp/c04-results
