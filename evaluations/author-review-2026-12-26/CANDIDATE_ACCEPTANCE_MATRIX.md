@@ -1,6 +1,6 @@
 # Candidate acceptance matrix — author review 001–030
 
-> **2026-12-27 status:** C01 targeted baseline executed: [16/16 bounded cases passed](../c01-shared-foundation-2026-12-27/REPORT.md). Full C01 acceptance remains open; no other candidate case is advanced by this result.
+> **2026-12-27 status:** C01 bounded initial-admission checks passed locally: [16/16 prior adapter cases](../c01-shared-foundation-2026-12-27/REPORT.md), [29/29 common native/reference cases in each language, 11/11 semantic checks and 5/5 supplemental checks](../c01-closeout-2026-12-27/REPORT.md). Runtime integration and independent CI remain open. No other candidate case is advanced.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  

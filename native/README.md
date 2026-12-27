@@ -1,5 +1,7 @@
 # SI Foundations — native C/C++ engineering track
 
+> **2026-12-27:** [C01 native signed-line admission module](c01/README.md) and [evaluation report](../evaluations/c01-closeout-2026-12-27/REPORT.md). C11 and C++17 each passed 29/29 shared vectors. Uses OpenSSL Crypto, distinct from the older standalone assessment library below. This is not full runtime integration.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Status:** first bounded non-actuating development slice; unreleased, not a complete validator or robotics driver.  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  

@@ -1,6 +1,8 @@
 # SI Foundations Robotics — Research and Evaluation Record
 
-> **2026-12-27 — C01 shared-foundation evaluation:** [Dated report](c01-shared-foundation-2026-12-27/REPORT.md) — all 16 preregistered bounded Python adapter cases passed (4 positive, 12 adverse). Full C01 reserved-position, semantic conformance and independent native verification remain open. No new release.
+> **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; runtime integration and independent CI remain open. Prior release unchanged.
+
+> **Historical C01 baseline:** [16/16 Python adapter cases](c01-shared-foundation-2026-12-27/REPORT.md).
 
 > **Current review register:** [Approved reviews 001–030 and candidate evaluation matrix](author-review-2026-12-26/README.md). The governing originality correction and subsequent witness/gap/receipt/safety decisions supersede conflicting legacy assumptions. Proposed test cases are not passing evidence; implementation and acceptance remain pending.
 

@@ -1,0 +1,49 @@
+{
+  "reference_profile": {
+    "repository": "alyssadata/SI_Foundations_Ontology_Alyssa_Solen",
+    "commit": "fd7a0b1b1a41a72b0444bf420a74e17f35d7fdfe",
+    "path": "ontology/si-foundations-c01-shapes.ttl",
+    "sha256": "18d587829dec5bc7b42dd5a9ec5b509b06002e2de541bd6635681fa110b0d67e",
+    "git_blob": "d0681cb36a6df5c50b226011d4c1e2cac23ef4aa"
+  },
+  "base_ontology_commit": "21544f1dbdf1165a1b78ac0026de81f9d6777b58",
+  "cases": [
+    {
+      "case": "P01_two_distinct_governed_lines",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "N01_indirect_reserved_identity_alias",
+      "expected": false,
+      "observed": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:message Literal(\"An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\", lang=en) ; sh:path [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ] ]\n\tFocus Node: <urn:si-foundations:c01-test:2:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n\tResult Path: [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ]\n\tMessage: An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\n"
+    },
+    {
+      "case": "N02_inverse_indirect_reserved_alias",
+      "expected": false,
+      "observed": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:message Literal(\"An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\", lang=en) ; sh:path [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ] ]\n\tFocus Node: <urn:si-foundations:c01-test:2:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#AlyssaSolen>\n\tResult Path: [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ]\n\tMessage: An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\n"
+    },
+    {
+      "case": "N03_indirect_cross_line_alias",
+      "expected": false,
+      "observed": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:message Literal(\"An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\", lang=en) ; sh:path [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ] ]\n\tFocus Node: <urn:si-foundations:c01-test:1:subject>\n\tValue Node: <urn:si-foundations:c01-test:2:subject>\n\tResult Path: [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ]\n\tMessage: An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\n"
+    },
+    {
+      "case": "P02_alias_without_independent_distinctness",
+      "expected": true,
+      "observed": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}

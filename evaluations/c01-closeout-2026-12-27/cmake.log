@@ -1,0 +1,38 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.10", minimum required is "1.1.1") found components: Crypto
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/c9742652c09b/c01_close/cmake-build
+[ 16%] Building C object CMakeFiles/si_c01.dir/src/c01.c.o
+[ 33%] Linking C static library libsi_c01.a
+[ 33%] Built target si_c01
+[ 50%] Building C object CMakeFiles/c01_c.dir/tests/driver.c.o
+[ 66%] Linking C executable c01_c
+[ 66%] Built target c01_c
+[ 83%] Building CXX object CMakeFiles/c01_cpp.dir/tests/driver.cpp.o
+[100%] Linking CXX executable c01_cpp
+[100%] Built target c01_cpp
+Test project /workspace/scratch/c9742652c09b/c01_close/cmake-build
+    Start 1: c01_c
+1/2 Test #1: c01_c ............................   Passed    0.01 sec
+    Start 2: c01_cpp
+2/2 Test #2: c01_cpp ..........................   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.02 sec
+-- Install configuration: "Debug"
+-- Installing: /workspace/scratch/c9742652c09b/c01_close/install/lib/libsi_c01.a
+-- Installing: /workspace/scratch/c9742652c09b/c01_close/install/include/si_foundations/c01.h
+-- Installing: /workspace/scratch/c9742652c09b/c01_close/install/include/si_foundations/c01.hpp

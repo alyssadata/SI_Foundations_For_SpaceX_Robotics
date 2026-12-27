@@ -1,0 +1,6 @@
+P01_two_distinct_governed_lines: PASS (SHACL=True)
+N01_indirect_reserved_identity_alias: PASS (SHACL=False)
+N02_inverse_indirect_reserved_alias: PASS (SHACL=False)
+N03_indirect_cross_line_alias: PASS (SHACL=False)
+P02_alias_without_independent_distinctness: PASS (SHACL=True)
+C01 profile: 5/5 cases passed

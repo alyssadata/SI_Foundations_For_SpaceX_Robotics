@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.16)
+project(si_foundations_c01 VERSION 0.1.0 LANGUAGES C CXX)
+include(CTest)
+include(GNUInstallDirs)
+find_package(OpenSSL 1.1.1 REQUIRED COMPONENTS Crypto)
+add_library(si_c01 STATIC src/c01.c)
+target_include_directories(si_c01 PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>)
+target_link_libraries(si_c01 PUBLIC OpenSSL::Crypto)
+set_target_properties(si_c01 PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED YES
+    C_EXTENSIONS NO POSITION_INDEPENDENT_CODE ON)
+if(BUILD_TESTING)
+    set(C01_VECTORS "${CMAKE_CURRENT_SOURCE_DIR}/../../evaluations/c01-closeout-2026-12-27/vectors.tsv" CACHE FILEPATH "C01 preregistered vectors")
+    add_executable(c01_c tests/driver.c)
+    set_target_properties(c01_c PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+    target_link_libraries(c01_c PRIVATE si_c01)
+    add_executable(c01_cpp tests/driver.cpp)
+    set_target_properties(c01_cpp PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+    target_link_libraries(c01_cpp PRIVATE si_c01)
+    add_test(NAME c01_c COMMAND c01_c "${C01_VECTORS}")
+    add_test(NAME c01_cpp COMMAND c01_cpp "${C01_VECTORS}")
+endif()
+install(TARGETS si_c01 ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(FILES include/si_foundations/c01.h include/si_foundations/c01.hpp
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/si_foundations)

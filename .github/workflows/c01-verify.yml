@@ -1,0 +1,51 @@
+name: C01 independent line verification
+on:
+  push:
+    paths:
+      - 'native/c01/**'
+      - 'evaluations/c01-closeout-2026-12-27/**'
+      - '.github/workflows/c01-verify.yml'
+  pull_request:
+    paths:
+      - 'native/c01/**'
+      - 'evaluations/c01-closeout-2026-12-27/**'
+      - '.github/workflows/c01-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c01:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: alyssadata/SI_Foundations_Ontology_Alyssa_Solen
+          ref: fd7a0b1b1a41a72b0444bf420a74e17f35d7fdfe
+          path: .c01-authority
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev cmake
+          python3 -m pip install -r evaluations/c01-closeout-2026-12-27/requirements.txt
+      - name: Verify pinned artifacts, native signature and semantic cases
+        run: |
+          bash evaluations/c01-closeout-2026-12-27/run.sh .c01-authority /tmp/c01-results
+          python3 evaluations/c01-closeout-2026-12-27/validate_profile.py --ontology-dir .c01-authority --profile .c01-authority/ontology/si-foundations-c01-shapes.ttl --out /tmp/c01-results/profile_results.json
+      - name: CMake build and tests
+        run: |
+          cmake -S native/c01 -B /tmp/c01-build
+          cmake --build /tmp/c01-build
+          ctest --test-dir /tmp/c01-build --output-on-failure
+          cmake --install /tmp/c01-build --prefix /tmp/c01-install
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c01-verification-evidence
+          path: /tmp/c01-results

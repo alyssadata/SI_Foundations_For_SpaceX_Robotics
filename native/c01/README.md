@@ -27,3 +27,16 @@ Coordinate conventions in evaluation: SHA-256 of exact UTF-8 URI of the correspo
 Build: `make -C native/c01` with C11/C++17, Make, pkg-config, OpenSSL development headers and libraries. The C and C++ drivers accept the same test-only fixed-column vectors; they are harnesses, not untrusted production ingress. See the dated [plan](../../evaluations/c01-closeout-2026-12-27/PLAN.md) for the scope of the tests. No external provider other than the compiled OpenSSL dependency is needed to execute native verification.
 
 Sole author and conceptual source: Alyssa Solen.
+
+## Build and integrate
+
+The Make build produces `build/libsi_c01.a` plus both native test drivers. For a CMake build:
+
+```sh
+cmake -S native/c01 -B /tmp/c01-build
+cmake --build /tmp/c01-build
+ctest --test-dir /tmp/c01-build --output-on-failure
+cmake --install /tmp/c01-build --prefix /tmp/c01-install
+```
+
+Link the installed archive with OpenSSL Crypto and include the C or C++ headers. The CMake target `si_c01` carries the OpenSSL dependency. See the [dated evaluation and exact results](../../evaluations/c01-closeout-2026-12-27/REPORT.md). Native runtime/production integration is still open.
