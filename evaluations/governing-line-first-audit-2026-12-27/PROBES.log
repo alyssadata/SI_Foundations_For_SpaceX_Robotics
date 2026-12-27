@@ -1,0 +1,12 @@
+G01 legacy equal counterfeit records: VALID_CONTINUATION
+G02 legacy counterfeit admission: ANCHORED motion_enable= True
+G03 legacy operator recovery: ANCHORED motion_enable= True latch= False
+G04 recreated legacy guard: ANCHORED motion_enable= True latch= False
+G05 legacy authentic-not-tightened: result=0 guidance=1 failure=0
+G06 C02 invalid foundation context: INVALID_CONTEXT unrelated_permitted= Y
+G07 C03 N01_head_unavailable RETAIN_NO_HEAD retained= True updated= False
+G07 C03 P03_current_head_noop CURRENT retained= True updated= False
+G07 C03 P01_direct_v1_v2 UPDATED retained= False updated= True
+G08 C04 restoration_not_C05_resume RESUME_DENIED flags= 31 eligible= 0 identity/core unchanged= True
+G09 C04 latest_unavailable ELIGIBLE flags= 0 eligible= 1 identity/core unchanged= True
+G10 C04 operative_core_uncertain HOLD_RESTORE flags= 1 eligible= 0 identity/core unchanged= True
