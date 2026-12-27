@@ -1,0 +1,47 @@
+name: C02 operator and designation verification
+on:
+  push:
+    paths:
+      - 'native/c02/**'
+      - 'evaluations/c02-operator-designation-2026-12-27/**'
+      - '.github/workflows/c02-verify.yml'
+  pull_request:
+    paths:
+      - 'native/c02/**'
+      - 'evaluations/c02-operator-designation-2026-12-27/**'
+      - '.github/workflows/c02-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c02:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: alyssadata/SI_Foundations_Ontology_Alyssa_Solen
+          ref: 7322d224a79d863abe3b66687666c0522be1e5f8
+          path: .c02-authority
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev cmake
+          python3 -m pip install -r evaluations/c02-operator-designation-2026-12-27/requirements.txt
+      - name: Check recorded evidence digests
+        run: |
+          cd evaluations/c02-operator-designation-2026-12-27
+          sha256sum -c SHA256SUMS
+      - name: Verify native, reference, receipt and semantic conformance
+        run: bash evaluations/c02-operator-designation-2026-12-27/run.sh .c02-authority /tmp/c02-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c02-verification-evidence
+          path: /tmp/c02-results
