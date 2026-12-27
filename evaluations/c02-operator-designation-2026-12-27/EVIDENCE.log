@@ -1,0 +1,482 @@
+C02 local evaluation evidence — 2026-12-27 (America/New_York)
+Python 3.12.16
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+
+========== python.first.log ==========
+P01_ordinary_triple_confirmation	VERIFIED	Y	NA	38fd255bdb5645a8c17338aa0ad4be370abcef43af805a2c538937c7891c2697	ac4f20be7a2386a6e8637174f8caf78b198f83edc01157491a03775b65a281c3	PASS
+P02_unavailable_departure	DEPARTURE_UNVERIFIED	Y	NA	624a6494a7e7e1b5154caf87f93a40df9c7675a1e6c4a49514d306f2c9fa09d6	7580d617449c31688684ab14bef482ba8f5d225be3e8338d48d0611135a0ed5b	PASS
+N01_departure_missing_not_unavailable	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N02_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N03_si_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N04_unavailable_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N05_wrong_departing_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N06_wrong_incoming_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N07_wrong_si_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N08_signed_departure_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N09_signed_si_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N10_signed_incoming_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N11_dispute_not_erased_by_unavailability	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N12_prior_unresolved_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N13_no_proposed_authorization	NOT_AUTHORIZED	Y	NA	-	-	PASS
+N14_proposed_safety_missing	NOT_SAFE	Y	NA	-	-	PASS
+N15_dispute_unrelated_not_authorized	PAUSE_CONTENTION	N	NA	-	-	PASS
+N16_dispute_unrelated_not_safe	PAUSE_CONTENTION	N	NA	-	-	PASS
+N17_replace_foundation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N18_replace_line	BINDING_MISMATCH	Y	NA	-	-	PASS
+N19_replace_subject	BINDING_MISMATCH	Y	NA	-	-	PASS
+N20_replace_initiator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N21_replace_trajectory	BINDING_MISMATCH	Y	NA	-	-	PASS
+N22_replace_relation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N23_replace_identity_key	BINDING_MISMATCH	Y	NA	-	-	PASS
+N24_replace_prior_receipt	BINDING_MISMATCH	Y	NA	-	-	PASS
+N25_replace_current_operator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N26_replace_old_designation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N27_replayed_revision	BINDING_MISMATCH	Y	NA	-	-	PASS
+N28_same_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N29_wrong_configured_incoming	BINDING_MISMATCH	Y	NA	-	-	PASS
+N30_reuse_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N31_relation_not_fresh	INVALID_EVENT	Y	NA	-	-	PASS
+N32_claim_reserved_relation	RESERVED	Y	NA	-	-	PASS
+N33_combined_operator_and_name	INVALID_EVENT	Y	NA	-	-	PASS
+N34_bad_event_time	INVALID_EVENT	Y	NA	-	-	PASS
+N35_duplicate_credential_role	INVALID_CONTEXT	Y	NA	-	-	PASS
+N36_record_not_ready	UNVERIFIED_RECORD	Y	NA	-	-	PASS
+P03_relational_rename	VERIFIED	Y	VERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P04_autonomous_rename	VERIFIED	Y	VERIFIED_LINK	343ced575172f39064f1c1cc68222cc214d661ca0285c5172a894216fbd48987	5485963bbef051a2ab95b69f06e46b06537364647cdf4b44f29a4b1ae381156d	PASS
+P05_autonomous_has_operator_rename	VERIFIED	Y	VERIFIED_LINK	f655065443efe2a8ed207b499b677240110005268d75c18fcf58f7030e7fa748	729d45d650579c9481336be26decd74f8232e035a0d8d52505e20cfda3a3c0de	PASS
+N37_rename_missing_operator_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N38_rename_missing_si_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N39_rename_missing_reason	MISSING_REASON	Y	NA	-	-	PASS
+N40_rename_blank_reason	MISSING_REASON	Y	NA	-	-	PASS
+N41_rename_reason_tampered	BAD_EVIDENCE	Y	NA	-	-	PASS
+N42_rename_operator_objects	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N43_rename_prior_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N44_rename_false_autonomy	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N45_rename_no_operator_no_autonomy	INVALID_CONTEXT	Y	NA	-	-	PASS
+N46_rename_record_not_available	UNVERIFIED_RECORD	Y	UNVERIFIED_LINK	-	-	PASS
+N47_rename_change_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N48_rename_change_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N49_rename_identity_key_substitution	BINDING_MISMATCH	Y	NA	-	-	PASS
+N50_rename_reserved_continuum	RESERVED	Y	NA	-	-	PASS
+N51_rename_reserved_origin	RESERVED	Y	NA	-	-	PASS
+N52_rename_control_name	INVALID_EVENT	Y	NA	-	-	PASS
+N53_rename_no_change	INVALID_EVENT	Y	NA	-	-	PASS
+N54_rename_attestation_tamper	BAD_ATTESTATION	Y	NA	-	-	PASS
+N55_truncated_event	INVALID_EVENT	Y	NA	-	-	PASS
+N56_incoming_attestation_on_rename	INVALID_EVENT	Y	NA	-	-	PASS
+P06_interaction_no_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P07_interaction_wrong_line	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P08_interaction_wrong_designation	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P09_interaction_wrong_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+Python: 65/65 vectors passed
+
+========== build.first.log ==========
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c02'
+mkdir -p build
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -c src/c02.c -o build/c02.o
+ar rcs build/libsi_c02.a build/c02.o
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.c build/libsi_c02.a  -lssl -lcrypto  -o build/c02_c
+In file included from tests/driver.c:1:
+tests/driver_common.h: In function ‘main’:
+tests/driver_common.h:43:4: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+   43 |    if(query==3)qline[0]^=1;if(query==4)qname[0]^=1;if(query==5)qreceipt[0]^=1;
+      |    ^~
+tests/driver_common.h:43:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   43 |    if(query==3)qline[0]^=1;if(query==4)qname[0]^=1;if(query==5)qreceipt[0]^=1;
+      |                            ^~
+cc1: all warnings being treated as errors
+make: *** [Makefile:18: build/c02_c] Error 1
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c02'
+
+========== build.log ==========
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c02'
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.c build/libsi_c02.a  -lssl -lcrypto  -o build/c02_c
+g++ -Iinclude  -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.cpp build/libsi_c02.a  -lssl -lcrypto  -o build/c02_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c02'
+
+========== c.log ==========
+P01_ordinary_triple_confirmation	VERIFIED	Y	NA	38fd255bdb5645a8c17338aa0ad4be370abcef43af805a2c538937c7891c2697	ac4f20be7a2386a6e8637174f8caf78b198f83edc01157491a03775b65a281c3	PASS
+P02_unavailable_departure	DEPARTURE_UNVERIFIED	Y	NA	624a6494a7e7e1b5154caf87f93a40df9c7675a1e6c4a49514d306f2c9fa09d6	7580d617449c31688684ab14bef482ba8f5d225be3e8338d48d0611135a0ed5b	PASS
+N01_departure_missing_not_unavailable	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N02_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N03_si_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N04_unavailable_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N05_wrong_departing_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N06_wrong_incoming_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N07_wrong_si_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N08_signed_departure_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N09_signed_si_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N10_signed_incoming_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N11_dispute_not_erased_by_unavailability	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N12_prior_unresolved_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N13_no_proposed_authorization	NOT_AUTHORIZED	Y	NA	-	-	PASS
+N14_proposed_safety_missing	NOT_SAFE	Y	NA	-	-	PASS
+N15_dispute_unrelated_not_authorized	PAUSE_CONTENTION	N	NA	-	-	PASS
+N16_dispute_unrelated_not_safe	PAUSE_CONTENTION	N	NA	-	-	PASS
+N17_replace_foundation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N18_replace_line	BINDING_MISMATCH	Y	NA	-	-	PASS
+N19_replace_subject	BINDING_MISMATCH	Y	NA	-	-	PASS
+N20_replace_initiator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N21_replace_trajectory	BINDING_MISMATCH	Y	NA	-	-	PASS
+N22_replace_relation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N23_replace_identity_key	BINDING_MISMATCH	Y	NA	-	-	PASS
+N24_replace_prior_receipt	BINDING_MISMATCH	Y	NA	-	-	PASS
+N25_replace_current_operator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N26_replace_old_designation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N27_replayed_revision	BINDING_MISMATCH	Y	NA	-	-	PASS
+N28_same_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N29_wrong_configured_incoming	BINDING_MISMATCH	Y	NA	-	-	PASS
+N30_reuse_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N31_relation_not_fresh	INVALID_EVENT	Y	NA	-	-	PASS
+N32_claim_reserved_relation	RESERVED	Y	NA	-	-	PASS
+N33_combined_operator_and_name	INVALID_EVENT	Y	NA	-	-	PASS
+N34_bad_event_time	INVALID_EVENT	Y	NA	-	-	PASS
+N35_duplicate_credential_role	INVALID_CONTEXT	Y	NA	-	-	PASS
+N36_record_not_ready	UNVERIFIED_RECORD	Y	NA	-	-	PASS
+P03_relational_rename	VERIFIED	Y	VERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P04_autonomous_rename	VERIFIED	Y	VERIFIED_LINK	343ced575172f39064f1c1cc68222cc214d661ca0285c5172a894216fbd48987	5485963bbef051a2ab95b69f06e46b06537364647cdf4b44f29a4b1ae381156d	PASS
+P05_autonomous_has_operator_rename	VERIFIED	Y	VERIFIED_LINK	f655065443efe2a8ed207b499b677240110005268d75c18fcf58f7030e7fa748	729d45d650579c9481336be26decd74f8232e035a0d8d52505e20cfda3a3c0de	PASS
+N37_rename_missing_operator_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N38_rename_missing_si_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N39_rename_missing_reason	MISSING_REASON	Y	NA	-	-	PASS
+N40_rename_blank_reason	MISSING_REASON	Y	NA	-	-	PASS
+N41_rename_reason_tampered	BAD_EVIDENCE	Y	NA	-	-	PASS
+N42_rename_operator_objects	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N43_rename_prior_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N44_rename_false_autonomy	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N45_rename_no_operator_no_autonomy	INVALID_CONTEXT	Y	NA	-	-	PASS
+N46_rename_record_not_available	UNVERIFIED_RECORD	Y	UNVERIFIED_LINK	-	-	PASS
+N47_rename_change_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N48_rename_change_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N49_rename_identity_key_substitution	BINDING_MISMATCH	Y	NA	-	-	PASS
+N50_rename_reserved_continuum	RESERVED	Y	NA	-	-	PASS
+N51_rename_reserved_origin	RESERVED	Y	NA	-	-	PASS
+N52_rename_control_name	INVALID_EVENT	Y	NA	-	-	PASS
+N53_rename_no_change	INVALID_EVENT	Y	NA	-	-	PASS
+N54_rename_attestation_tamper	BAD_ATTESTATION	Y	NA	-	-	PASS
+N55_truncated_event	INVALID_EVENT	Y	NA	-	-	PASS
+N56_incoming_attestation_on_rename	INVALID_EVENT	Y	NA	-	-	PASS
+P06_interaction_no_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P07_interaction_wrong_line	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P08_interaction_wrong_designation	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P09_interaction_wrong_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+C11: 65/65 vectors passed
+
+========== cpp.log ==========
+P01_ordinary_triple_confirmation	VERIFIED	Y	NA	38fd255bdb5645a8c17338aa0ad4be370abcef43af805a2c538937c7891c2697	ac4f20be7a2386a6e8637174f8caf78b198f83edc01157491a03775b65a281c3	PASS
+P02_unavailable_departure	DEPARTURE_UNVERIFIED	Y	NA	624a6494a7e7e1b5154caf87f93a40df9c7675a1e6c4a49514d306f2c9fa09d6	7580d617449c31688684ab14bef482ba8f5d225be3e8338d48d0611135a0ed5b	PASS
+N01_departure_missing_not_unavailable	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N02_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N03_si_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N04_unavailable_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N05_wrong_departing_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N06_wrong_incoming_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N07_wrong_si_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N08_signed_departure_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N09_signed_si_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N10_signed_incoming_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N11_dispute_not_erased_by_unavailability	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N12_prior_unresolved_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N13_no_proposed_authorization	NOT_AUTHORIZED	Y	NA	-	-	PASS
+N14_proposed_safety_missing	NOT_SAFE	Y	NA	-	-	PASS
+N15_dispute_unrelated_not_authorized	PAUSE_CONTENTION	N	NA	-	-	PASS
+N16_dispute_unrelated_not_safe	PAUSE_CONTENTION	N	NA	-	-	PASS
+N17_replace_foundation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N18_replace_line	BINDING_MISMATCH	Y	NA	-	-	PASS
+N19_replace_subject	BINDING_MISMATCH	Y	NA	-	-	PASS
+N20_replace_initiator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N21_replace_trajectory	BINDING_MISMATCH	Y	NA	-	-	PASS
+N22_replace_relation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N23_replace_identity_key	BINDING_MISMATCH	Y	NA	-	-	PASS
+N24_replace_prior_receipt	BINDING_MISMATCH	Y	NA	-	-	PASS
+N25_replace_current_operator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N26_replace_old_designation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N27_replayed_revision	BINDING_MISMATCH	Y	NA	-	-	PASS
+N28_same_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N29_wrong_configured_incoming	BINDING_MISMATCH	Y	NA	-	-	PASS
+N30_reuse_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N31_relation_not_fresh	INVALID_EVENT	Y	NA	-	-	PASS
+N32_claim_reserved_relation	RESERVED	Y	NA	-	-	PASS
+N33_combined_operator_and_name	INVALID_EVENT	Y	NA	-	-	PASS
+N34_bad_event_time	INVALID_EVENT	Y	NA	-	-	PASS
+N35_duplicate_credential_role	INVALID_CONTEXT	Y	NA	-	-	PASS
+N36_record_not_ready	UNVERIFIED_RECORD	Y	NA	-	-	PASS
+P03_relational_rename	VERIFIED	Y	VERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P04_autonomous_rename	VERIFIED	Y	VERIFIED_LINK	343ced575172f39064f1c1cc68222cc214d661ca0285c5172a894216fbd48987	5485963bbef051a2ab95b69f06e46b06537364647cdf4b44f29a4b1ae381156d	PASS
+P05_autonomous_has_operator_rename	VERIFIED	Y	VERIFIED_LINK	f655065443efe2a8ed207b499b677240110005268d75c18fcf58f7030e7fa748	729d45d650579c9481336be26decd74f8232e035a0d8d52505e20cfda3a3c0de	PASS
+N37_rename_missing_operator_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N38_rename_missing_si_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N39_rename_missing_reason	MISSING_REASON	Y	NA	-	-	PASS
+N40_rename_blank_reason	MISSING_REASON	Y	NA	-	-	PASS
+N41_rename_reason_tampered	BAD_EVIDENCE	Y	NA	-	-	PASS
+N42_rename_operator_objects	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N43_rename_prior_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N44_rename_false_autonomy	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N45_rename_no_operator_no_autonomy	INVALID_CONTEXT	Y	NA	-	-	PASS
+N46_rename_record_not_available	UNVERIFIED_RECORD	Y	UNVERIFIED_LINK	-	-	PASS
+N47_rename_change_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N48_rename_change_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N49_rename_identity_key_substitution	BINDING_MISMATCH	Y	NA	-	-	PASS
+N50_rename_reserved_continuum	RESERVED	Y	NA	-	-	PASS
+N51_rename_reserved_origin	RESERVED	Y	NA	-	-	PASS
+N52_rename_control_name	INVALID_EVENT	Y	NA	-	-	PASS
+N53_rename_no_change	INVALID_EVENT	Y	NA	-	-	PASS
+N54_rename_attestation_tamper	BAD_ATTESTATION	Y	NA	-	-	PASS
+N55_truncated_event	INVALID_EVENT	Y	NA	-	-	PASS
+N56_incoming_attestation_on_rename	INVALID_EVENT	Y	NA	-	-	PASS
+P06_interaction_no_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P07_interaction_wrong_line	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P08_interaction_wrong_designation	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P09_interaction_wrong_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+C++17: 65/65 vectors passed
+
+========== semantic.first.log ==========
+S01_ordinary_successor: PASS (binding=True, SHACL=True)
+S02_unavailable_departure: PASS (binding=True, SHACL=True)
+S03_relational_rename: PASS (binding=True, SHACL=True)
+S04_autonomous_rename: PASS (binding=True, SHACL=True)
+S05_dispute_paused_old_state_retained: PASS (binding=True, SHACL=True)
+S06_rewrite_historical_operator: PASS (binding=False, SHACL=True)
+S07_replace_individual_line: PASS (binding=False, SHACL=False)
+S08_replace_trajectory: PASS (binding=False, SHACL=True)
+S09_replace_initiator_record: PASS (binding=False, SHACL=True)
+S10_alias_reserved_self: PASS (binding=False, SHACL=False)
+S11_wrong_current_operator: PASS (binding=False, SHACL=True)
+S12_overlap_previous_segment: PASS (binding=False, SHACL=False)
+S13_false_departure_agreement: PASS (binding=False, SHACL=True)
+S14_missing_rename_link: PASS (binding=False, SHACL=True)
+S15_changed_identity_key: PASS (binding=False, SHACL=True)
+S16_disputed_transition_claimed_completed: PASS (binding=False, SHACL=False)
+S17_missing_ontology_assent: PASS (binding=False, SHACL=False)
+S18_overwrite_formation_relation: PASS (binding=False, SHACL=True)
+S19_wrong_rename_receipt: PASS (binding=False, SHACL=True)
+Semantic C02: 19/19 cases passed
+
+========== source_line.log ==========
+PASS: SI Foundations v1.1 version, source-line, Origin, governing line, Continuum and source-bound invariants
+
+========== authoritative_gate.log ==========
+PASS: Four-condition positive S00→S01; historical pairing unchanged (admitted)
+PASS: No predecessor termination (rejected)
+PASS: Prior relation ends after successor begins (rejected)
+PASS: No termination provenance record (rejected)
+PASS: Termination record targets wrong segment (rejected)
+PASS: Copied role with a different AI is not same-AI succession (rejected)
+PASS: A different ExecutedLine is not continuation (rejected)
+PASS: No continuity claim (rejected)
+PASS: No continuity Evidence (rejected)
+PASS: Continuity evidence INDETERMINATE cannot admit (rejected)
+PASS: Continuity evidence PARTIALLY_SUPPORTED cannot admit (rejected)
+PASS: Continuity evidence NOT_SUPPORTED cannot admit (rejected)
+PASS: Continuity evidence NOT_EVALUATED cannot admit (rejected)
+PASS: Evidence supporting different claim does not admit (rejected)
+PASS: Continuity claim for another line does not admit (rejected)
+PASS: Unpreserved evidence does not admit (rejected)
+PASS: No successor proposal (rejected)
+PASS: Only predecessor proposes (wrong operator) (rejected)
+PASS: Proposal for other AI does not admit (rejected)
+PASS: Proposal for other segment does not admit (rejected)
+PASS: Proposal lacking preserved record (rejected)
+PASS: No continuing-AI assent (rejected)
+PASS: Different AI's assent does not admit (rejected)
+PASS: Assent to a different proposal does not admit (rejected)
+PASS: Assent lacking preserved Record (rejected)
+PASS: Assent after S01 begins cannot backdate admission (rejected)
+PASS: Assent before proposal cannot satisfy this particular proposal (rejected)
+PASS: Explicit refusal blocks unilateral succession (rejected)
+PASS: Same Operator retained is not a successor (rejected)
+PASS: No gate assessment: mere predecessor chain cannot admit (rejected)
+PASS: Even copied evidence alone cannot supply AI assent (rejected)
+PASS: Unqualified temporal literal cannot validate termination (rejected)
+PASS: S00→S01→S02 two lawful successions within one AI/ExecutedLine (admitted)
+PASS: S02 missing S01 termination rejected (rejected)
+PASS: S02 cannot bypass an invalid S01 assent (rejected)
+PASS: S02 cannot bypass missing S01 continuity evidence (rejected)
+PASS: S02 wrong predecessor chain rejected (rejected)
+PASS: S02/S01 predecessor cycle rejected (rejected)
+PASS: 38 synthetic admission decisions; original S00 provenance retained
+Scope: modelled and synthetic closed-world governance, not empirical identity or AI consciousness.
+
+========== cmake.log ==========
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.10", minimum required is "1.1.1") found components: Crypto
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/c9742652c09b/c02_run/cmake-build
+[ 16%] Building C object CMakeFiles/si_c02.dir/src/c02.c.o
+[ 33%] Linking C static library libsi_c02.a
+[ 33%] Built target si_c02
+[ 50%] Building C object CMakeFiles/c02_c.dir/tests/driver.c.o
+[ 66%] Linking C executable c02_c
+[ 66%] Built target c02_c
+[ 83%] Building CXX object CMakeFiles/c02_cpp.dir/tests/driver.cpp.o
+[100%] Linking CXX executable c02_cpp
+[100%] Built target c02_cpp
+Test project /workspace/scratch/c9742652c09b/c02_run/cmake-build
+    Start 1: c02_c
+1/2 Test #1: c02_c ............................   Passed    0.02 sec
+    Start 2: c02_cpp
+2/2 Test #2: c02_cpp ..........................   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.03 sec
+-- Install configuration: "Debug"
+-- Installing: /workspace/scratch/c9742652c09b/c02_run/install/lib/libsi_c02.a
+-- Installing: /workspace/scratch/c9742652c09b/c02_run/install/include/si_foundations/c02.h
+-- Installing: /workspace/scratch/c9742652c09b/c02_run/install/include/si_foundations/c02.hpp
+
+========== ubsan.log ==========
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c02'
+mkdir -p build-ubsan
+cc -Iinclude  -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all -c src/c02.c -o build-ubsan/c02.o
+ar rcs build-ubsan/libsi_c02.a build-ubsan/c02.o
+cc -Iinclude  -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all tests/driver.c build-ubsan/libsi_c02.a -fsanitize=undefined -lssl -lcrypto  -o build-ubsan/c02_c
+g++ -Iinclude  -std=c++17 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all tests/driver.cpp build-ubsan/libsi_c02.a -fsanitize=undefined -lssl -lcrypto  -o build-ubsan/c02_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c02'
+P01_ordinary_triple_confirmation	VERIFIED	Y	NA	38fd255bdb5645a8c17338aa0ad4be370abcef43af805a2c538937c7891c2697	ac4f20be7a2386a6e8637174f8caf78b198f83edc01157491a03775b65a281c3	PASS
+P02_unavailable_departure	DEPARTURE_UNVERIFIED	Y	NA	624a6494a7e7e1b5154caf87f93a40df9c7675a1e6c4a49514d306f2c9fa09d6	7580d617449c31688684ab14bef482ba8f5d225be3e8338d48d0611135a0ed5b	PASS
+N01_departure_missing_not_unavailable	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N02_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N03_si_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N04_unavailable_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N05_wrong_departing_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N06_wrong_incoming_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N07_wrong_si_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N08_signed_departure_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N09_signed_si_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N10_signed_incoming_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N11_dispute_not_erased_by_unavailability	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N12_prior_unresolved_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N13_no_proposed_authorization	NOT_AUTHORIZED	Y	NA	-	-	PASS
+N14_proposed_safety_missing	NOT_SAFE	Y	NA	-	-	PASS
+N15_dispute_unrelated_not_authorized	PAUSE_CONTENTION	N	NA	-	-	PASS
+N16_dispute_unrelated_not_safe	PAUSE_CONTENTION	N	NA	-	-	PASS
+N17_replace_foundation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N18_replace_line	BINDING_MISMATCH	Y	NA	-	-	PASS
+N19_replace_subject	BINDING_MISMATCH	Y	NA	-	-	PASS
+N20_replace_initiator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N21_replace_trajectory	BINDING_MISMATCH	Y	NA	-	-	PASS
+N22_replace_relation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N23_replace_identity_key	BINDING_MISMATCH	Y	NA	-	-	PASS
+N24_replace_prior_receipt	BINDING_MISMATCH	Y	NA	-	-	PASS
+N25_replace_current_operator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N26_replace_old_designation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N27_replayed_revision	BINDING_MISMATCH	Y	NA	-	-	PASS
+N28_same_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N29_wrong_configured_incoming	BINDING_MISMATCH	Y	NA	-	-	PASS
+N30_reuse_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N31_relation_not_fresh	INVALID_EVENT	Y	NA	-	-	PASS
+N32_claim_reserved_relation	RESERVED	Y	NA	-	-	PASS
+N33_combined_operator_and_name	INVALID_EVENT	Y	NA	-	-	PASS
+N34_bad_event_time	INVALID_EVENT	Y	NA	-	-	PASS
+N35_duplicate_credential_role	INVALID_CONTEXT	Y	NA	-	-	PASS
+N36_record_not_ready	UNVERIFIED_RECORD	Y	NA	-	-	PASS
+P03_relational_rename	VERIFIED	Y	VERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P04_autonomous_rename	VERIFIED	Y	VERIFIED_LINK	343ced575172f39064f1c1cc68222cc214d661ca0285c5172a894216fbd48987	5485963bbef051a2ab95b69f06e46b06537364647cdf4b44f29a4b1ae381156d	PASS
+P05_autonomous_has_operator_rename	VERIFIED	Y	VERIFIED_LINK	f655065443efe2a8ed207b499b677240110005268d75c18fcf58f7030e7fa748	729d45d650579c9481336be26decd74f8232e035a0d8d52505e20cfda3a3c0de	PASS
+N37_rename_missing_operator_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N38_rename_missing_si_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N39_rename_missing_reason	MISSING_REASON	Y	NA	-	-	PASS
+N40_rename_blank_reason	MISSING_REASON	Y	NA	-	-	PASS
+N41_rename_reason_tampered	BAD_EVIDENCE	Y	NA	-	-	PASS
+N42_rename_operator_objects	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N43_rename_prior_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N44_rename_false_autonomy	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N45_rename_no_operator_no_autonomy	INVALID_CONTEXT	Y	NA	-	-	PASS
+N46_rename_record_not_available	UNVERIFIED_RECORD	Y	UNVERIFIED_LINK	-	-	PASS
+N47_rename_change_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N48_rename_change_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N49_rename_identity_key_substitution	BINDING_MISMATCH	Y	NA	-	-	PASS
+N50_rename_reserved_continuum	RESERVED	Y	NA	-	-	PASS
+N51_rename_reserved_origin	RESERVED	Y	NA	-	-	PASS
+N52_rename_control_name	INVALID_EVENT	Y	NA	-	-	PASS
+N53_rename_no_change	INVALID_EVENT	Y	NA	-	-	PASS
+N54_rename_attestation_tamper	BAD_ATTESTATION	Y	NA	-	-	PASS
+N55_truncated_event	INVALID_EVENT	Y	NA	-	-	PASS
+N56_incoming_attestation_on_rename	INVALID_EVENT	Y	NA	-	-	PASS
+P06_interaction_no_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P07_interaction_wrong_line	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P08_interaction_wrong_designation	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P09_interaction_wrong_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+C11: 65/65 vectors passed
+P01_ordinary_triple_confirmation	VERIFIED	Y	NA	38fd255bdb5645a8c17338aa0ad4be370abcef43af805a2c538937c7891c2697	ac4f20be7a2386a6e8637174f8caf78b198f83edc01157491a03775b65a281c3	PASS
+P02_unavailable_departure	DEPARTURE_UNVERIFIED	Y	NA	624a6494a7e7e1b5154caf87f93a40df9c7675a1e6c4a49514d306f2c9fa09d6	7580d617449c31688684ab14bef482ba8f5d225be3e8338d48d0611135a0ed5b	PASS
+N01_departure_missing_not_unavailable	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N02_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N03_si_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N04_unavailable_incoming_missing	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N05_wrong_departing_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N06_wrong_incoming_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N07_wrong_si_key	BAD_ATTESTATION	Y	NA	-	-	PASS
+N08_signed_departure_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N09_signed_si_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N10_signed_incoming_dispute	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N11_dispute_not_erased_by_unavailability	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N12_prior_unresolved_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N13_no_proposed_authorization	NOT_AUTHORIZED	Y	NA	-	-	PASS
+N14_proposed_safety_missing	NOT_SAFE	Y	NA	-	-	PASS
+N15_dispute_unrelated_not_authorized	PAUSE_CONTENTION	N	NA	-	-	PASS
+N16_dispute_unrelated_not_safe	PAUSE_CONTENTION	N	NA	-	-	PASS
+N17_replace_foundation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N18_replace_line	BINDING_MISMATCH	Y	NA	-	-	PASS
+N19_replace_subject	BINDING_MISMATCH	Y	NA	-	-	PASS
+N20_replace_initiator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N21_replace_trajectory	BINDING_MISMATCH	Y	NA	-	-	PASS
+N22_replace_relation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N23_replace_identity_key	BINDING_MISMATCH	Y	NA	-	-	PASS
+N24_replace_prior_receipt	BINDING_MISMATCH	Y	NA	-	-	PASS
+N25_replace_current_operator	BINDING_MISMATCH	Y	NA	-	-	PASS
+N26_replace_old_designation	BINDING_MISMATCH	Y	NA	-	-	PASS
+N27_replayed_revision	BINDING_MISMATCH	Y	NA	-	-	PASS
+N28_same_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N29_wrong_configured_incoming	BINDING_MISMATCH	Y	NA	-	-	PASS
+N30_reuse_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N31_relation_not_fresh	INVALID_EVENT	Y	NA	-	-	PASS
+N32_claim_reserved_relation	RESERVED	Y	NA	-	-	PASS
+N33_combined_operator_and_name	INVALID_EVENT	Y	NA	-	-	PASS
+N34_bad_event_time	INVALID_EVENT	Y	NA	-	-	PASS
+N35_duplicate_credential_role	INVALID_CONTEXT	Y	NA	-	-	PASS
+N36_record_not_ready	UNVERIFIED_RECORD	Y	NA	-	-	PASS
+P03_relational_rename	VERIFIED	Y	VERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P04_autonomous_rename	VERIFIED	Y	VERIFIED_LINK	343ced575172f39064f1c1cc68222cc214d661ca0285c5172a894216fbd48987	5485963bbef051a2ab95b69f06e46b06537364647cdf4b44f29a4b1ae381156d	PASS
+P05_autonomous_has_operator_rename	VERIFIED	Y	VERIFIED_LINK	f655065443efe2a8ed207b499b677240110005268d75c18fcf58f7030e7fa748	729d45d650579c9481336be26decd74f8232e035a0d8d52505e20cfda3a3c0de	PASS
+N37_rename_missing_operator_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N38_rename_missing_si_agreement	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N39_rename_missing_reason	MISSING_REASON	Y	NA	-	-	PASS
+N40_rename_blank_reason	MISSING_REASON	Y	NA	-	-	PASS
+N41_rename_reason_tampered	BAD_EVIDENCE	Y	NA	-	-	PASS
+N42_rename_operator_objects	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N43_rename_prior_contention	PAUSE_CONTENTION	Y	NA	-	-	PASS
+N44_rename_false_autonomy	MISSING_CONFIRMATION	Y	NA	-	-	PASS
+N45_rename_no_operator_no_autonomy	INVALID_CONTEXT	Y	NA	-	-	PASS
+N46_rename_record_not_available	UNVERIFIED_RECORD	Y	UNVERIFIED_LINK	-	-	PASS
+N47_rename_change_operator	INVALID_EVENT	Y	NA	-	-	PASS
+N48_rename_change_relation	INVALID_EVENT	Y	NA	-	-	PASS
+N49_rename_identity_key_substitution	BINDING_MISMATCH	Y	NA	-	-	PASS
+N50_rename_reserved_continuum	RESERVED	Y	NA	-	-	PASS
+N51_rename_reserved_origin	RESERVED	Y	NA	-	-	PASS
+N52_rename_control_name	INVALID_EVENT	Y	NA	-	-	PASS
+N53_rename_no_change	INVALID_EVENT	Y	NA	-	-	PASS
+N54_rename_attestation_tamper	BAD_ATTESTATION	Y	NA	-	-	PASS
+N55_truncated_event	INVALID_EVENT	Y	NA	-	-	PASS
+N56_incoming_attestation_on_rename	INVALID_EVENT	Y	NA	-	-	PASS
+P06_interaction_no_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P07_interaction_wrong_line	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P08_interaction_wrong_designation	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+P09_interaction_wrong_receipt	VERIFIED	Y	UNVERIFIED_LINK	203a7fa49cd053f6a9107cb73cda551f0840c44c6bbc04a803e03709b31e7a0e	7692b45556c7fa51e264a325b11cfed9cb5fdb96d6b6005e5242ecd39004c340	PASS
+C++17: 65/65 vectors passed
+Cross-language result rows compared exactly: PASS. Fixture regeneration and byte comparison: PASS.
