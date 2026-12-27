@@ -1,5 +1,8 @@
 # Step 02B: Trusted continuity authority — local research prototype
 
+> **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](../evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
+
+
 **Date:** 2026-12-26  
 **Version:** v0.1.1 engineering prototype; policy `si-foundations-local-trusted-continuity/0.1`  
 **Sole author and conceptual source of SI Foundations:** Alyssa Solen  

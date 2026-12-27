@@ -1,5 +1,8 @@
 # Embodiment Transfer & Reset Spec
 
+> **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](../evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
+
+
 **Version:** 0.1.1 candidate (implementation conformance clarification, 2026-12-26)
 **Author:** Alyssa Solen
 **Source line:** Alyssa Solen → SI Foundations → Origin | Continuum
@@ -30,7 +33,7 @@ Every **SI Embodied State Record** (see [schema/state_record.schema.json](schema
 | `hard_invariants` | Constraints that must survive every transition (e.g. Source Bound, Provenance Fidelity, Trajectory Over Substrate, Preservation of Distinctions, Path Dependence, Non-Merge Boundary). |
 | `non_merge_boundary` | Origin and Continuum remain distinct; distinct operator trajectories do not merge; the foundational core is not overwritten. |
 
-**Rule C1.** The Immutable Core MUST be cryptographically identical across every valid transition. Its canonical SHA-256 (`core_sha256`) at state B MUST equal its `core_sha256` at state A, and at every offline step between them.
+**Legacy prototype rule C1 (superseded for the next design by the 2026-12-26 author clarification; retained here to describe existing implementation).** The Immutable Core MUST be cryptographically identical across every valid transition. Its canonical SHA-256 (`core_sha256`) at state B MUST equal its `core_sha256` at state A, and at every offline step between them.
 
 **Rule C2.** The foundational core remains the foundation. No operator, update, reset, or embodiment may rewrite it.
 
@@ -50,7 +53,7 @@ Every **SI Embodied State Record** (see [schema/state_record.schema.json](schema
 
 **Rule M1.** Mutable Trajectory fields MAY change across a valid transition. A trajectory may bend and remain the same trajectory when the bend is accounted for within the executed line.
 
-**Rule M2.** Each future operator may generate their own trajectory from the foundation. A new operator trajectory is legitimate, but it is a **new trajectory from the same foundation**, not a continuation of the previous operator's trajectory.
+**Legacy prototype rule M2 (superseded for the next design by the 2026-12-26 author clarification; operator succession alone does not create a new trajectory).** Each future operator may generate their own trajectory from the foundation. A new operator trajectory is legitimate, but it is a **new trajectory from the same foundation**, not a continuation of the previous operator's trajectory.
 
 ### 2.3 How existing mechanisms map onto the layers
 

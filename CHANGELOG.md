@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-26 author review
+
+- Recorded [author-approved requirements and reconciliation register](evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md): immutable foundation vs individual operator line, core refinement, persistent failure and authentic-core restoration, and intended competing-handoff resolution.
+- Existing prototype/release evidence preserved. Runtime, schema and evaluation reconciliation pending; no new release.
+
+
 Sole author and conceptual source of SI Foundations: Alyssa Solen.  
 Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
 

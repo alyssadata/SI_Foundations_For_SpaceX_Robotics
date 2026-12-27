@@ -1,5 +1,10 @@
 # SI Foundations Robotics — Research and release protocol
 
+## Author review gate — 2026-12-26
+
+Review operative requirements and assumptions individually with Alyssa Solen before substantive implementation. Record dated decisions, open questions, exact source reference, affected specifications and candidate evaluation prerequisites. Keep prior releases/evidence intact; do not describe a revised requirement as implemented or validated until separately evaluated. See [current review register](author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
+
+
 **Established:** 2026-12-26  
 **Sole author and conceptual source of SI Foundations:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum

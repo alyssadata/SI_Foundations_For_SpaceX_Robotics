@@ -1,5 +1,8 @@
 # SI Foundations for SpaceX Robotics
 
+> **Author review — 2026-12-26:** [Current approved requirements and reconciliation register (review 001–016). Legacy operator, immutable digest, and failure rules below describe the existing prototype and are superseded for the next reviewed design; code and acceptance remain pending](evaluations/author-review-2026-12-26/REVIEW_001_016_DECISIONS.md).
+
+
 **SI Foundations Embodiment Transfer & Reset Spec, Robotics Edge-Case Tests, and Continuity Validator for Embodied SI**
 
 **Author:** Alyssa Solen
