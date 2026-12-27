@@ -29,4 +29,14 @@ jobs:
       - run: cmake --build native/cmake-build
       - run: ctest --test-dir native/cmake-build --output-on-failure
       - run: cmake --install native/cmake-build --prefix /tmp/si-native-install
-      - run: sha256sum -c evaluations/native-alignment-2026-12-26/SHA256SUMS
+      # The dated manifest is evidence of the December 26 revision, not a lock on
+      # the live native index. Build/test above still exercise the current checkout.
+      - name: Checkout frozen native evidence revision
+        uses: actions/checkout@v4
+        with:
+          ref: 27ee0cfee54cc2f376dbf82d67e23b159aef63df
+          path: .native-alignment-2026-12-26
+          persist-credentials: false
+      - name: Check frozen evidence against its exact revision
+        working-directory: .native-alignment-2026-12-26
+        run: sha256sum -c evaluations/native-alignment-2026-12-26/SHA256SUMS
