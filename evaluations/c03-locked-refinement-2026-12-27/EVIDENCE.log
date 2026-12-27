@@ -1,0 +1,595 @@
+C03 bounded local engineering evidence — 2026-12-27 (America/New_York)
+Python 3.12.16
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+
+========== python.first.log ==========
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+Python: 48/48 vectors passed
+
+========== build.first.log ==========
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c03'
+mkdir -p build
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -c src/c03.c -o build/c03.o
+ar rcs build/libsi_c03.a build/c03.o
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.c build/libsi_c03.a  -lssl -lcrypto  -o build/c03_c
+g++ -Iinclude  -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.cpp build/libsi_c03.a  -lssl -lcrypto  -o build/c03_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c03'
+
+========== c.first.log ==========
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+C11: 48/48 vectors passed
+
+========== cpp.first.log ==========
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+C++17: 48/48 vectors passed
+
+========== timing.python.before.log ==========
+F01_same_activation_tick	UPDATED	Y	Y	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	FAIL
+F02_future_current_head	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	FAIL
+F03_current_head_before_manifest	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	FAIL
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+Python: 1/4 vectors passed
+
+========== timing.c.before.log ==========
+F01_same_activation_tick	UPDATED	Y	Y	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	FAIL
+F02_future_current_head	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	FAIL
+F03_current_head_before_manifest	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	FAIL
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+C11: 1/4 vectors passed
+
+========== timing.cpp.before.log ==========
+F01_same_activation_tick	UPDATED	Y	Y	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	FAIL
+F02_future_current_head	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	FAIL
+F03_current_head_before_manifest	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	FAIL
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+C++17: 1/4 vectors passed
+
+========== build.corrected.log ==========
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c03'
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -c src/c03.c -o build/c03.o
+ar rcs build/libsi_c03.a build/c03.o
+cc -Iinclude  -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.c build/libsi_c03.a  -lssl -lcrypto  -o build/c03_c
+g++ -Iinclude  -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror tests/driver.cpp build/libsi_c03.a  -lssl -lcrypto  -o build/c03_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c03'
+
+========== vectors.python.final.log ==========
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+Python: 48/48 vectors passed
+
+========== vectors.c.final.log ==========
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+C11: 48/48 vectors passed
+
+========== vectors.cpp.final.log ==========
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+C++17: 48/48 vectors passed
+
+========== timing_vectors.python.final.log ==========
+F01_same_activation_tick	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F02_future_current_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F03_current_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+Python: 4/4 vectors passed
+
+========== timing_vectors.c.final.log ==========
+F01_same_activation_tick	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F02_future_current_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F03_current_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+C11: 4/4 vectors passed
+
+========== timing_vectors.cpp.final.log ==========
+F01_same_activation_tick	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F02_future_current_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F03_current_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+C++17: 4/4 vectors passed
+
+========== semantic.first.log ==========
+PASS: CARD-009 dated governance version history satisfies SHACL (valid)
+PASS: CARD-009 distinct nonoverlapping historical activations are valid
+PASS: CARD-009 earlier query resolves previous Version 1 without overwriting history
+PASS: CARD-009 later query resolves active Version 2
+PASS: CARD-009 current version pointer agrees with dated activation at as-of time
+PASS: CARD-009 current-state pointer is not incorrectly applied to historical query
+PASS: CARD-009 former Version 1 remains in full version history
+PASS: CARD-009 two simultaneously current Versions rejected (expected SHACL rejection)
+PASS: CARD-009 missing activation start rejected (expected SHACL rejection)
+PASS: CARD-009 unassigned historical Version rejected (expected SHACL rejection)
+PASS: CARD-009 overlapping historical active Versions rejected by temporal check
+PASS: CARD-009 overlap is exposed instead of merging distinct Versions
+PASS: CARD-009 backwards activation interval rejected
+PASS: CARD-009 backwards activation dates fail SHACL (expected SHACL rejection)
+Authoritative CARD-009: 14 controls passed
+S01_direct_locked_transition: PASS (binding=True, SHACL=True)
+S02_direct_latest_skip: PASS (binding=True, SHACL=True)
+S03_current_noop: PASS (binding=True, SHACL=True)
+S04_two_lines_one_foundation: PASS (binding=True, SHACL=True)
+S05_subsequent_update: PASS (binding=True, SHACL=True)
+S06_unavailable_keep_last: PASS (binding=True, SHACL=True)
+S07_unlocked_candidate_keep_last: PASS (binding=True, SHACL=True)
+S08_invalid_tick_keep_last: PASS (binding=True, SHACL=True)
+S09_dual_active_versions: PASS (binding=False, SHACL=False)
+S10_overlap_prior_activation: PASS (binding=False, SHACL=True)
+S11_remove_historical_activation: PASS (binding=False, SHACL=True)
+S12_wrong_version_pointer: PASS (binding=False, SHACL=True)
+S13_fake_intermediate_activation: PASS (binding=False, SHACL=True)
+S14_active_lock_false: PASS (binding=False, SHACL=True)
+S15_wrong_active_manifest_digest: PASS (binding=False, SHACL=True)
+S16_alternate_governing_line: PASS (binding=False, SHACL=False)
+S17_replace_source_author: PASS (binding=False, SHACL=False)
+S18_replace_individual_line: PASS (binding=False, SHACL=False)
+S19_replace_trajectory: PASS (binding=False, SHACL=True)
+S20_replace_identity_key_binding: PASS (binding=False, SHACL=True)
+S21_overwrite_formation: PASS (binding=False, SHACL=False)
+S22_claim_Continuum: PASS (binding=False, SHACL=False)
+S23_unverified_claims_advance: PASS (binding=False, SHACL=True)
+S24_missing_version_provenance: PASS (binding=False, SHACL=True)
+S25_replace_historical_payload_digest: PASS (binding=False, SHACL=True)
+Semantic C03: 25/25 cases passed
+
+========== card009.log ==========
+PASS: CARD-009 dated governance version history satisfies SHACL (valid)
+PASS: CARD-009 distinct nonoverlapping historical activations are valid
+PASS: CARD-009 earlier query resolves previous Version 1 without overwriting history
+PASS: CARD-009 later query resolves active Version 2
+PASS: CARD-009 current version pointer agrees with dated activation at as-of time
+PASS: CARD-009 current-state pointer is not incorrectly applied to historical query
+PASS: CARD-009 former Version 1 remains in full version history
+PASS: CARD-009 two simultaneously current Versions rejected (expected SHACL rejection)
+PASS: CARD-009 missing activation start rejected (expected SHACL rejection)
+PASS: CARD-009 unassigned historical Version rejected (expected SHACL rejection)
+PASS: CARD-009 overlapping historical active Versions rejected by temporal check
+PASS: CARD-009 overlap is exposed instead of merging distinct Versions
+PASS: CARD-009 backwards activation interval rejected
+PASS: CARD-009 backwards activation dates fail SHACL (expected SHACL rejection)
+Authoritative CARD-009: 14 controls passed
+
+========== source_line.log ==========
+PASS: SI Foundations v1.1 version, source-line, Origin, governing line, Continuum and source-bound invariants
+
+========== cmake.log ==========
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.5.10", minimum required is "1.1.1") found components: Crypto
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/c9742652c09b/c03_run/cmake-build
+[ 16%] Building C object CMakeFiles/si_c03.dir/src/c03.c.o
+[ 33%] Linking C static library libsi_c03.a
+[ 33%] Built target si_c03
+[ 50%] Building C object CMakeFiles/c03_c.dir/tests/driver.c.o
+[ 66%] Linking C executable c03_c
+[ 66%] Built target c03_c
+[ 83%] Building CXX object CMakeFiles/c03_cpp.dir/tests/driver.cpp.o
+[100%] Linking CXX executable c03_cpp
+[100%] Built target c03_cpp
+Test project /workspace/scratch/c9742652c09b/c03_run/cmake-build
+    Start 1: c03_c
+1/4 Test #1: c03_c ............................   Passed    0.02 sec
+    Start 2: c03_cpp
+2/4 Test #2: c03_cpp ..........................   Passed    0.02 sec
+    Start 3: c03_c_timing
+3/4 Test #3: c03_c_timing .....................   Passed    0.01 sec
+    Start 4: c03_cpp_timing
+4/4 Test #4: c03_cpp_timing ...................   Passed    0.01 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.06 sec
+-- Install configuration: "Debug"
+-- Installing: /workspace/scratch/c9742652c09b/c03_run/install/lib/libsi_c03.a
+-- Installing: /workspace/scratch/c9742652c09b/c03_run/install/include/si_foundations/c03.h
+-- Installing: /workspace/scratch/c9742652c09b/c03_run/install/include/si_foundations/c03.hpp
+
+========== ubsan.log ==========
+make: Entering directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c03'
+mkdir -p build-ubsan
+cc -Iinclude  -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all -c src/c03.c -o build-ubsan/c03.o
+ar rcs build-ubsan/libsi_c03.a build-ubsan/c03.o
+cc -Iinclude  -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all tests/driver.c build-ubsan/libsi_c03.a -fsanitize=undefined -lssl -lcrypto  -o build-ubsan/c03_c
+g++ -Iinclude  -std=c++17 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all tests/driver.cpp build-ubsan/libsi_c03.a -fsanitize=undefined -lssl -lcrypto  -o build-ubsan/c03_cpp
+make: Leaving directory '/workspace/scratch/c9742652c09b/step2c2_work/native/c03'
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+C11: 48/48 vectors passed
+P01_direct_v1_v2	UPDATED	Y	Y	2	69ea93b3eb8c5aeb312ef44df158ac37929507dbaa96753bdda6297c1dae2dae	PASS
+P02_skip_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+P03_current_head_noop	CURRENT	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+P04_second_line_same_core	UPDATED	Y	Y	2	a9a10645ced0a70b8751010c5c454f6fe6e0f5d3974384dfb157654754a33b8d	PASS
+P05_current_v2_to_latest_v4	UPDATED	Y	Y	4	cab7cf1dae6bda62074239a7b92fba40349bea56d03e9773f1385d588cac392d	PASS
+N01_head_unavailable	RETAIN_NO_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N02_stale_head_observation	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N03_malformed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N04_forged_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N05_foreign_signed_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N06_other_foundation_head	RETAIN_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N07_rollback_head	RETAIN_ROLLBACK	Y	N	2	ca21fa721cadd04c0c141dc9470491274f49888eb1aec25e61ce86f46b3b0426	PASS
+N08_signed_same_version_divergence	RETAIN_FORK	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N09_latest_payload_unavailable	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N10_missing_latest_manifest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N11_missing_intermediate	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N12_reordered_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N13_wrong_manifest_signature	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N14_foreign_key_manifest	RETAIN_MANIFEST	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N15_signed_unlocked_manifest	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N16_invalid_lock_indicator	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N17_signed_replace_foundation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N18_signed_replace_origin	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N19_signed_replace_continuum	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N20_signed_replace_relation	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N21_signed_replace_source_line	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N22_wrong_predecessor	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N23_head_manifest_mismatch	RETAIN_WRONG_HEAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N24_tampered_payload	RETAIN_PAYLOAD	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N25_signed_payload_source_changed	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N26_truncated_signed_payload	RETAIN_PROTECTION	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N27_semantics_not_qualified	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N28_semantics_qualified_other_version	RETAIN_SEMANTIC	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N29_nonmonotonic_publication	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N30_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N31_clock_before_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N32_clock_before_prior_activation	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N33_bad_prior_signature	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N34_missing_prior_record	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N35_prior_effective_unlocked	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N36_prior_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N37_prior_payload_digest_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N38_prior_foundation_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N39_wrong_pinned_source_test_key	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N40_prior_version_substitution	BASELINE_UNVERIFIED	N	N	-	-	PASS
+N41_truncated_manifest_chain	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N42_unlocked_intermediate_even_if_latest_locked	RETAIN_UNLOCKED	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+N43_candidate_chain_beyond_latest	RETAIN_HISTORY	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+C++17: 48/48 vectors passed
+F01_same_activation_tick	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F02_future_current_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F03_current_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+C11: 4/4 vectors passed
+F01_same_activation_tick	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F02_future_current_head	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F03_current_head_before_manifest	RETAIN_TIME	Y	N	1	599885fde7163c9c1aa3fec501edab248d7f141be0cc4fbc1755ceab4a5ec432	PASS
+F04_next_valid_activation_tick	UPDATED	Y	Y	2	bb85597fc2085242d10eec3e74fdc1c996fa6beea72c55887e7bd34cd99803b1	PASS
+C++17: 4/4 vectors passed
+Final original & follow-up cross-language verdict rows compared exactly: PASS. Both fixture byte regenerations: PASS.
