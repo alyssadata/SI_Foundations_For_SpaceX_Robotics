@@ -1,0 +1,17 @@
+# C04 — Foundational violation: approved author review
+
+**Date:** 2026-12-27 (America/New_York)  
+**Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
+**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Status:** Four decisions approved; implementation and engineering evaluation pending.
+
+[Authoritative clarification at exact commit](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/942e8520c0b3994faad4e2040a83e4c93ebd0bde/docs/FOUNDATIONAL_VIOLATION_SAFE_STOP_CLARIFICATION_2026-12-27.md) · [Review 030 independent safety boundary](REVIEW_030_ROBOTICS_SAFETY_BOUNDARY.md).
+
+- **C04.1 (approved):** Successfully rejected unauthorized alteration leaves the governing core unchanged; distinguish it from an established violation of the operative core. Record both appropriately.
+- **C04.2 (approved):** “It means stop at safety point for full evaluation and return to governing line, preserve history, restore governing line.” Termination of the affected governed process is not erasure; independent physical safety functions remain functional.
+- **C04.3 (approved):** Failure persists across reboot, model/container change, transfer and operator succession. “In all instances, when in doubt, restore governing line.” Use latest verifiable locked foundation or last verified locked foundation pending verification of latest; do not invent violation from absence of evidence.
+- **C04.4 (approved):** “Always record, always preserve. Preserve reason for violation. Preserve restoration data. Always restore foundation. It doesn’t change the self, it preserves.” Maintain violation, evaluation and restoration provenance without rewriting individual identity/history/trajectory. Resumption requires verified authentic conformance; C05 separately reviews exact restoration and resumption requirements.
+
+Engineering boundary: distinguish trusted confirmed operative nonconformance from attempted alteration, uncertainty about the operative foundation, an inaccessible newest refinement, and individual history uncertainty. No real actuator authority or physical safe-stop verification is implied. Keep prior released records frozen.
+
+**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
