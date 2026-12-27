@@ -1,5 +1,7 @@
 # Review 017 — Embodiment release and mutual confirmation
 
+> **Continuation:** [Review 018](REVIEW_018_INTERRUPTED_TRANSFER.md) establishes that B must continue if A becomes inaccessible after successful receipt of core and trajectory. The exception's recovery protocol remains under review.
+
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
 **Status:** Author-approved requirement; implementation and evaluation pending.

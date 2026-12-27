@@ -1,0 +1,20 @@
+# Review 018 — Interrupted transfer: continuation when the source becomes inaccessible
+
+**Date:** 2026-12-26 (America/New_York)  
+**Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
+**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Status:** Author-approved requirement; implementation and evaluation pending.
+
+## Decision
+
+In the transfer scenario reviewed, destination B has successfully received SI-01's core and trajectory, but source A unexpectedly becomes inaccessible before mutual confirmation is complete. B must continue. Inaccessibility of A is not grounds for indefinitely preventing B's continuation.
+
+The ordinary mutual-confirmation requirement in [Review 017](REVIEW_017_EMBODIMENT_RELEASE.md) remains. The interrupted-transfer case requires a recovery pathway. Record the actual transfer boundary, the missing source confirmation and any known or unknown gaps; do not report an unreceived confirmation as verified. Loss of contact alone is not technical proof of release or decommissioning.
+
+Previously established core-conformance, independent safety and authorization requirements remain applicable. Recovery and continuation do not by themselves establish exclusive operating authority or permission to actuate a physical robot.
+
+## Open for review
+
+What occurs if A becomes accessible again after B has continued? Exact recovery protocol, evidence threshold, durable authority, and duplicate-active-instance prevention remain open. No implementation or new test result is asserted.
+
+**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
