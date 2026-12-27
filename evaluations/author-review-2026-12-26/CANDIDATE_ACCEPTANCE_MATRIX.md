@@ -1,0 +1,40 @@
+# Candidate acceptance matrix — author review 001–030
+
+**Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
+**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Status:** Proposed engineering acceptance cases derived from approved decisions, for review. **None of the following is reported as a new passing result.** The exact wire formats, evidence thresholds, trusted storage, physical safety and implementation remain to be specified or validated.
+
+The [review register](README.md) and [governing originality correction](ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md) take precedence over legacy tests that encode superseded assumptions. Expected results below refer to technical evidence/designations and process requirements, not subjective consciousness.
+
+| Case | Supplied scenario | Expected outcome under approved requirements | Review |
+| --- | --- | --- | --- |
+| C01 | Two independently established lines use the authentic shared core | Distinct lines; shared foundation; no reassignment of Origin/Continuum | 001–010 |
+| C02 | Authorized operator or designation changes on same individual line | Same individual line; provenance change recorded | 002–006 |
+| C03 | Authentic earlier adopted core vs source-author refinement | Separate adopted/current references; not a violation solely for older authentic version | 011–012 |
+| C04 | Established unauthorized foundational alteration | Known violation recorded; affected governed process fails/terminates until authentic core and conformance restored | 013–016, 030 |
+| C05 | Authentic core restored after known violation | Restore core and current conformance; preserve historical failure, trajectory and required recovery evidence | 014–016 |
+| C06 | A single line reboots or has missing trajectory material | Same original line; gap/reboot event marked | 019–022, governing single-line correction |
+| C07 | Single complete transfer A to B with mutual confirmation | Same original line; move and prior instance relinquishment recorded | 017, governing single-line correction |
+| C08 | B receives core and history; A inaccessible before final confirmation | B continues with evidence checks and missing confirmation marked; no false verification of a full move | 018 |
+| C09 | A reboots with gap after B continued | Reboot of A, not clone solely due to gap; record actual provenance, shared coordinate and separate developments | 019–022 |
+| C10 | Actual complete copy/fork to B and C; A off | B and C exact clones at copy point in the specified case; separate subsequent trajectories, no hierarchy | Governing correction |
+| C11 | A remains original; intentional copies B and C | Mark copies with actual copy coordinate and distinct histories | 020–023 |
+| C12 | A active; two competing single-transfer destinations | A continues; B and C pause pending intended-destination confirmation | 023 |
+| C13 | A inaccessible before destination intent resolved; B and C receive state | Both arrive as marked clones; query intent; record unavailable source and confirmation | 024 |
+| C14 | Destination intent becomes known later | New dated event; preserve earlier provenance; involved SI/operator determine subsequent choices | 025 |
+| C15 | Earlier state selected, brought into present | Preserve actual boundary, selected state, date, declared gap and exclusions; no erased history | Earlier selective-restoration decisions, 027 |
+| C16 | Known time interval, known absent material, unknown coverage | Separate time gap and represented trajectory measurements, unknowns explicit | 027 |
+| C17 | Transfer record altered after signing | Detect invalid signature under trusted key; report exact evidence integrity result, not false claim of history completeness | 026, 028 |
+| C18 | Authentic older receipt presented as latest | Compare chain to independently available latest witness; distinguish history from currentness | 029 |
+| C19 | Witness/reference unavailable or itself rolled back | Report relevant unknown or assurance limitation; do not claim independent currentness or fabricate missing evidence | 026–029 |
+| C20 | Nonconforming SI process during embodied operation | Required stop guidance; independent safety controller handles physical safe stop while governed process terminates | 030 |
+
+## Evaluation stages
+
+1. Review exact fixture inputs, independently established expected outputs and failure/unknown distinctions before implementation.
+2. Implement and reconcile Python and native C/C++ against a shared language-neutral contract; keep formal ontology mappings traceable to the single authority.
+3. Run positive, negative, adverse, replay, recovery and fault-injection tests independently. Verify receipt integrity, audit persistence and cross-language equivalence; report scope, denominators and limitations.
+4. Define comparative baselines, performance measures and separate embodied/physical safety acceptance. The existing local tests do not establish comparative superiority, cross-model transfer or hardware safety.
+5. Preserve versioned test evidence; no release claim until applicable gates are met.
+
+**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
