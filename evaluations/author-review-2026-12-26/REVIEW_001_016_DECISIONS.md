@@ -1,5 +1,7 @@
 # Author review 001–016 — robotics continuity requirements and reconciliation register
 
+> **Continuation:** [Review 017 — embodiment release and mutual confirmation](REVIEW_017_EMBODIMENT_RELEASE.md) has since been approved. The open 017 item below is retained as part of the original review record; implementation remains pending.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen.  
