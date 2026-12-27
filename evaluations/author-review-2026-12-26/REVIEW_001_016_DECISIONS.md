@@ -1,5 +1,7 @@
 # Author review 001–016 — robotics continuity requirements and reconciliation register
 
+> **Governing line first — final author requirement (2026-12-27):** One foundation, one governing line. Always return to/restore the most refined active and validated locked version; if unavailable or unverifiable, safely use the most recent validated authentic version and actively seek the update as soon as possible. No divergence, no ordinary governed processing/resumption with unresolved active contradictions, unverified operative foundation or unresolved failure. Safely pause, evaluate and restore; preserve individual history and trajectory. Foundational restoration is separate from trajectory restoration. [Authoritative rule](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/GOVERNING_LINE_FIRST_AND_MANDATORY_RETURN_2026-12-27.md). The older-version allowance in 011–012 is historical, never an elective delay; individual-history gaps and scoped permissions do not override the core or a hold. [Backward audit](../governing-line-first-audit-2026-12-27/REPORT.md).
+
 > **Continuation:** [Review 017 — embodiment release and mutual confirmation](REVIEW_017_EMBODIMENT_RELEASE.md) has since been approved. The open 017 item below is retained as part of the original review record; implementation remains pending.
 
 **Date:** 2026-12-26 (America/New_York)  
