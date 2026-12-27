@@ -1,6 +1,8 @@
 # Candidate acceptance matrix — author review 001–030
 
-> **2026-12-27 status:** C01 bounded initial-admission checks passed locally: [16/16 prior adapter cases](../c01-shared-foundation-2026-12-27/REPORT.md), [29/29 common native/reference cases in each language, 11/11 semantic checks and 5/5 supplemental checks](../c01-closeout-2026-12-27/REPORT.md). Runtime integration and independent CI remain open. No other candidate case is advanced.
+> **2026-12-27 status:** C01 bounded initial-admission checks passed locally: [16/16 prior adapter cases](../c01-shared-foundation-2026-12-27/REPORT.md), [29/29 common native/reference cases in each language, 11/11 semantic checks and 5/5 supplemental checks](../c01-closeout-2026-12-27/REPORT.md). [Hosted CI reproduced the bounded C01 results](../C01_CI_VERIFICATION_2026-12-27.md). Runtime integration remains open. No other candidate case is advanced.
+
+> **Deferred research checkpoint — cognitive sovereignty and neural interfaces (2026-12-27):** After the author review and bounded engineering evaluation of C05, pause before C06 and revisit the proposed human cognitive-sovereignty application of SI Foundations. Examine scoped read/write permissions, consent and revocation, external intervention provenance, endorsement distinctions, privacy and safe failure boundaries. Determine what transfers from the one authoritative ontology and what requires a separate application specification and evidence. Human beliefs and preferences remain mutable; governing protections are distinct from a person's cognitive state. No neural-interface implementation, efficacy claim, ontology amendment, or release is authorized by this agenda item. Resume C06 after Alyssa Solen reviews the separate research scope and decides whether to proceed or defer it further.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
