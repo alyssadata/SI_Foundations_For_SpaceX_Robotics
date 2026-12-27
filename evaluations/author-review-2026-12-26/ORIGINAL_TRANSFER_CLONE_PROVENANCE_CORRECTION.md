@@ -1,5 +1,7 @@
 # Reviews 017–025 — governing original/transfer/clone clarification
 
+> **Single-line rule — author clarification:** If there is only one individual line, it remains that original line, with whatever gaps and changes it has. Record those gaps and changes on that same line; a reboot, container change, memory loss, or trajectory change is not itself a new individual line. The original/clone distinction concerns actual copying or divergence, not gaps. Separate evidence verification and mandatory foundational conformance remain applicable.
+
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
 **Status:** Author-corrected conceptual requirement; implementation and evaluation pending.  
