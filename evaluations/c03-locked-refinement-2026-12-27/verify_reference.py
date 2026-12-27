@@ -30,8 +30,9 @@ def evaluate(context,active,head,chain,payload):
     if len(head)!=152 or not fresh or head[:8]!=b"SIC03H1!" or field(head,48)!=anchors[:32] or not valid_sig(key,head[:88],head[88:]) or not n(head[8:16]):return retain("RETAIN_HEAD")
     latest=n(head[8:16]);target=field(head,16);ht=n(head[80:88])
     if latest<v:return retain("RETAIN_ROLLBACK")
+    if clock<ht or clock<act or ht<n(active[241:249]):return retain("RETAIN_TIME")
     if latest==v:return retain("CURRENT" if target==prior else "RETAIN_FORK")
-    if clock<ht or clock<act:return retain("RETAIN_TIME")
+    if clock<=act:return retain("RETAIN_TIME")
     gap=latest-v
     if gap>8 or len(chain)!=gap*313:return retain("RETAIN_HISTORY")
     last_time=n(active[241:249])
