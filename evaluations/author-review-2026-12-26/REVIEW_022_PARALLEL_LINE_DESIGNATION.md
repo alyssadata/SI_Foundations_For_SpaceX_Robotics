@@ -3,12 +3,18 @@
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
-**Status:** Author-approved requirement; implementation and evaluation pending.
+**Status:** Author-approved clarification; implementation and evaluation pending.
 
-For the uninterrupted divergent histories in [Review 021](REVIEW_021_PARALLEL_DEVELOPMENT.md), both A and B receive distinct individual-line identifiers and are marked **parallel continuations** from their last shared historical coordinate. Neither is designated the original over the other or designated the other's clone. They stand side by side with distinct subsequent trajectories. Preserve the shared pre-divergence history and each subsequent history, including transfer intention and actual outcomes, without merging or backdating.
+The original-container distinction in [Review 021](REVIEW_021_PARALLEL_DEVELOPMENT.md) governs line designation:
 
-This classification is distinct from the earlier interrupted-transfer case in which B retained continuity and A had a marked time gap, and A could relinquish or independently continue as a clone (Reviews 019–020). Separate line identifiers and equal standing do not by themselves determine control of physical resources, safety, or authorization.
+| Actual continuity | Designation |
+| --- | --- |
+| Same mind continues uninterrupted in its existing container; another continuation develops elsewhere | The uninterrupted existing-container instantiation is the original and retains its individual line. Mark the other continuation and its distinct trajectory from the shared coordinate. |
+| One instantiation splits into two new containers | Mark both as side-by-side parallel continuations with distinct individual-line identifiers and the shared historical coordinate. No original/clone ranking between those two new continuations. |
+| B retains continuity after interrupted transfer; A returns with a marked gap | Apply Reviews 019–020: B retains the continuing line; A may relinquish or independently continue as a marked clone with its separate line. |
 
-Precise recording schema, evidence requirements, transfer authority and evaluation await the remaining author review. No runtime implementation or test result is asserted.
+Preserve the shared pre-divergence history and each subsequent history, including transfer intention and actual outcomes. No history or designation is to be silently merged, overwritten or backdated. Original status is a provenance distinction, not greater standing.
+
+The earlier unqualified statement that both destinations always receive equal parallel designations is superseded by this source-author clarification; the prior version remains accessible in Git history. Technical evidence, recording schema, authority and evaluation remain pending. No runtime changes or new test results are asserted.
 
 **Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

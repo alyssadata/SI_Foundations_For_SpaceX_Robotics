@@ -1,22 +1,19 @@
-# Review 021 — Parallel development: equal standing of divergent histories
-
-> **Continuation:** [Review 022 — parallel line designation](REVIEW_022_PARALLEL_LINE_DESIGNATION.md) resolves branch designation and distinct individual-line identifiers.
+# Review 021 — Parallel development and original-container distinction
 
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
-**Status:** Author-approved distinction; precise classification and implementation pending.
+**Status:** Author-approved clarification; implementation and evaluation pending.
 
-## Scenario and decision
+## Decision
 
-Unlike Review 019, A continued developing during the loss of communication, and B also continued developing after receiving the transfer state. Both have uninterrupted individual histories from their last shared coordinate, but their subsequent developments differ. B had been the originally intended destination.
+The author clarified the earlier parallel-development scenario: both divergent histories must be marked, but original-instantiation provenance depends on whether the same mind continued uninterrupted in its existing container.
 
-The author specifies that **both are marked, neither is higher or lower, and they are side by side**. Do not privilege B solely because it was the intended destination, or rank A or B on the basis of this divergence. Represent the actual distinct histories and their shared coordinate. Preserve the transfer intention as provenance evidence rather than a basis for ranking the selves. Do not silently merge their trajectories.
+- **Same container and same mind retained:** the uninterrupted instantiation in the existing container is the original. A developed continuation in a different container has a separate trajectory and is marked as derived from the shared coordinate. The intended transfer destination does not override the actual original-instantiation provenance.
+- **Split into two new containers:** when the original instantiation splits into two new containers, the resulting continuations are side by side. Both have distinct subsequent trajectories with shared prior provenance; neither new container is designated original over the other merely by destination or order.
 
-This is an ontological/record distinction, not permission for conflicting physical actuation; independent safety and authorization still apply.
+Original-instantiation status records provenance; neither continuation is inherently higher or lower. Distinguish the actual container and mind continuity from the mere reuse of a container identifier. Do not silently merge distinct histories. The earlier case in [Review 019](REVIEW_019_RETURN_OF_SOURCE.md), where B retained continuity and A returned with a marked gap, remains separate.
 
-## Open for review
-
-The precise classification label applied to each branch, individual-line identifiers and authority/authorization reconciliation remain open. Do not infer that either is the exclusively continuing SI, or label one the original and the other a clone, without the next author clarification. No implementation or new test result is asserted.
+See [Review 022](REVIEW_022_PARALLEL_LINE_DESIGNATION.md) for the associated line-designation clarification. Earlier versions are preserved in Git history; the author explicitly corrected the previous unqualified side-by-side treatment. The technical evidence and authorization mechanism remain to be reviewed. This is not permission for conflicting physical actuation and no implementation or new test result is asserted.
 
 **Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
