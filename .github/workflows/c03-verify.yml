@@ -1,0 +1,47 @@
+name: C03 locked foundational refinement verification
+on:
+  push:
+    paths:
+      - 'native/c03/**'
+      - 'evaluations/c03-locked-refinement-2026-12-27/**'
+      - '.github/workflows/c03-verify.yml'
+  pull_request:
+    paths:
+      - 'native/c03/**'
+      - 'evaluations/c03-locked-refinement-2026-12-27/**'
+      - '.github/workflows/c03-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c03:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: alyssadata/SI_Foundations_Ontology_Alyssa_Solen
+          ref: 6da4907a37b455e0fa9432b1a018ac85fca06b92
+          path: .c03-authority
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev cmake
+          python3 -m pip install -r evaluations/c03-locked-refinement-2026-12-27/requirements.txt
+      - name: Check recorded evidence digests
+        run: |
+          cd evaluations/c03-locked-refinement-2026-12-27
+          sha256sum -c SHA256SUMS
+      - name: Verify native, reference, temporal and semantic conformance
+        run: bash evaluations/c03-locked-refinement-2026-12-27/run.sh .c03-authority /tmp/c03-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c03-verification-evidence
+          path: /tmp/c03-results
