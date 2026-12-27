@@ -51,8 +51,10 @@ si_c03_output si_c03_evaluate(const si_c03_input *in){
  if(!latest||!eq(head,(const uint8_t*)"SIC03H1!",8)||!eq(head+48,anchors,32)||
  !sig_ok(key,head,SI_C03_HEAD_BYTES,head+SI_C03_HEAD_BYTES))RET(SI_C03_RETAIN_HEAD);
  if(latest<baseline)RET(SI_C03_RETAIN_ROLLBACK);
+ if(read64(clock)<ht||read64(clock)<read64(st+SI_C03_ACTIVATED)||ht<read64(old+SI_C03_PUBLISHED))RET(SI_C03_RETAIN_TIME);
  if(latest==baseline)RET(eq(head+16,st+SI_C03_ACTIVE_MANIFEST,32)?SI_C03_CURRENT:SI_C03_RETAIN_FORK);
- if(read64(clock)<ht||read64(clock)<read64(st+SI_C03_ACTIVATED))RET(SI_C03_RETAIN_TIME);
+ /* CARD-009: the prior activation must have positive duration. */
+ if(read64(clock)<=read64(st+SI_C03_ACTIVATED))RET(SI_C03_RETAIN_TIME);
  uint64_t count=latest-baseline;
  if(count>SI_C03_MAX_CHAIN||in->chain.n!=count*SI_C03_RECORD_BYTES||!in->chain.p)RET(SI_C03_RETAIN_HISTORY);
  uint8_t prior[32];memcpy(prior,st+SI_C03_ACTIVE_MANIFEST,32);
