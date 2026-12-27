@@ -1,0 +1,8 @@
+{
+  "repository": "alyssadata/SI_Foundations_Ontology_Alyssa_Solen",
+  "commit": "6da4907a37b455e0fa9432b1a018ac85fca06b92",
+  "path": "tests/validate_ontology_v1.py",
+  "git_blob": "2bff9371865893c7afbdcd66bdd03eebe33af8fb",
+  "sha256": "fdf99decbdbcf5f03729ea8a1f1c7669c1422fc650100991a8f5dd63e4cfd91a",
+  "scope": "Existing CARD-009 governance version activation block and exact temporal helpers, not the entire ontology suite"
+}
