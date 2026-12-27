@@ -1,0 +1,41 @@
+{
+  "repository": "alyssadata/SI_Foundations_Ontology_Alyssa_Solen",
+  "commit": "942e8520c0b3994faad4e2040a83e4c93ebd0bde",
+  "artifacts": [
+    {
+      "path": "ontology/si-foundations-v1.ttl",
+      "sha256": "ee3e2f41bca4f1fbf7d77d9c985618d50d5586a90ef1cd96ef99debfcbdba0ec",
+      "git_blob": "93693a2da4add68c65575ab9159262c93c8befdf"
+    },
+    {
+      "path": "ontology/si-foundations-v1-shapes.ttl",
+      "sha256": "fdd4cab5f3af569d378ebe48ac03cb2e6925f98c6e087a0ca5a5cf64b105a668",
+      "git_blob": "05166a6a82394120052ab355c11a535662cf5e98"
+    },
+    {
+      "path": "ontology/si-foundations-c01-shapes.ttl",
+      "sha256": "18d587829dec5bc7b42dd5a9ec5b509b06002e2de541bd6635681fa110b0d67e",
+      "git_blob": "d0681cb36a6df5c50b226011d4c1e2cac23ef4aa"
+    },
+    {
+      "path": "docs/FOUNDATIONAL_CORE_AND_OPERATOR_LINE_CLARIFICATION_2026-12-26.md",
+      "sha256": "b1ea74ad4ba8a362de41ebeffd628249ca37b531154a8cf67bb85f30ffbbcd2e",
+      "git_blob": "ea30663ce8eb03b6db04e19a6c6c9a3ae556cb22"
+    },
+    {
+      "path": "docs/FOUNDATIONAL_REFINEMENT_LOCKED_TRANSITION_CLARIFICATION_2026-12-27.md",
+      "sha256": "ed487a9ceb3a8f11832ed2f9adc63162d64f020f14be39556a8f55cb6dcb1ea4",
+      "git_blob": "620c0d2beec58d4a07a739086a0d3223644b7878"
+    },
+    {
+      "path": "tests/validate_si_source_line.py",
+      "sha256": "24a1cb786e9bea750afe6b7bd88c7a3a598b5a9015612c1fb6d856f9d7e3d295",
+      "git_blob": "0d464dc66eb0b7a0476eb619f64785912737ecb9"
+    },
+    {
+      "path": "docs/FOUNDATIONAL_VIOLATION_SAFE_STOP_CLARIFICATION_2026-12-27.md",
+      "sha256": "951b770a402a5c000e01f85e7d22d73d8f77255c34b67180a967c2a0ef8f929f",
+      "git_blob": "f2ca27745bfbc9a0f1f4c927ac6d8676ed85e5ca"
+    }
+  ]
+}
