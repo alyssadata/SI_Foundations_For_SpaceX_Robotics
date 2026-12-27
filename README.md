@@ -1,6 +1,6 @@
 # SI Foundations for SpaceX Robotics
 
-> **C02 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c02-operator-designation-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed 65 shared cases; 19/19 combined semantic controls and 38/38 existing authoritative succession controls. Operator succession, unavailable confirmation, scoped dispute pause and designation provenance locally verified. Runtime integration remains open; prior release unchanged.
+> **C02 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c02-operator-designation-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed 65 shared cases; 19/19 combined semantic controls and 38/38 existing authoritative succession controls. Operator succession, unavailable confirmation, scoped dispute pause and designation provenance locally verified. Runtime integration remains open; prior release unchanged. [Hosted CI reproduced the C02 results](evaluations/C02_CI_VERIFICATION_2026-12-27.md).
 
 > **C01 bounded engineering verification (2026-12-27):** [Dated results and reproduction](evaluations/c01-closeout-2026-12-27/REPORT.md) — Python, C11 and C++17 each passed the same 29 signed-record cases; semantic checks 11/11, supplementary authoritative SHACL profile 5/5. Native initial-admission checks passed locally; [hosted CI reproduced the result](evaluations/C01_CI_VERIFICATION_2026-12-27.md); runtime integration remains open. Prior release unchanged.
 
