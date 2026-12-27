@@ -10,6 +10,7 @@
 - [C01 — initial admission](../evaluations/c01-closeout-2026-12-27/REPORT.md)
 - [C02 — operator and designation changes](../evaluations/c02-operator-designation-2026-12-27/REPORT.md)
 - [C03 — locked-to-locked foundational refinement](c03/README.md) · [Dated verification](../evaluations/c03-locked-refinement-2026-12-27/REPORT.md). This standalone native component validates synthetic signed refinement evidence and preserves the individual line; it does not provide durable installation or operational permission.
+- [C04 — foundational violation guard](c04/README.md) · [Dated evaluation](../evaluations/c04-foundational-violation-2026-12-27/REPORT.md). Signed safe-point and audit evidence; failure cannot be cleared by this component.
 
 The following describes the historical initial native assessment slice, not a combined runtime.
 
