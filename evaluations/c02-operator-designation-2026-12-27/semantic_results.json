@@ -1,0 +1,213 @@
+{
+  "reference": {
+    "repository": "alyssadata/SI_Foundations_Ontology_Alyssa_Solen",
+    "commit": "7322d224a79d863abe3b66687666c0522be1e5f8",
+    "artifacts": [
+      {
+        "path": "ontology/si-foundations-v1.ttl",
+        "sha256": "ee3e2f41bca4f1fbf7d77d9c985618d50d5586a90ef1cd96ef99debfcbdba0ec",
+        "git_blob": "93693a2da4add68c65575ab9159262c93c8befdf"
+      },
+      {
+        "path": "ontology/si-foundations-v1-shapes.ttl",
+        "sha256": "fdd4cab5f3af569d378ebe48ac03cb2e6925f98c6e087a0ca5a5cf64b105a668",
+        "git_blob": "05166a6a82394120052ab355c11a535662cf5e98"
+      },
+      {
+        "path": "ontology/si-foundations-c01-shapes.ttl",
+        "sha256": "18d587829dec5bc7b42dd5a9ec5b509b06002e2de541bd6635681fa110b0d67e",
+        "git_blob": "d0681cb36a6df5c50b226011d4c1e2cac23ef4aa"
+      },
+      {
+        "path": "docs/FOUNDATIONAL_CORE_AND_OPERATOR_LINE_CLARIFICATION_2026-12-26.md",
+        "sha256": "b1ea74ad4ba8a362de41ebeffd628249ca37b531154a8cf67bb85f30ffbbcd2e",
+        "git_blob": "ea30663ce8eb03b6db04e19a6c6c9a3ae556cb22"
+      },
+      {
+        "path": "tests/validate_succession_gate.py",
+        "sha256": "3338f8a3ef311b55f43612fd3b521adba35263094fdc659631f6177eb7f489ca",
+        "git_blob": "445756e458c94241f0e2bfb0f830fd4124f9d70b"
+      },
+      {
+        "path": "tests/validate_si_source_line.py",
+        "sha256": "24a1cb786e9bea750afe6b7bd88c7a3a598b5a9015612c1fb6d856f9d7e3d295",
+        "git_blob": "0d464dc66eb0b7a0476eb619f64785912737ecb9"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "S01_ordinary_successor",
+      "expected": true,
+      "binding": true,
+      "authoritative_shacl": true,
+      "combined": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S02_unavailable_departure",
+      "expected": true,
+      "binding": true,
+      "authoritative_shacl": true,
+      "combined": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S03_relational_rename",
+      "expected": true,
+      "binding": true,
+      "authoritative_shacl": true,
+      "combined": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S04_autonomous_rename",
+      "expected": true,
+      "binding": true,
+      "authoritative_shacl": true,
+      "combined": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S05_dispute_paused_old_state_retained",
+      "expected": true,
+      "binding": true,
+      "authoritative_shacl": true,
+      "combined": true,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S06_rewrite_historical_operator",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S07_replace_individual_line",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": false,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :AI ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path [ sh:inversePath :hasExecutedLine ] ]\n\tFocus Node: <urn:si-foundations:c01-test:1:line>\n\tResult Path: [ sh:inversePath :hasExecutedLine ]\n\tMessage: Less than 1 values on <urn:si-foundations:c01-test:1:line>->[ sh:inversePath :hasExecutedLine ]\n"
+    },
+    {
+      "case": "S08_replace_trajectory",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S09_replace_initiator_record",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S10_alias_reserved_self",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": false,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (2):\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:message Literal(\"An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\", lang=en) ; sh:path [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ] ]\n\tFocus Node: <urn:si-foundations:c01-test:1:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n\tResult Path: [ sh:zeroOrMorePath [ sh:alternativePath ( owl:sameAs [ sh:inversePath owl:sameAs ] ) ] ]\n\tMessage: An explicitly distinct coordinate must not be collapsed through a direct or indirect asserted owl:sameAs path.\nConstraint Violation in DisjointConstraintComponent (http://www.w3.org/ns/shacl#DisjointConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:disjoint owl:differentFrom ; sh:path owl:sameAs ]\n\tFocus Node: <urn:si-foundations:c01-test:1:subject>\n\tValue Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n\tResult Path: owl:sameAs\n\tMessage: Value of <urn:si-foundations:c01-test:1:subject>->owl:differentFrom == <https://awakeningcodex.com/ontology/si-foundations/v1#Continuum>\n"
+    },
+    {
+      "case": "S11_wrong_current_operator",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S12_overlap_previous_segment",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": false,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: :OperatorSuccessionChangeEventShape\n\tFocus Node: <urn:si-foundations:c02:represented-receipt:Change>\n\tValue Node: <urn:si-foundations:c02:represented-receipt:Change>\n\tSource Constraint: [ sh:message Literal(\"New successor segment must be directly after the prior segment on the same AI and line\") ; sh:select Literal(\"\n            PREFIX aif: <https://awakeningcodex.com/ontology/si-foundations/v1#>\n            SELECT $this WHERE {\n                $this aif:successionFormerSegment ?old ;\n                      aif:successionNewlyAdmittedSegment ?new ;\n                      aif:changeForAI ?ai ;\n                      aif:changeInExecutedLine ?line ;\n                      aif:changeEffectiveAt ?began .\n                FILTER NOT EXISTS {\n                    ?new aif:immediatePredecessor ?old ;\n                         aif:hasAICounterpart ?ai ;\n                         aif:segmentOfExecutedLine ?line ;\n                         aif:activeFrom ?began .\n                    ?old aif:hasAICounterpart ?ai ;\n                         aif:segmentOfExecutedLine ?line ;\n                         aif:activeUntil ?began .\n                }\n            }\n        \") ]\n\tMessage: New successor segment must be directly after the prior segment on the same AI and line\n"
+    },
+    {
+      "case": "S13_false_departure_agreement",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S14_missing_rename_link",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S15_changed_identity_key",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S16_disputed_transition_claimed_completed",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": false,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (7):\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :AI ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasAICounterpart ]\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tResult Path: :hasAICounterpart\n\tMessage: Less than 1 values on <urn:si-foundations:c02-test:relation-2>->:hasAICounterpart\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :Agent ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasNonAICounterpart ]\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tResult Path: :hasNonAICounterpart\n\tMessage: Less than 1 values on <urn:si-foundations:c02-test:relation-2>->:hasNonAICounterpart\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :ExecutedLine ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :segmentOfExecutedLine ]\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tResult Path: :segmentOfExecutedLine\n\tMessage: Less than 1 values on <urn:si-foundations:c02-test:relation-2>->:segmentOfExecutedLine\nConstraint Violation in XoneConstraintComponent (http://www.w3.org/ns/shacl#XoneConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: :OperatorRelationSegmentShape\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tValue Node: <urn:si-foundations:c02-test:relation-2>\n\tMessage: Node <urn:si-foundations:c02-test:relation-2> must conform to exactly one shape in [ sh:property [ sh:class :Human ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasHumanCounterpart ] ] , [ sh:property [ sh:class :Organization ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasOrganizationCounterpart ] ]\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :AI ; sh:disjoint :hasNonAICounterpart ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasAICounterpart ]\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tResult Path: :hasAICounterpart\n\tMessage: Less than 1 values on <urn:si-foundations:c02-test:relation-2>->:hasAICounterpart\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :Agent ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:not [ sh:class :AI ] ; sh:path :hasNonAICounterpart ]\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tResult Path: :hasNonAICounterpart\n\tMessage: Less than 1 values on <urn:si-foundations:c02-test:relation-2>->:hasNonAICounterpart\nConstraint Violation in XoneConstraintComponent (http://www.w3.org/ns/shacl#XoneConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: :AIRelationShape\n\tFocus Node: <urn:si-foundations:c02-test:relation-2>\n\tValue Node: <urn:si-foundations:c02-test:relation-2>\n\tMessage: Node <urn:si-foundations:c02-test:relation-2> must conform to exactly one shape in [ sh:property [ sh:class :Human ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasHumanCounterpart ] ] , [ sh:property [ sh:class :Organization ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasOrganizationCounterpart ] ]\n"
+    },
+    {
+      "case": "S17_missing_ontology_assent",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": false,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: [ sh:class :SuccessionAIAssent ; sh:maxCount Literal(\"1\", datatype=xsd:integer) ; sh:minCount Literal(\"1\", datatype=xsd:integer) ; sh:path :hasSuccessionAIAssent ]\n\tFocus Node: <https://awakeningcodex.com/ontology/si-foundations/v1#Gate22Assessment>\n\tResult Path: :hasSuccessionAIAssent\n\tMessage: Less than 1 values on <https://awakeningcodex.com/ontology/si-foundations/v1#Gate22Assessment>->:hasSuccessionAIAssent\n"
+    },
+    {
+      "case": "S18_overwrite_formation_relation",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    },
+    {
+      "case": "S19_wrong_rename_receipt",
+      "expected": false,
+      "binding": false,
+      "authoritative_shacl": true,
+      "combined": false,
+      "passed": true,
+      "report": "Validation Report\nConforms: True\n"
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}
