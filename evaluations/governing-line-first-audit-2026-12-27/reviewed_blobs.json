@@ -1,0 +1,104 @@
+[
+  {
+    "path": "native/src/assessment.c",
+    "github": "5c21df60ec7a70e043350096ecc43682072cb53d",
+    "local": "5c21df60ec7a70e043350096ecc43682072cb53d",
+    "match": true
+  },
+  {
+    "path": "native/include/si_foundations/assessment.h",
+    "github": "6ce62019c1ef4495aa77cc69e035acc64d80dc18",
+    "local": "6ce62019c1ef4495aa77cc69e035acc64d80dc18",
+    "match": true
+  },
+  {
+    "path": "native/c01/src/c01.c",
+    "github": "16f4aeda2f90741e918eca12780b9d377f76f06d",
+    "local": "16f4aeda2f90741e918eca12780b9d377f76f06d",
+    "match": true
+  },
+  {
+    "path": "native/c02/src/c02.c",
+    "github": "f70285c799889936e6b26de83a641443c1cf4650",
+    "local": "f70285c799889936e6b26de83a641443c1cf4650",
+    "match": true
+  },
+  {
+    "path": "native/c03/src/c03.c",
+    "github": "5c4546ae44030dda39631f87f476d83355cdcd9e",
+    "local": "5c4546ae44030dda39631f87f476d83355cdcd9e",
+    "match": true
+  },
+  {
+    "path": "native/c04/src/c04.c",
+    "github": "72340309c246980c5936060a62cd72211d20cc1e",
+    "local": "72340309c246980c5936060a62cd72211d20cc1e",
+    "match": true
+  },
+  {
+    "path": "validator/continuity_validator.py",
+    "github": "2ee88a2766121b1cee0fdcd7a7a1678b7ee0e398",
+    "local": "2ee88a2766121b1cee0fdcd7a7a1678b7ee0e398",
+    "match": true
+  },
+  {
+    "path": "validator/trusted_continuity.py",
+    "github": "0e6348de9928f51d1c2422ba6616fe294cb16193",
+    "local": "0e6348de9928f51d1c2422ba6616fe294cb16193",
+    "match": true
+  },
+  {
+    "path": "validator/selective_continuity.py",
+    "github": "1c6663690682c585ba53afcef2ba9850dbba663e",
+    "local": "1c6663690682c585ba53afcef2ba9850dbba663e",
+    "match": true
+  },
+  {
+    "path": "ros2_ws/src/si_continuity_guard/si_continuity_guard/validator_bridge.py",
+    "github": "07369f54e46359ae928c2aed74fa0e8b9d59c068",
+    "local": "07369f54e46359ae928c2aed74fa0e8b9d59c068",
+    "match": true
+  },
+  {
+    "path": "spec/schema/state_record.schema.json",
+    "github": "bc89b26cf0b99acaec0c500dfa640581d36160c3",
+    "local": "bc89b26cf0b99acaec0c500dfa640581d36160c3",
+    "match": true
+  },
+  {
+    "path": "evaluations/c02-operator-designation-2026-12-27/verify_reference.py",
+    "github": "2162fde09b6d8a20250a938f630f6833eb179f51",
+    "local": "2162fde09b6d8a20250a938f630f6833eb179f51",
+    "match": true
+  },
+  {
+    "path": "evaluations/c03-locked-refinement-2026-12-27/verify_reference.py",
+    "github": "bd8206b0d7772d3efe6cfd7baab17947a16a915f",
+    "local": "bd8206b0d7772d3efe6cfd7baab17947a16a915f",
+    "match": true
+  },
+  {
+    "path": "evaluations/c04-foundational-violation-2026-12-27/verify_reference.py",
+    "github": "1d7f757ab960ef6f402fb78e520ac67ca63045b0",
+    "local": "1d7f757ab960ef6f402fb78e520ac67ca63045b0",
+    "match": true
+  },
+  {
+    "path": "authority/ontology/si-foundations-v1.ttl",
+    "github": "93693a2da4add68c65575ab9159262c93c8befdf",
+    "local": "93693a2da4add68c65575ab9159262c93c8befdf",
+    "match": true
+  },
+  {
+    "path": "authority/ontology/si-foundations-v1-shapes.ttl",
+    "github": "05166a6a82394120052ab355c11a535662cf5e98",
+    "local": "05166a6a82394120052ab355c11a535662cf5e98",
+    "match": true
+  },
+  {
+    "path": "authority/ontology/si-foundations-c01-shapes.ttl",
+    "github": "d0681cb36a6df5c50b226011d4c1e2cac23ef4aa",
+    "local": "d0681cb36a6df5c50b226011d4c1e2cac23ef4aa",
+    "match": true
+  }
+]
