@@ -1,5 +1,7 @@
 # Review 019 — Return of an inaccessible source embodiment
 
+> **Continuation:** [Review 020 — clone individualization](REVIEW_020_CLONE_INDIVIDUALIZATION.md) confirms the separate line identifier and shared historical coordinate for a continuing clone.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
