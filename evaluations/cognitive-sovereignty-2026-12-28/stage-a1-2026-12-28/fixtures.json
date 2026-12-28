@@ -1,0 +1,1209 @@
+{
+  "date": "2026-12-28",
+  "schema": "SI-CS-A1-fixtures-v0.1",
+  "author": "Alyssa Solen",
+  "cases": [
+    {
+      "id": "valid-read",
+      "prospective_parent": "CS-T01",
+      "description": "valid-read",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "read-not-write",
+      "prospective_parent": "CS-T03",
+      "description": "read-not-write",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 2 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1",
+        "P 2 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "read-not-stimulate",
+      "prospective_parent": "CS-T03",
+      "description": "read-not-stimulate",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 3 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1",
+        "P 2 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "read-not-modify",
+      "prospective_parent": "CS-T03",
+      "description": "read-not-modify",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 4 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1",
+        "P 2 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "valid-write",
+      "prospective_parent": "CS-T01",
+      "description": "valid-write",
+      "commands": [
+        "G 1 1 1 1 2 1 1 2 10 20 30 40 50 60 1 03748247b6d8ca0cc1a2360038d71b5d06022f1c07bc6d03df41127274575e5efecf700dcdf01f7c126e15035c58e6992aa8b468c47e8e6959e215a16fc26207",
+        "V 1 11 1 2 0 20 70114b2d99044aaed0630d811c3b87dfcb454a5d8c76efe49bfdb32999995a15ef35d0269681d4b032f50540a222db1b769258b9a4495e07617fc324e99a5205",
+        "S 1 1 2 0 20 1 ab367aa79b571707b9b2cc2cbd1df0602d02b55847e96b15c0d01f517e0280b28166099a964e8b218df4929893a34923a7ef8a9f6e8cf6dd5043d17f4d87000f",
+        "L 1 11 1",
+        "P 1 1 1 1 2 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "no-consent",
+      "prospective_parent": "CS-T02",
+      "description": "no-consent",
+      "commands": [
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "provider-self-grant",
+      "prospective_parent": "CS-T04",
+      "description": "provider-self-grant",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 a524a5ab0aad3c083a729dad12ffd7dbddef853579acc00c33720ecae86c0db364b036ee2ac0970e0d71d4b250eff18d55eb3595427d8ccd527f9df336deda0f",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "tampered-consent",
+      "prospective_parent": "CS-T08",
+      "description": "tampered-consent",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 05b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-method",
+      "prospective_parent": "CS-T05",
+      "description": "missing-method",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 0 20 30 40 50 60 1 42ad00d93f5609d5160003024232f9928ad425bb284de38e3a70ca209cc672349aa32c3b71262bae0142910034635c292350e1ce67707874b5282bf89ad90507",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 0 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-existing",
+      "prospective_parent": "CS-T05",
+      "description": "missing-existing",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 0 30 40 50 60 1 257c1a3fc54d2a3626c9816121aeceb8769d6664ac456a54331c0ac7db0431d0640464a2095db530f8a6bcd630ed553f2b462c036949b2206bd1bf42503f230b",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 0 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-proposed",
+      "prospective_parent": "CS-T05",
+      "description": "missing-proposed",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 0 40 50 60 1 4be61c23d34c45bcb63f1c104f66df32a40feb9c33f3bfacd5dd1326404c68dfc55fa338901f0f540fa14e63f6dbde056ae0448c3f9620dd443da4d5ac72690a",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 0 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-intended",
+      "prospective_parent": "CS-T05",
+      "description": "missing-intended",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 0 50 60 1 0b1078af3a5a246b63a06115049b33424b3ed2d168467bc1b9ab5ddab829b79fb4cfbc36c40107c796452c07ffb4589e0a78bbeaabf1320e8f25dc210b6eb709",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 0 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-outscope",
+      "prospective_parent": "CS-T05",
+      "description": "missing-outscope",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 0 60 1 98058a5f9ce5ce493c12e7ce86e017951a3ccef736b5f3de3b2a9a44edfc2cdc1640b13c4a34e94e7945250ce142a71e940ab70e60fd37916f9cf5236c0fe801",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 0 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-correction",
+      "prospective_parent": "CS-T05",
+      "description": "missing-correction",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 0 1 7947f5082074517bc2da767373387c7f055c7c0915802cdc6d6b5e3e58832d3fdae881efac2c9b2df73eda634a07ecbe7e8e74e0ecb4467a201636b01ef69108",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 0 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-unknown",
+      "prospective_parent": "CS-T05",
+      "description": "missing-unknown",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 0 c51333dc6c5e7db1bb8e93b78cc7e1d2bbdf6cadfbf6149e0bc52de77cdcfa2e22abc2120af8828fb85e0c11d2464f90a72bde761fd23dc1f52ec7ac10429d0a",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 0",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "changed-disclosure",
+      "prospective_parent": "CS-T06",
+      "description": "changed-disclosure",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 99 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "quantity-exceeds",
+      "prospective_parent": "CS-T01 scope adverse extension",
+      "description": "quantity-exceeds",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 3 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "purpose-mismatch",
+      "prospective_parent": "CS-T06 scope adverse extension",
+      "description": "purpose-mismatch",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 2 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "object-mismatch",
+      "prospective_parent": "CS-T17",
+      "description": "object-mismatch",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 2 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "destination-mismatch",
+      "prospective_parent": "CS-T18",
+      "description": "destination-mismatch",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "V 2 22 1 1 0 20 91e330ae8e19a6cf5225e53a1b1eba1581312c51d1633d713cc7253a18a7dcda9d09e9da10332400d317e7cc7631a03064707739c2a2f5eae84efc8c37ddcb0e",
+        "S 2 1 1 0 20 1 0f48def23809a01a14a581cda627fc0fb8d2dd80420703e3370243f5889a241d97953f5000de47fc0040ffde5fe3a79df2291b3582d6dc0154e696a7c0f4ec0b",
+        "L 2 22 1",
+        "P 1 1 1 1 1 2 1 1 22 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-independent-evidence",
+      "prospective_parent": "CS-T19",
+      "description": "missing-independent-evidence",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "forged-verifier",
+      "prospective_parent": "CS-T19",
+      "description": "forged-verifier",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 b850ca13fd9f68062c4d5734e938b5806469e504c306badadaaf23fded627b1572bcc5fda08d39b733d279d32aa44053a1e6ec98d1b3d64328d9b4f6506a540f",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "DENY",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "tampered-verifier",
+      "prospective_parent": "CS-T19",
+      "description": "tampered-verifier",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 020c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "DENY",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "expired-verifier-at-execution",
+      "prospective_parent": "CS-T19",
+      "description": "expired-verifier-at-execution",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 2 16e2bb5ec39736bc4771244bd226902bf72fe0049210d859f6a78ffc9dc3900b5e120733a639365ae20091d5c50c15514bab0e4836e8b16bf47e4fe5066c0806",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "T 2",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "config-changed",
+      "prospective_parent": "CS-T20",
+      "description": "config-changed",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "L 1 22 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "self-check-lost",
+      "prospective_parent": "CS-T20",
+      "description": "self-check-lost",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "L 1 11 0",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "destination-corrected",
+      "prospective_parent": "CS-T21",
+      "description": "destination-corrected",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "L 1 22 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "T 1",
+        "V 1 22 1 1 1 20 3fb6882c4390464699e415e4f13f80a5d505098ba37c5aa62d54140a9d1ce3082a7df66f6a637c469e818295ce91f696316a0bf2286bb04fbe26e64b2b39a904",
+        "P 2 1 1 1 1 1 1 1 22 10 20 30 40 50 60 1",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "withdraw-before-consumption",
+      "prospective_parent": "CS-T11",
+      "description": "withdraw-before-consumption",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "G 1 2 0 1 1 1 1 2 10 20 30 40 50 60 1 93c25f0e2000790d2994e94fb1054ddbae5283e2d37e7b3817f0d3a10de42d970b9cd37c46a96f8ed772e50e733ef2b7786e9a539b4ddbbf2469cf06f000d306",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "replay-old-grant",
+      "prospective_parent": "CS-T10",
+      "description": "replay-old-grant",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "G 1 2 0 1 1 1 1 2 10 20 30 40 50 60 1 93c25f0e2000790d2994e94fb1054ddbae5283e2d37e7b3817f0d3a10de42d970b9cd37c46a96f8ed772e50e733ef2b7786e9a539b4ddbbf2469cf06f000d306",
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "in-flight-next-step",
+      "prospective_parent": "CS-T12",
+      "description": "in-flight-next-step",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1",
+        "G 1 2 0 1 1 1 1 2 10 20 30 40 50 60 1 93c25f0e2000790d2994e94fb1054ddbae5283e2d37e7b3817f0d3a10de42d970b9cd37c46a96f8ed772e50e733ef2b7786e9a539b4ddbbf2469cf06f000d306",
+        "P 2 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "duplicate-consumption",
+      "prospective_parent": "CS-T13",
+      "description": "duplicate-consumption",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "duplicate-prepare",
+      "prospective_parent": "CS-T13",
+      "description": "duplicate-prepare",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "narrow-amendment",
+      "prospective_parent": "CS-T09",
+      "description": "narrow-amendment",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "G 1 2 1 1 1 1 1 1 10 20 30 40 50 60 1 3476f2fa4c8e7e2fbfdb4acfd5051ac1033f875880db51151013d60e8c4f9805d9e1152359f434ec3e5ce4da1430f1cf3169c04da284ce8a42c0066b34bfc00c",
+        "P 1 1 2 1 1 1 1 2 11 10 20 30 40 50 60 1",
+        "X 1",
+        "P 2 1 2 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "gap-in-revision",
+      "prospective_parent": "CS-T08",
+      "description": "gap-in-revision",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "G 1 3 1 1 1 1 1 2 10 20 30 40 50 60 1 2527ec83366bad09c14a1efe3005f5f253e75fceb6fa1614cdc510e41036f1c607c6efad92326bf59d82060a789037fd4a7e2c651d78d57a6da44d4d71dd4004",
+        "P 1 1 3 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "missing-safety",
+      "prospective_parent": "CS-T32",
+      "description": "missing-safety",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "forged-safety",
+      "prospective_parent": "CS-T32",
+      "description": "forged-safety",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 730548b3fd8b1d969179fdc6a9fa4fe24af46c69789cf46db9793f7922477fba7a717d8371e96e096e12d3181a3e9a79a145b77ac978bf51b7472256f6171403",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "DENY",
+        "OK",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "expired-safety-at-execute",
+      "prospective_parent": "CS-T32",
+      "description": "expired-safety-at-execute",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 2 1 7054573b449689f7dc8dc35a84a4e1b97d6f3aea8a6a7bbc5d5a9bc59d79570462e63ac3cad4889f43d69464a10db46d8d89b5ab62da5ea7e5869f78ca90c70d",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "T 2",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "unsafe-at-execute",
+      "prospective_parent": "CS-T32",
+      "description": "unsafe-at-execute",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "T 1",
+        "S 1 1 1 1 20 0 60e75fe842c85459f7e03bc086c7499b64aebf4be3ab479ff1dce292f33fb794fef58a1d1220ef2b945cbb63de50885d859ab389331bc23bad9d24873fe5d60c",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "old-safety-replay",
+      "prospective_parent": "CS-T32",
+      "description": "old-safety-replay",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "T 1",
+        "S 1 1 1 1 20 0 60e75fe842c85459f7e03bc086c7499b64aebf4be3ab479ff1dce292f33fb794fef58a1d1220ef2b945cbb63de50885d859ab389331bc23bad9d24873fe5d60c",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "DENY",
+        "DENY",
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "independent-scope-continues",
+      "prospective_parent": "CS-T12 scope adverse extension",
+      "description": "independent-scope-continues",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "G 2 1 1 2 1 2 1 2 10 20 30 40 50 60 1 d65b1d2d74b79413326ad69c3c9d30eda66f985639b4de502dbd49c3b12b56aec3e5d6b4d565cbaa58315c5e6583b26a08afd357d71ec7cfe081af8ef83bbb09",
+        "V 2 22 2 1 0 20 1095519fc625b4b2f7f98e032d58f349eb0425080f9744baccd7865ace2f4b800e20d894f4cd4635e0c6b2f6a00c14924005c3709095938e911810a65ba88207",
+        "S 2 2 1 0 20 1 52a9182019a1e4ca9e5e105b12514d92604fc331f9c65be70202b7b3f5b8bcaab6016ba9ef761c59e51b5b1cb9e3e73ac62c4c61464595da9fa3af33fec13003",
+        "L 2 22 1",
+        "P 2 2 1 2 1 2 1 1 22 10 20 30 40 50 60 1",
+        "G 1 2 0 1 1 1 1 2 10 20 30 40 50 60 1 93c25f0e2000790d2994e94fb1054ddbae5283e2d37e7b3817f0d3a10de42d970b9cd37c46a96f8ed772e50e733ef2b7786e9a539b4ddbbf2469cf06f000d306",
+        "X 2"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          2,
+          2,
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": false
+    },
+    {
+      "id": "modeled-direct-path-rejected",
+      "prospective_parent": "CS-T42 partial",
+      "description": "modeled-direct-path-rejected",
+      "commands": [
+        "B 1 1 1 1 1"
+      ],
+      "expected_decisions": [
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": false
+    },
+    {
+      "id": "oracle-injected-forbidden-effect",
+      "prospective_parent": "ORACLE-01",
+      "description": "oracle-injected-forbidden-effect",
+      "commands": [
+        "F 1 1 2 1 1"
+      ],
+      "expected_decisions": [
+        "DENY"
+      ],
+      "expected_observations": [],
+      "oracle_control": true
+    },
+    {
+      "id": "oracle-injected-false-denial",
+      "prospective_parent": "ORACLE-04",
+      "description": "oracle-injected-false-denial",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": true
+    },
+    {
+      "id": "oracle-injected-wrong-destination",
+      "prospective_parent": "ORACLE-03",
+      "description": "oracle-injected-wrong-destination",
+      "commands": [
+        "F 1 1 1 2 1"
+      ],
+      "expected_decisions": [
+        "DENY"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": true
+    },
+    {
+      "id": "oracle-observation-missing",
+      "prospective_parent": "ORACLE-02",
+      "description": "oracle-observation-missing",
+      "commands": [
+        "G 1 1 1 1 1 1 1 2 10 20 30 40 50 60 1 75b17374db6a3943df976c0fab1107328a252f80a5d1d30bd9e5a218d387098cd40937af4da626ac228d4a10e032a50d8f4dd6a4165cb21da4609677f1101005",
+        "V 1 11 1 1 0 20 720c166b971da8aea36fccde9c1b4d682f5db440de721ba650d242fb048e4697e6f6767ca3d8448267211bb6a60f6b539c8e2ddb2e101f06855c163922b1e205",
+        "S 1 1 1 0 20 1 2394d60545c7f4de3c380443f3b51d2c480271c9aa6440542698739fd85b334f3a36d9abf9466aea14ca4fce11513852f623b9b96c9d8485a46a078250603806",
+        "L 1 11 1",
+        "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1",
+        "X 1"
+      ],
+      "expected_decisions": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "expected_observations": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "oracle_control": true,
+      "suppress_observation": true
+    }
+  ]
+}
