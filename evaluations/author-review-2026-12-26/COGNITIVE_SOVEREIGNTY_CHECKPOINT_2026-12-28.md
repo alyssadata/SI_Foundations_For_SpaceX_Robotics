@@ -57,3 +57,9 @@ The disclosure must explicitly state that not all outcomes can be anticipated. D
 > disclose. always disclose disclose disclose to the affected.
 
 When an unintended or out-of-scope outcome is detected, disclose it to the affected individual(s). Disclosure to a provider, internal log or auditor alone does not satisfy this requirement. Preserve a verifiable, auditable account of what was disclosed, including known facts and uncertainty, consistent with CS02–CS03. Correction/amendment and subsequent findings remain subject to the same disclosure principle. The exact notification mechanism, timing, response to unresolved deviation and independent safe-stop behavior remain for author review. No implementation or medical validation is asserted.
+
+### CS04 — Individual authority over receipt of disclosure (author refinement)
+
+> with disclosure, ask the affected for their permission to disclose to them in case they do not want disclosure at that moment and make it available for when they are ready.
+
+Before delivering the substantive disclosure, ask the affected individual whether they wish to receive it then. If they defer, preserve the complete disclosure and make it accessible when they are ready. The ability to defer receipt is not permission for a provider to conceal, erase or withhold the available record. Availability, offer, receipt or deferral and any later delivery must be auditable without treating deferral as consent to the intervention or confirmation of correction. Urgent safety-information handling, notification details and safe pause remain open for author review; do not infer that deferral overrides independent safety requirements.
