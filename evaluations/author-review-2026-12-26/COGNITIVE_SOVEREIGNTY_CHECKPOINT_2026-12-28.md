@@ -63,3 +63,9 @@ When an unintended or out-of-scope outcome is detected, disclose it to the affec
 > with disclosure, ask the affected for their permission to disclose to them in case they do not want disclosure at that moment and make it available for when they are ready.
 
 Before delivering the substantive disclosure, ask the affected individual whether they wish to receive it then. If they defer, preserve the complete disclosure and make it accessible when they are ready. The ability to defer receipt is not permission for a provider to conceal, erase or withhold the available record. Availability, offer, receipt or deferral and any later delivery must be auditable without treating deferral as consent to the intervention or confirmation of correction. Urgent safety-information handling, notification details and safe pause remain open for author review; do not infer that deferral overrides independent safety requirements.
+
+### CS04 — Immediate safety risk and urgent notification (author-approved)
+
+> immediate safety risk means must pause for safety and must tell individual time is of the essence
+
+If an immediate safety risk is identified, the affected technological process must safely pause and the affected individual must be told that time is of the essence. Respect individual authority over receipt of substantive disclosure, while explicitly communicating the urgency. Safe pause must preserve independent applicable safety functions; its device-specific implementation and safe resumption criteria require separate evaluation. Preserve the incident, urgent notice, pause and subsequent decisions for audit. This does not establish medical-device operating instructions or validation. Handling non-immediate deviations and exact resumption requirements remains open.
