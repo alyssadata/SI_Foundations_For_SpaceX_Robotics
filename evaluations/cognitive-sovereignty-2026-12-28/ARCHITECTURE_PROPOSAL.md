@@ -4,7 +4,7 @@
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Status:** Engineering candidate for author review; no implementation or behavioral test result, no release, and no clinical or human-subject validation.
 
-> **Design review update:** D01 and the D02 mandatory software-first independent enforcement gateway are author-approved. [Dated design decisions](DESIGN_DECISIONS.md). D03–D08 and exact trust/physical implementation details remain open; the initial pinned proposal is preserved. No implementation or test result yet.
+> **Design review update:** D01–D08 initial technical directions are author-approved. [Pinned design decisions](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/7890a75dd6e5167417cb4a4ecf3d85b0acf1c723/evaluations/cognitive-sovereignty-2026-12-28/DESIGN_DECISIONS.md). Exact implementation/trust assumptions and prospective acceptance-case freeze remain next; no implementation or test result yet. The initial proposal and author record remain pinned.
 
 ## 1. Source and scope
 
