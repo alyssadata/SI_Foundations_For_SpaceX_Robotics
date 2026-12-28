@@ -145,3 +145,9 @@ Record unsuccessful or blocked access attempts and retain them for authorized fu
 > why does it need to be in primary view. only relevant, refined, and active content in primary.
 
 Do not impose automatic primary-view prominence solely because a record is classified as an unresolved violation. Primary presentation is limited to content that is relevant, refined and active; detailed and historical records remain filed and available for traceability. CS04's obligation to offer disclosure to the affected person and communicate immediate urgency remains separate from persistent primary-view placement. Presentation must not alter the actual incident status, erase evidence, imply resolution, or impede retrieval. Exact relevance criteria and user-facing implementation remain open for engineering review.
+
+### CS12 — Historical error as retrievable evidence, not imposed active content (author example)
+
+> example: you dont need to see i fucked up if it is inactive state. but if you ask about it, i should be able to present what happened, evidence, and what changed etc, what was corrected, how we moved forward.
+
+An inactive historical error need not remain on the primary view solely because it occurred. On authorized request, reconstruct its actual history: what happened, supporting evidence, what changed, correction performed, and how the process moved forward. Preserve the original event and distinguish resolved, inactive, and presently active conditions; do not imply that inactive means erased or verified corrected if evidence does not establish correction. Keep CS04 disclosure offers and urgency separate from persistent presentation. This example clarifies the approved primary-view rule, not a new retention policy or proof that every historical fact is observable.
