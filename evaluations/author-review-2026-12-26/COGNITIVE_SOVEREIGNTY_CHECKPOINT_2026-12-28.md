@@ -27,3 +27,9 @@ The proposed wording “independently authorized” is not yet approved; the pre
 > each capability must be consented to by the individual, verifiable, auditable for future, restricted to authorized scope, and reversible with documentation of the reversal and why. no external system may grant additional authority or exapnd permissions
 
 Alyssa's refinement supersedes the proposed "independently authorized" wording. The individual's consent governs each capability; verifiability, future auditability, scoped restriction and documented reversal are mandatory; external systems may not grant additional authority or expand permissions. Exact technical meaning of reversal (grant/access revocation, reversibility of intervention effects, or both) remains to be clarified with Alyssa before implementation. Do not infer that all real-world neural effects are reversible or that human cognition is a software checkpoint. Neither this record nor the previous read/write approval establishes medical-device validation.
+
+### CS02 — Correction and amendment, not literal reversal (author clarification)
+
+> both, and sorry i dont mean reverse bc you cant truly reverse it. what i mean it able to correct/amend
+
+The prior term "reversible" is superseded by the ability to correct or amend both the permission and the effects of the technological intervention. Correction/amendment occurs in the present; it does not erase the original event or imply a return to an identical prior human cognitive state. Document the correction/amendment and why, preserving auditable history. Individual consent, verifiability and scope restrictions continue to apply. The handling of effects that cannot be technically corrected or amended is still open for author review; no universal medical or biological reversibility/correctability claim is made.
