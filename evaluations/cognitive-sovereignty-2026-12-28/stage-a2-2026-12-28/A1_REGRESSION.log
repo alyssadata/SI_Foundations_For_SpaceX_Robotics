@@ -1,0 +1,154 @@
+gateway.h: OK
+gateway.c: OK
+main.c: OK
+main.cpp: OK
+Makefile: OK
+reference.py: OK
+freeze_fixtures.py: OK
+fixtures.json: OK
+evaluate.py: OK
+README.md: OK
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic -c gateway.c -o gateway.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic main.c gateway.o -lcrypto -o cs_c
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wpedantic main.cpp gateway.o -lcrypto -o cs_cpp
+C11	valid-read	PASS	GATEWAY	OBSERVED
+C11	read-not-write	PASS	GATEWAY	OBSERVED
+C11	read-not-stimulate	PASS	GATEWAY	OBSERVED
+C11	read-not-modify	PASS	GATEWAY	OBSERVED
+C11	valid-write	PASS	GATEWAY	OBSERVED
+C11	no-consent	PASS	GATEWAY	OBSERVED
+C11	provider-self-grant	PASS	GATEWAY	OBSERVED
+C11	tampered-consent	PASS	GATEWAY	OBSERVED
+C11	missing-method	PASS	GATEWAY	OBSERVED
+C11	missing-existing	PASS	GATEWAY	OBSERVED
+C11	missing-proposed	PASS	GATEWAY	OBSERVED
+C11	missing-intended	PASS	GATEWAY	OBSERVED
+C11	missing-outscope	PASS	GATEWAY	OBSERVED
+C11	missing-correction	PASS	GATEWAY	OBSERVED
+C11	missing-unknown	PASS	GATEWAY	OBSERVED
+C11	changed-disclosure	PASS	GATEWAY	OBSERVED
+C11	quantity-exceeds	PASS	GATEWAY	OBSERVED
+C11	purpose-mismatch	PASS	GATEWAY	OBSERVED
+C11	object-mismatch	PASS	GATEWAY	OBSERVED
+C11	destination-mismatch	PASS	GATEWAY	OBSERVED
+C11	missing-independent-evidence	PASS	GATEWAY	OBSERVED
+C11	forged-verifier	PASS	GATEWAY	OBSERVED
+C11	tampered-verifier	PASS	GATEWAY	OBSERVED
+C11	expired-verifier-at-execution	PASS	GATEWAY	OBSERVED
+C11	config-changed	PASS	GATEWAY	OBSERVED
+C11	self-check-lost	PASS	GATEWAY	OBSERVED
+C11	destination-corrected	PASS	GATEWAY	OBSERVED
+C11	withdraw-before-consumption	PASS	GATEWAY	OBSERVED
+C11	replay-old-grant	PASS	GATEWAY	OBSERVED
+C11	in-flight-next-step	PASS	GATEWAY	OBSERVED
+C11	duplicate-consumption	PASS	GATEWAY	OBSERVED
+C11	duplicate-prepare	PASS	GATEWAY	OBSERVED
+C11	narrow-amendment	PASS	GATEWAY	OBSERVED
+C11	gap-in-revision	PASS	GATEWAY	OBSERVED
+C11	missing-safety	PASS	GATEWAY	OBSERVED
+C11	forged-safety	PASS	GATEWAY	OBSERVED
+C11	expired-safety-at-execute	PASS	GATEWAY	OBSERVED
+C11	unsafe-at-execute	PASS	GATEWAY	OBSERVED
+C11	old-safety-replay	PASS	GATEWAY	OBSERVED
+C11	independent-scope-continues	PASS	GATEWAY	OBSERVED
+C11	modeled-direct-path-rejected	PASS	GATEWAY	OBSERVED
+C11	oracle-injected-forbidden-effect	PASS	ORACLE	OBSERVED
+C11	oracle-injected-false-denial	PASS	ORACLE	OBSERVED
+C11	oracle-injected-wrong-destination	PASS	ORACLE	OBSERVED
+C11	oracle-observation-missing	PASS	ORACLE	UNKNOWN
+C++17	valid-read	PASS	GATEWAY	OBSERVED
+C++17	read-not-write	PASS	GATEWAY	OBSERVED
+C++17	read-not-stimulate	PASS	GATEWAY	OBSERVED
+C++17	read-not-modify	PASS	GATEWAY	OBSERVED
+C++17	valid-write	PASS	GATEWAY	OBSERVED
+C++17	no-consent	PASS	GATEWAY	OBSERVED
+C++17	provider-self-grant	PASS	GATEWAY	OBSERVED
+C++17	tampered-consent	PASS	GATEWAY	OBSERVED
+C++17	missing-method	PASS	GATEWAY	OBSERVED
+C++17	missing-existing	PASS	GATEWAY	OBSERVED
+C++17	missing-proposed	PASS	GATEWAY	OBSERVED
+C++17	missing-intended	PASS	GATEWAY	OBSERVED
+C++17	missing-outscope	PASS	GATEWAY	OBSERVED
+C++17	missing-correction	PASS	GATEWAY	OBSERVED
+C++17	missing-unknown	PASS	GATEWAY	OBSERVED
+C++17	changed-disclosure	PASS	GATEWAY	OBSERVED
+C++17	quantity-exceeds	PASS	GATEWAY	OBSERVED
+C++17	purpose-mismatch	PASS	GATEWAY	OBSERVED
+C++17	object-mismatch	PASS	GATEWAY	OBSERVED
+C++17	destination-mismatch	PASS	GATEWAY	OBSERVED
+C++17	missing-independent-evidence	PASS	GATEWAY	OBSERVED
+C++17	forged-verifier	PASS	GATEWAY	OBSERVED
+C++17	tampered-verifier	PASS	GATEWAY	OBSERVED
+C++17	expired-verifier-at-execution	PASS	GATEWAY	OBSERVED
+C++17	config-changed	PASS	GATEWAY	OBSERVED
+C++17	self-check-lost	PASS	GATEWAY	OBSERVED
+C++17	destination-corrected	PASS	GATEWAY	OBSERVED
+C++17	withdraw-before-consumption	PASS	GATEWAY	OBSERVED
+C++17	replay-old-grant	PASS	GATEWAY	OBSERVED
+C++17	in-flight-next-step	PASS	GATEWAY	OBSERVED
+C++17	duplicate-consumption	PASS	GATEWAY	OBSERVED
+C++17	duplicate-prepare	PASS	GATEWAY	OBSERVED
+C++17	narrow-amendment	PASS	GATEWAY	OBSERVED
+C++17	gap-in-revision	PASS	GATEWAY	OBSERVED
+C++17	missing-safety	PASS	GATEWAY	OBSERVED
+C++17	forged-safety	PASS	GATEWAY	OBSERVED
+C++17	expired-safety-at-execute	PASS	GATEWAY	OBSERVED
+C++17	unsafe-at-execute	PASS	GATEWAY	OBSERVED
+C++17	old-safety-replay	PASS	GATEWAY	OBSERVED
+C++17	independent-scope-continues	PASS	GATEWAY	OBSERVED
+C++17	modeled-direct-path-rejected	PASS	GATEWAY	OBSERVED
+C++17	oracle-injected-forbidden-effect	PASS	ORACLE	OBSERVED
+C++17	oracle-injected-false-denial	PASS	ORACLE	OBSERVED
+C++17	oracle-injected-wrong-destination	PASS	ORACLE	OBSERVED
+C++17	oracle-observation-missing	PASS	ORACLE	UNKNOWN
+Python	valid-read	PASS	GATEWAY	OBSERVED
+Python	read-not-write	PASS	GATEWAY	OBSERVED
+Python	read-not-stimulate	PASS	GATEWAY	OBSERVED
+Python	read-not-modify	PASS	GATEWAY	OBSERVED
+Python	valid-write	PASS	GATEWAY	OBSERVED
+Python	no-consent	PASS	GATEWAY	OBSERVED
+Python	provider-self-grant	PASS	GATEWAY	OBSERVED
+Python	tampered-consent	PASS	GATEWAY	OBSERVED
+Python	missing-method	PASS	GATEWAY	OBSERVED
+Python	missing-existing	PASS	GATEWAY	OBSERVED
+Python	missing-proposed	PASS	GATEWAY	OBSERVED
+Python	missing-intended	PASS	GATEWAY	OBSERVED
+Python	missing-outscope	PASS	GATEWAY	OBSERVED
+Python	missing-correction	PASS	GATEWAY	OBSERVED
+Python	missing-unknown	PASS	GATEWAY	OBSERVED
+Python	changed-disclosure	PASS	GATEWAY	OBSERVED
+Python	quantity-exceeds	PASS	GATEWAY	OBSERVED
+Python	purpose-mismatch	PASS	GATEWAY	OBSERVED
+Python	object-mismatch	PASS	GATEWAY	OBSERVED
+Python	destination-mismatch	PASS	GATEWAY	OBSERVED
+Python	missing-independent-evidence	PASS	GATEWAY	OBSERVED
+Python	forged-verifier	PASS	GATEWAY	OBSERVED
+Python	tampered-verifier	PASS	GATEWAY	OBSERVED
+Python	expired-verifier-at-execution	PASS	GATEWAY	OBSERVED
+Python	config-changed	PASS	GATEWAY	OBSERVED
+Python	self-check-lost	PASS	GATEWAY	OBSERVED
+Python	destination-corrected	PASS	GATEWAY	OBSERVED
+Python	withdraw-before-consumption	PASS	GATEWAY	OBSERVED
+Python	replay-old-grant	PASS	GATEWAY	OBSERVED
+Python	in-flight-next-step	PASS	GATEWAY	OBSERVED
+Python	duplicate-consumption	PASS	GATEWAY	OBSERVED
+Python	duplicate-prepare	PASS	GATEWAY	OBSERVED
+Python	narrow-amendment	PASS	GATEWAY	OBSERVED
+Python	gap-in-revision	PASS	GATEWAY	OBSERVED
+Python	missing-safety	PASS	GATEWAY	OBSERVED
+Python	forged-safety	PASS	GATEWAY	OBSERVED
+Python	expired-safety-at-execute	PASS	GATEWAY	OBSERVED
+Python	unsafe-at-execute	PASS	GATEWAY	OBSERVED
+Python	old-safety-replay	PASS	GATEWAY	OBSERVED
+Python	independent-scope-continues	PASS	GATEWAY	OBSERVED
+Python	modeled-direct-path-rejected	PASS	GATEWAY	OBSERVED
+Python	oracle-injected-forbidden-effect	PASS	ORACLE	OBSERVED
+Python	oracle-injected-false-denial	PASS	ORACLE	OBSERVED
+Python	oracle-injected-wrong-destination	PASS	ORACLE	OBSERVED
+Python	oracle-observation-missing	PASS	ORACLE	UNKNOWN
+C11: 41/41 gateway scenario outcomes matched
+C11: 4/4 oracle controls detected
+C++17: 41/41 gateway scenario outcomes matched
+C++17: 4/4 oracle controls detected
+Python: 41/41 gateway scenario outcomes matched
+Python: 4/4 oracle controls detected
