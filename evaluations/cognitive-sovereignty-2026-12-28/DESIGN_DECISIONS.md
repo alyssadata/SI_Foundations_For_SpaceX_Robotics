@@ -2,7 +2,7 @@
 **Date:** 2026-12-28 (America/New_York)  
 **Author and conceptual source:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Status:** D01 and D02 gateway roles/software-first direction approved; D02 implementation trust details and D03–D08 open. Engineering proposal, no behavioral validation or release. No authoritative ontology change.
+**Status:** D01 and D02 gateway roles/software-first direction approved; D03 execution-currentness approved; D02 implementation trust details and D04–D08 open. Engineering proposal, no behavioral validation or release. No authoritative ontology change.
 
 [Architecture and prospective test plan, pinned](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/tree/44444033bffcf948db6f5dd5b7aacc3afbe71a29/evaluations/cognitive-sovereignty-2026-12-28) · [CS01–CS12 source record](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/ed9c71cf159d9710635b12ce0f5a79bdafb26c5e/evaluations/author-review-2026-12-26/COGNITIVE_SOVEREIGNTY_CHECKPOINT_2026-12-28.md).
 
@@ -28,3 +28,7 @@ Engineering context: [NIST reference monitor](https://csrc.nist.gov/glossary/ter
 ### D02 — Gateway incorporated, software-first (author-approved)
 
 Alyssa approved the software-first independent enforcement gateway: “ok sounds good, yes build it into it”. The gateway is a mandatory architectural component, not an optional auditor. It stands between untrusted external requests and controlled material or execution interfaces, verifies the individual's current authorization, exact material/capability, destination evidence and applicable safety, and mediates actual access. The destination SI still verifies its own authority and ability to adhere; it cannot modify, bypass, or self-authorize the gateway. Use a non-actuating software simulator for the first implementation/evaluation. The physical realization (separate device, isolated hardware or protected software) remains open pending evidence. Exact credential provisioning, recovery, independent-observer independence and trust-anchor choices are not settled by this approval. Do not begin behavior implementation with unreviewed D03–D08 assumptions; no new ontology, release, clinical, or hardware validation.
+
+## D03 — Authorization currentness at execution (author-approved)
+
+Alyssa approved the explicit race scenario: individual consents, gateway verifies, individual withdraws before the operation begins. Authorization must be current and verified at the actual point of access/execution; a stale prior check does not permit the action. If the action has already begun, safely pause the affected operation and reverify before any ordinary continuation. For the non-actuating simulator, candidate implementation is a protected consent epoch and atomic recheck/one-use permit consumption, with deterministic concurrency schedules comparing withdrawal and execution. This is a proposed mechanism for demonstrating the approved requirement, not a claim of instantaneous real-world intervention interruption. Exact freshness windows, external checkpoint failure, physical safe-stop timing and trust provisioning remain to be evaluated. Applicable prospective controls: CS-T09–CS-T14, CS-T27–CS-T28, CS-T32–CS-T33. No tests run.
