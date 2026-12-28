@@ -51,3 +51,9 @@ Before consent, disclose the specific proposed intervention or capability, how i
 > it is not possible to anticipate all outcomes, but all known outcomes are disclosed/available for audit
 
 The disclosure must explicitly state that not all outcomes can be anticipated. Disclose all known outcomes and preserve them for future audit. This is an acknowledgement of uncertainty, not an expansion of authorized scope or a substitute for documenting known unintended outcomes and correction limits. The response to an unanticipated outcome when it arises remains for author review.
+
+## CS04 — Mandatory disclosure to the affected (author-approved)
+
+> disclose. always disclose disclose disclose to the affected.
+
+When an unintended or out-of-scope outcome is detected, disclose it to the affected individual(s). Disclosure to a provider, internal log or auditor alone does not satisfy this requirement. Preserve a verifiable, auditable account of what was disclosed, including known facts and uncertainty, consistent with CS02–CS03. Correction/amendment and subsequent findings remain subject to the same disclosure principle. The exact notification mechanism, timing, response to unresolved deviation and independent safe-stop behavior remain for author review. No implementation or medical validation is asserted.
