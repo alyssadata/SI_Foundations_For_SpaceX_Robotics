@@ -1,0 +1,72 @@
+name: C05 foundational restoration verification
+on:
+  push:
+    paths:
+      - 'native/c05/**'
+      - 'evaluations/c05-foundational-restoration-2026-12-28/**'
+      - '.github/workflows/c05-verify.yml'
+  pull_request:
+    paths:
+      - 'native/c05/**'
+      - 'evaluations/c05-foundational-restoration-2026-12-28/**'
+      - '.github/workflows/c05-verify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c05:
+    runs-on: ubuntu-latest
+    env:
+      D: evaluations/c05-foundational-restoration-2026-12-28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: alyssadata/SI_Foundations_Ontology_Alyssa_Solen
+          ref: cf8549c0865bef128c3207d8d46b3788aa17f627
+          path: .c05-authority
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev cmake
+          python3 -m pip install -r evaluations/c04-foundational-violation-2026-12-27/requirements.txt
+      - name: Frozen source and fixtures
+        run: |
+          sha256sum -c "$D/SHA256SUMS"
+          python "$D/generate_vectors.py"
+          python "$D/generate_followup.py"
+          sha256sum -c "$D/PREREGISTERED_SHA256SUMS"
+          mkdir -p /tmp/c05-results
+      - name: Reference, composition and semantic checks
+        run: |
+          set -o pipefail
+          python "$D/run_tests.py" | tee /tmp/c05-results/python.log
+          python "$D/composition_probe.py" | tee /tmp/c05-results/composition.log
+          python "$D/validate_semantics.py" .c05-authority | tee /tmp/c05-results/semantic.log
+      - name: Native C11 and C++17
+        run: |
+          set -o pipefail
+          cmake -S native/c05 -B /tmp/si-c05 -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/si-c05
+          ctest --test-dir /tmp/si-c05 --output-on-failure | tee /tmp/c05-results/ctest.log
+          /tmp/si-c05/c05_c "$D/vectors.tsv" | tee /tmp/c05-results/c.log
+          /tmp/si-c05/c05_c "$D/followup_vectors.tsv" | tee -a /tmp/c05-results/c.log
+          /tmp/si-c05/c05_cpp "$D/vectors.tsv" | tee /tmp/c05-results/cpp.log
+          /tmp/si-c05/c05_cpp "$D/followup_vectors.tsv" | tee -a /tmp/c05-results/cpp.log
+      - name: Native undefined-behavior sanitizer
+        run: |
+          set -o pipefail
+          cmake -S native/c05 -B /tmp/si-c05-ubsan -DCMAKE_C_FLAGS="-fsanitize=undefined -fno-sanitize-recover=all" -DCMAKE_CXX_FLAGS="-fsanitize=undefined -fno-sanitize-recover=all" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=undefined"
+          cmake --build /tmp/si-c05-ubsan
+          ctest --test-dir /tmp/si-c05-ubsan --output-on-failure | tee /tmp/c05-results/ubsan.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c05-verification-evidence
+          path: /tmp/c05-results
