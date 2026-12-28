@@ -2,7 +2,7 @@
 **Date:** 2026-12-28 (America/New_York)  
 **Author and conceptual source:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Status:** Implementation candidate, recorded before behavioral execution. Small C11/C++17 reference gateway approved as the direction; I01 bounded trust boundary, I02 signed exact-scope authorization, I03 single-use execution permit/currentness, I04 linked independent execution evidence and recovery, and I05 material-bound privacy enforcement author-approved; I06 remains under review. No implementation or behavioral results in this record; no release, authoritative ontology change, human subjects, real neural data, hardware or clinical validation.
+**Status:** Implementation candidate, recorded before behavioral execution. Small C11/C++17 reference gateway approved as the direction; I01–I06 implementation mechanisms author-approved; bounded development may begin, with executable fixture/source freeze before behavioral evaluation. No implementation or behavioral results in this record; no release, authoritative ontology change, human subjects, real neural data, hardware or clinical validation.
 
 ## 1. Purpose and scope
 
@@ -70,9 +70,11 @@ For actual unexpected scope deviation, offer disclosure to the affected individu
 
 **Author approval — 2026-12-28:** Alyssa approved ("ok approved") encrypted material with controlled access conditional on verified consent, exact material, destination and environment. Withdrawal must affect actual accessibility, not simply a permission label. Independently assess each known destination following withdrawal; record verified restriction only when demonstrated and mark unreachable/unverifiable locations unresolved. Preserve actual exposures, offer disclosure and permit correction only as separately authorized; no retrospective erasure claim. This approves the software-first synthetic mechanism, not a promise of recall of uncontrolled plaintext, clinical efficacy or deployed privacy.
 
-### I06 — Presentational restraint
+### I06 — Presentational restraint (evidence-linked view and archive author-approved)
 
 Fixture-specified active/relevant/refined flags only, with evidence-linked current notes; no arbitrary real-world recurrence threshold. Filter never mutates archive, status, prior decisions, eligibility, or mandatory offers/urgent notices. Relevant recurring-pattern fixture is explicitly designated and supported by antecedent evidence; a missing/bogus reference cannot yield a confirmed note. Archive retrieval must recover original facts, evidence, what changed, correction/result, unresolved status and subsequent history. No surveillance feed.
+
+**Author approval — 2026-12-28:** Alyssa approved ("ok good") the two-layer primary view and protected archive, evidence-linked current and recurring-error notes, preservation of incident status and historical evidence, and independently enforced disclosure offers and urgent notices. Initial relevance/recurrence classifications are explicitly defined by test fixtures, not an unvalidated automated classifier. No behavior tests have run.
 
 ## 4. Implementation stages and acceptance
 
@@ -87,4 +89,4 @@ Required test metrics: actual ordinary operations and controlled data deliveries
 
 [NIST reference monitor](https://csrc.nist.gov/glossary/term/reference_monitor) (mediation and verifiability design); [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html) (evidence appraisal distinct from authorization); [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032) (Ed25519); [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116) (authenticated encryption and nonce management). These are technical choices/references, not SI Foundations authority or a claim of standards compliance.
 
-**Author review stop:** I01–I05 approved (bounded trust, signed exact-scope authorization, single-use currentness, linked independent evidence and recovery, material-bound privacy enforcement). Next I06: evidence-linked active view and archive, fixture classification, independent disclosure/urgent notice. No behavior tests yet. All CS01–CS12 and D01–D08 remain as approved. Scope approval has been obtained for a small software-first C/C++ reference implementation. Proposed fixture roles, credentials, logical timing, crypto and oracle still need review before coding/behavioral execution. No change to authoritative ontology or prior robotics findings.
+**Author review complete:** I01–I06 approved (bounded trust, signed exact-scope authorization, single-use currentness, linked independent evidence and recovery, material-bound privacy enforcement, and evidence-linked archive/presentation). Next: bounded Stage A implementation, executable fixture/source freeze, then behavioral evaluation. No behavior tests yet. All CS01–CS12 and D01–D08 remain as approved. Scope approval has been obtained for a small software-first C/C++ reference implementation. Use the approved bounded synthetic trust model and candidate implementation mechanisms; document concrete fixture values, credential provisioning, wire format, source version, oracle, and exact expected observations before behavioral evaluation. Production trust provisioning, deployment, and clinical safety remain open. No change to authoritative ontology or prior robotics findings.
