@@ -39,3 +39,9 @@ The prior term "reversible" is superseded by the ability to correct or amend bot
 > note it, correct what can be corrected, provide steps moving forward to continue correcting as more capability becomes available
 
 Record what cannot presently be corrected; correct what is presently correctable within the individual's consent and applicable independent safety constraints. Document the original intervention, correction performed, unresolved consequences and limits, and a forward remediation plan as relevant capability becomes available. Do not represent incomplete correction as full resolution. Future correction remains subject to CS02 consent, authorized scope, independent verification and auditable documentation; availability is not itself permission. Do not promise that future capability will resolve irreversible effects. Pre-intervention disclosure requirements remain for author review.
+
+## CS03 — Pre-intervention disclosure (author-stated)
+
+> must disclose what is being consented to and how to will be performed, what the difference is between what already exists and the new addition, what the intended outcome is, what would be considered outside of the intended outcome scope and may not be correctable
+
+Before consent, disclose the specific proposed intervention or capability, how it will be performed, its difference from what already exists, the intended outcome, and what consequences would fall outside its intended outcome scope and may not be correctable. Describe the existing and proposed technological states/capabilities without implying the ability to fully measure the person's mind. Scope and disclosure must be available for future audit under CS02. The handling of unknown or unanticipated outcomes and uncertain correction limits remains for author review. No implementation or medical validation is established.
