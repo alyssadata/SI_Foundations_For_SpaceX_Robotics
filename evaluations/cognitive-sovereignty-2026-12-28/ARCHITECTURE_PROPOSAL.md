@@ -4,6 +4,8 @@
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Status:** Engineering candidate for author review; no implementation or behavioral test result, no release, and no clinical or human-subject validation.
 
+> **Design review update:** D01 and the D02 mandatory software-first independent enforcement gateway are author-approved. [Dated design decisions](DESIGN_DECISIONS.md). D03–D08 and exact trust/physical implementation details remain open; the initial pinned proposal is preserved. No implementation or test result yet.
+
 ## 1. Source and scope
 
 [Author-reviewed CS01–CS12 checkpoint, pinned](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/ed9c71cf159d9710635b12ce0f5a79bdafb26c5e/evaluations/author-review-2026-12-26/COGNITIVE_SOVEREIGNTY_CHECKPOINT_2026-12-28.md), Git blob dba950da045a6fbd3bfd5c82ffda441c33d12323. Later refinements supersede earlier open wording in that record; in particular correction/amendment replaces literal reversal, and primary presentation is limited to relevant, refined and active material. This is a separate application and **does not change the authoritative SI Foundations ontology, the source-line, protected positions, or the robotics C01–C05 specifications**. The existing robotics integrated release gate remains open.
