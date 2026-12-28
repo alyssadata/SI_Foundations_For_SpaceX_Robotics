@@ -91,3 +91,9 @@ Alyssa approved: every technological intervention must generate an independently
 > correct, preexecution means individual consents, but then we verify it before proceeding. correct
 
 Consent by the individual precedes verification. Before executing any proposed intervention, independently verify the current consent and that the entire requested action is within its authorized scope. Technically prevent execution when authorization is absent, revoked, outside scope or unverifiable; no external system may bypass the boundary or expand authority. Preserve pre-execution evidence and subsequently record actual execution under CS05. Verification does not replace consent or applicable independent safety requirements. This is an approved requirement; actual enforcement, freshness and atomicity, ongoing intervention consent changes, trusted hardware boundary and medical safety remain unimplemented or unvalidated.
+
+## CS07 — Ongoing consent and safe pause (author-approved)
+
+> correct. safely pause, reverify any authorization before proceeding
+
+When an individual changes or withdraws consent during an ongoing technological intervention, safely pause the affected process. Reverify any applicable current authorization before proceeding, in addition to independent safety requirements. Withdrawal does not imply renewed permission, and a historical authorization cannot substitute for current consent. Preserve the consent change, affected scope, pause, verification and any subsequent resumption in the audit history. Actual interruption latency, authoritative consent freshness and device-specific safe-pause behavior remain engineering and safety validation work.
