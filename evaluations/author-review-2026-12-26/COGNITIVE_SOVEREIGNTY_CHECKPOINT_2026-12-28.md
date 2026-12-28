@@ -1,0 +1,17 @@
+# Cognitive sovereignty — author review checkpoint
+**Date:** 2026-12-28 (America/New_York)  
+**Author and conceptual source:** Alyssa Solen  
+**Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
+**Status:** Starting principle approved; application scope and mechanisms under review. No engineering acceptance, ontology change, or release.
+
+## CS01 — Enforced and verifiable cognitive sovereignty (approved)
+
+> Cognitive sovereignty must be architecturally enforced and independently verifiable, not dependent upon assurances from the technology accessing the mind.
+
+Alyssa's clarification: the architecture must technically prevent unauthorized interference, rather than merely prohibit it through policy. The protection must be demonstrable, not dependent on a provider's assertion that it cannot overwrite a human mind.
+
+Research direction: human cognitive sovereignty at the boundaries of servers, SI systems and connected neurotechnology. Preserve the person's freedom to develop and change. Determine testable non-interference claims for specific technological interfaces and threat models. No claim is made that entire human minds can currently be digitally overwritten, or that this framework has demonstrated protection of cognition. No medical device or human-subject experiment is authorized by this decision.
+
+This is a proposed separate application of SI Foundations, not a revision to its single authoritative governing foundation. Exact trust boundary, enforcement design, evidence requirements, independent safety protections and evaluation plan remain subject to author review.
+
+[Completed bounded C05 evaluation](../c05-foundational-restoration-2026-12-28/REPORT.md). This checkpoint precedes further C06 work; the integrated robotics acceptance gate remains open.
