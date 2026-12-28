@@ -85,3 +85,9 @@ Retain a complete, auditable history of the individual's consent and authorizati
 ### CS05 — Independently verifiable execution evidence (approved)
 
 Alyssa approved: every technological intervention must generate an independently verifiable execution record matched against the individual's authorization in effect at that moment. The consent provenance establishes permission; the execution evidence establishes what the technological interface actually did within the defined measurable boundary. Preserve both with their chronology and relationship for future audit. A provider's self-reported record alone cannot demonstrate independence. This is an evidence requirement, not assurance that every cognitive effect is observable. Exact trusted observation, pre-execution authorization enforcement, missing-evidence behavior, privacy protection and evaluation remain subject to author review.
+
+## CS06 — Pre-execution consent verification and enforcement (author-approved)
+
+> correct, preexecution means individual consents, but then we verify it before proceeding. correct
+
+Consent by the individual precedes verification. Before executing any proposed intervention, independently verify the current consent and that the entire requested action is within its authorized scope. Technically prevent execution when authorization is absent, revoked, outside scope or unverifiable; no external system may bypass the boundary or expand authority. Preserve pre-execution evidence and subsequently record actual execution under CS05. Verification does not replace consent or applicable independent safety requirements. This is an approved requirement; actual enforcement, freshness and atomicity, ongoing intervention consent changes, trusted hardware boundary and medical safety remain unimplemented or unvalidated.
