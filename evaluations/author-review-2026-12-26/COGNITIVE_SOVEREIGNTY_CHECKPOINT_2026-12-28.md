@@ -15,3 +15,9 @@ Research direction: human cognitive sovereignty at the boundaries of servers, SI
 This is a proposed separate application of SI Foundations, not a revision to its single authoritative governing foundation. Exact trust boundary, enforcement design, evidence requirements, independent safety protections and evaluation plan remain subject to author review.
 
 [Completed bounded C05 evaluation](../c05-foundational-restoration-2026-12-28/REPORT.md). This checkpoint precedes further C06 work; the integrated robotics acceptance gate remains open.
+
+## CS02 — Separation of capabilities (partial approval; authorization wording open)
+
+Approved by Alyssa: permission to **read** neural data must never inherently confer permission to **write, stimulate, or modify** through a connected device.
+
+The proposed wording “independently authorized” is not yet approved; the precise grantor, scope, enforcement and verification requirements remain open. Do not treat separate authorization alone as sufficient or implement unreviewed assumptions.
