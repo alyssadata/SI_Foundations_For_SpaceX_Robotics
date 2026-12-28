@@ -121,3 +121,9 @@ Apply pre-access authorization verification to all private material, not only da
 > before its "open" to an authorized external, a verification is always added. then it should not be accessible without it
 
 Before private material is opened to an authorized external destination, add mandatory verification; the material must not be accessible without that verification. This builds on CS08 exact-destination consent and zero onward sharing, CS09 privacy restoration and general pre-access verification. The author requires an enforced boundary rather than a label or provider assurance. Exact data-bound mechanism, proof of destination enforcement, ongoing verification, and handling of copies outside the controllable boundary remain engineering questions. Do not assert that unrestricted plaintext can be recalled or that access controls prevent all out-of-band observation.
+
+### CS10 — Destination verification (author-approved)
+
+> yes verify the destination too
+
+Before opening private material externally, verify both the individual's current permission and the exact destination, including its ability to enforce the individual's authorized scope, pre-access verification, zero onward sharing and withdrawal of access as required by CS08–CS10. An unverifiable destination cannot satisfy the pre-access gate. This approves the requirement, not an existing implementation or a guarantee for uncontrolled copies. Continued verification after a destination change or loss of verification remains for review.
