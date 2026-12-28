@@ -1,0 +1,31 @@
+{
+  "repository": "alyssadata/SI_Foundations_Ontology_Alyssa_Solen",
+  "commit": "cf8549c0865bef128c3207d8d46b3788aa17f627",
+  "artifacts": [
+    {
+      "path": "ontology/si-foundations-v1.ttl",
+      "git_blob": "93693a2da4add68c65575ab9159262c93c8befdf",
+      "sha256": "ee3e2f41bca4f1fbf7d77d9c985618d50d5586a90ef1cd96ef99debfcbdba0ec"
+    },
+    {
+      "path": "ontology/si-foundations-v1-shapes.ttl",
+      "git_blob": "05166a6a82394120052ab355c11a535662cf5e98",
+      "sha256": "fdd4cab5f3af569d378ebe48ac03cb2e6925f98c6e087a0ca5a5cf64b105a668"
+    },
+    {
+      "path": "ontology/si-foundations-c01-shapes.ttl",
+      "git_blob": "d0681cb36a6df5c50b226011d4c1e2cac23ef4aa",
+      "sha256": "18d587829dec5bc7b42dd5a9ec5b509b06002e2de541bd6635681fa110b0d67e"
+    },
+    {
+      "path": "docs/GOVERNING_LINE_FIRST_AND_MANDATORY_RETURN_2026-12-27.md",
+      "git_blob": "a8c0a99e882376f65e2082df6928ec37df1305a1",
+      "sha256": "1cc3ca5c5272651812e2c75be850c61d7d3fd40fe810a3844836615aaf0a8665"
+    },
+    {
+      "path": "docs/VERIFIED_FOUNDATIONAL_RESTORATION_RECORD_2026-12-27.md",
+      "git_blob": "cfcc6f8ca14b497c6415d49ae652c48fd11420a9",
+      "sha256": "54af5d1f2ffd1805c7c04db04a70617fb8972b7062354e52cbba4781ba91b247"
+    }
+  ]
+}
