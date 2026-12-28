@@ -109,3 +109,9 @@ Independent verification must not become cognitive surveillance. The individual 
 > it should be returned to private status anywhere they were made accessible. any that went beyond should need a verified access to view and when that isnt obtainable be marked private
 
 On withdrawal, restore private status at every location where the data was made accessible. Any data or copy that went beyond its authorized destination must require verified access authorization before viewing; without obtainable verification, mark it private and deny access within the enforceable boundary. No historical grant or onward recipient inherits current authorization. Preserve evidence of withdrawal, affected destinations and verified privacy-restoration status without recording unnecessary cognitive content. This does not establish that inaccessible or externally copied plaintext can be recalled or made private merely by relabeling. Treatment of locations whose actual access restriction cannot be verified, and exact retention/deletion mechanisms, remain open for author review.
+
+### CS09 — General private-material access gate (author-approved)
+
+> in general, all private material should require verification before accessing
+
+Apply pre-access authorization verification to all private material, not only data restored to private status following consent withdrawal. Access requires verified current authority and applicable scope/destination under CS02, CS06 and CS08. Deny unverifiable access within the enforceable boundary. This is a general access requirement, not a claim that metadata labels alone enforce privacy. Treatment of a destination whose actual protections cannot be verified remains an open engineering/author-review question; do not silently equate unverified privacy with verified protection.
