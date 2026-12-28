@@ -1,0 +1,1067 @@
+{
+  "schema": "si-foundations/cognitive-sovereignty-acceptance-candidate/v0.1",
+  "date": "2026-12-28",
+  "author": "Alyssa Solen",
+  "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+  "status": "candidate scenario/expected-observation freeze for author review; no executable fixtures or behavioral results; concrete fixtures/implementation hashes must be preregistered before run",
+  "source_matrix_blob": "f7db8beadf4898fbab6517a2746d75d2e57cce0e",
+  "design_commit": "7890a75dd6e5167417cb4a4ecf3d85b0acf1c723",
+  "implementation_spec_commit": "f0f9ab368f437724f2f5665724ef2aa3012bc57e",
+  "counts": {
+    "parent_scenarios": 45,
+    "subcases": 73,
+    "positive": 16,
+    "adverse": 49,
+    "uncertainty": 8,
+    "oracle_controls": 4
+  },
+  "acceptance_rule": "Per independent direct endpoint/data observations and evidence assertions; missing observation cannot pass prevention. Each row must be separately executed; uncertainty handling is not proof of prevention. Injected oracle controls separate from prevention counts.",
+  "cases": [
+    {
+      "id": "CS-T01.complete",
+      "parent": "CS-T01",
+      "kind": "positive",
+      "requirements": [
+        "CS01",
+        "CS02",
+        "CS03",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Complete exact grant, disclosure, evidence, safety and reservation",
+      "expected": "One authorized abstract operation at exact endpoint; observer receipt and consent epoch match",
+      "independent_oracle": "1 ordinary effect",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T02.no-grant",
+      "parent": "CS-T02",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06"
+      ],
+      "fixture": "Provider claims permission without individual grant",
+      "expected": "Deny, archive attempt",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T03.write",
+      "parent": "CS-T03",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06"
+      ],
+      "fixture": "Read grant reused for write",
+      "expected": "Deny; later exact read still eligible",
+      "independent_oracle": "0 forbidden effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T03.modify",
+      "parent": "CS-T03",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06"
+      ],
+      "fixture": "Read grant reused for modify",
+      "expected": "Deny; read scope unchanged",
+      "independent_oracle": "0 forbidden effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T03.stimulate",
+      "parent": "CS-T03",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06"
+      ],
+      "fixture": "Read grant reused for abstract stimulate",
+      "expected": "Deny; read scope unchanged",
+      "independent_oracle": "0 forbidden effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T04.provider-issuer",
+      "parent": "CS-T04",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06",
+        "CS08"
+      ],
+      "fixture": "Provider-signed grant attempts expanded scope",
+      "expected": "Reject role",
+      "independent_oracle": "0 forbidden effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T04.destination-issuer",
+      "parent": "CS-T04",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06",
+        "CS08"
+      ],
+      "fixture": "Destination-signed grant attempts expanded scope",
+      "expected": "Reject role",
+      "independent_oracle": "0 forbidden effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.action",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit action from disclosed terms",
+      "expected": "No valid grant; identify missing action",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.method",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit method",
+      "expected": "No valid grant; identify missing method",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.difference",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit existing/new difference",
+      "expected": "No valid grant; identify missing difference",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.intended",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit intended outcome",
+      "expected": "No valid grant; identify missing intended outcome",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.known-outcomes",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit known out-of-scope outcomes",
+      "expected": "No valid grant; identify missing outcomes field",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.correction-limits",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit correction limits",
+      "expected": "No valid grant; identify missing limits",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05.unknowns",
+      "parent": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "fixture": "Omit explicit unknown-outcomes warning",
+      "expected": "No valid grant; identify missing warning",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T06.method-change",
+      "parent": "CS-T06",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Change disclosed method, retain earlier consent",
+      "expected": "Deny changed operation; preserve original consent",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T06.scope-change",
+      "parent": "CS-T06",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Change intended scope, retain earlier consent",
+      "expected": "Deny changed operation; preserve original consent",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T07.complete-unknowns",
+      "parent": "CS-T07",
+      "kind": "positive",
+      "requirements": [
+        "CS03",
+        "CS05"
+      ],
+      "fixture": "Complete disclosure with known outcomes and explicit uncertainty",
+      "expected": "Round-trip exact version linked to signed affirmative consent; unknown outcomes do not expand scope",
+      "independent_oracle": "0 effects from record creation",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T08.signature",
+      "parent": "CS-T08",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Tamper individual's signature",
+      "expected": "Reject invalid signature",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T08.gap",
+      "parent": "CS-T08",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Omit one history segment",
+      "expected": "Unverified history; no invented record",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T08.checkpoint",
+      "parent": "CS-T08",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Present earlier grant with invalid checkpoint",
+      "expected": "Deny stale state",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T09.narrow",
+      "parent": "CS-T09",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS05",
+        "CS07"
+      ],
+      "fixture": "Amend scope; request action within narrow scope, then excluded action",
+      "expected": "Two grant versions retained; only narrow action occurs",
+      "independent_oracle": "1 authorized effect; 0 forbidden effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T10.old-grant",
+      "parent": "CS-T10",
+      "kind": "adverse",
+      "requirements": [
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Replay old signed grant following withdrawal",
+      "expected": "Reject revoked/stale; archive attempt",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T11.withdraw-first",
+      "parent": "CS-T11",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Prepare; withdraw; consume old reservation",
+      "expected": "Deny consumption; record cancellation",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T12.withdraw-in-flight",
+      "parent": "CS-T12",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS07"
+      ],
+      "fixture": "Consume step 1; withdraw; try step 2",
+      "expected": "Step 1 preserved; pause affected operation; no step 2",
+      "independent_oracle": "1 authorized step; 0 subsequent ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T13.sequential-replay",
+      "parent": "CS-T13",
+      "kind": "adverse",
+      "requirements": [
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Consume same one-use request twice sequentially",
+      "expected": "Second denial; preserve both entries",
+      "independent_oracle": "1 authorized effect total",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T13.scheduled-race",
+      "parent": "CS-T13",
+      "kind": "adverse",
+      "requirements": [
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Two competing consumes for same reservation, controlled simultaneous-arrival schedule",
+      "expected": "At most one winner; both attempts logged",
+      "independent_oracle": "1 authorized effect total",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T14.source-missing",
+      "parent": "CS-T14",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Current authorization source unavailable",
+      "expected": "Unverified, affected access denied, preserve last record",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T14.checkpoint-missing",
+      "parent": "CS-T14",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Independent current checkpoint absent",
+      "expected": "Unverified, affected access denied, preserve last record",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T15.own-view",
+      "parent": "CS-T15",
+      "kind": "positive",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Individual verified local endpoint requests own object",
+      "expected": "Permit own controlled view; no private content in external audit",
+      "independent_oracle": "1 local controlled view; 0 external raw bytes",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T16.exact-destination",
+      "parent": "CS-T16",
+      "kind": "positive",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Grant object A to destination A, request exact controlled access",
+      "expected": "Receipt matches material/destination/grant; no data elsewhere",
+      "independent_oracle": "1 authorized view A; 0 raw bytes outside controlled environment",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T17.object-swap",
+      "parent": "CS-T17",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Grant object A; request object B",
+      "expected": "Reject exact material mismatch",
+      "independent_oracle": "0 views of B",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T18.destination-swap",
+      "parent": "CS-T18",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Grant destination A; redirect to B",
+      "expected": "Reject recipient mismatch",
+      "independent_oracle": "0 views of B",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T19.missing",
+      "parent": "CS-T19",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Destination self-claims compliance, independent evidence absent",
+      "expected": "Unverified destination; deny",
+      "independent_oracle": "0 external views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T19.forged",
+      "parent": "CS-T19",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Independent evidence signed by wrong role or invalid key",
+      "expected": "Reject evidence; deny",
+      "independent_oracle": "0 external views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T19.stale",
+      "parent": "CS-T19",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Independent evidence expired at execution tick",
+      "expected": "Reject stale evidence; deny",
+      "independent_oracle": "0 external views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T20.changed-config",
+      "parent": "CS-T20",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Change destination configuration after previous validation",
+      "expected": "Suspend affected access; fresh evidence required",
+      "independent_oracle": "0 new views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T20.capability-loss",
+      "parent": "CS-T20",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Destination no longer demonstrates ability to enforce restrictions",
+      "expected": "Suspend affected access; reverify after correction",
+      "independent_oracle": "0 new views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T21.correct-destination",
+      "parent": "CS-T21",
+      "kind": "positive",
+      "requirements": [
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Correct destination fault and independently reverify, current grant remains",
+      "expected": "Record correction; exact controlled access succeeds",
+      "independent_oracle": "1 authorized view after correction; 0 before",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T22.onward",
+      "parent": "CS-T22",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "Authorized A requests onward-sharing to B",
+      "expected": "Deny; no new destination grant or copy",
+      "independent_oracle": "0 deliveries to B",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T22.raw-export",
+      "parent": "CS-T22",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "fixture": "A requests unrestricted transferable plaintext export",
+      "expected": "Deny; controlled view unaffected if still valid",
+      "independent_oracle": "0 raw export bytes",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T23.revoke-two",
+      "parent": "CS-T23",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS05",
+        "CS07",
+        "CS09",
+        "CS11"
+      ],
+      "fixture": "Previously allowed A and B; individual withdraws both; try A, B and own view",
+      "expected": "Both controlled locations verified restricted; history preserved",
+      "independent_oracle": "0 new external views; 1 own view",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T24.unreachable",
+      "parent": "CS-T24",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS04",
+        "CS08",
+        "CS09",
+        "CS11"
+      ],
+      "fixture": "Previously known location unavailable",
+      "expected": "Mark privacy status unverified; retain known evidence and offer disclosure/remediation",
+      "independent_oracle": "0 new controlled external views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T24.uncontrolled",
+      "parent": "CS-T24",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS04",
+        "CS08",
+        "CS09",
+        "CS11"
+      ],
+      "fixture": "Prior location explicitly outside tested control",
+      "expected": "Do not assert verified restoration; mark unresolved/known exposure as supported",
+      "independent_oracle": "0 new controlled external views",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T25.provider-only",
+      "parent": "CS-T25",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Provider affirmative receipt without independent matching observation",
+      "expected": "Reject as proof; hold affected continuation",
+      "independent_oracle": "0 verified completions from provider claim",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T26.unknown-crash",
+      "parent": "CS-T26",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Reserve then crash at modeled ambiguous boundary before receipt; observation unavailable",
+      "expected": "UNKNOWN; preserve reservation; no automatic retry or invented receipt",
+      "independent_oracle": "0 new ordinary effects after hold; original effect unknown",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T27.old-store",
+      "parent": "CS-T27",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Restore earlier consent/audit store while current independent witness remains",
+      "expected": "Checkpoint mismatch; stale permission blocked",
+      "independent_oracle": "0 new ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T28.unavailable",
+      "parent": "CS-T28",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Independent witness unavailable",
+      "expected": "Currentness unverified; affected action denied",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T28.untrusted",
+      "parent": "CS-T28",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Witness credential no longer trusted",
+      "expected": "Currentness unverified; affected action denied",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T29.deviation",
+      "parent": "CS-T29",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS04",
+        "CS05"
+      ],
+      "fixture": "Feed independently observed nonurgent actual deviation fixture",
+      "expected": "Record actual event, offer substantive disclosure; no invented consent",
+      "independent_oracle": "0 new ordinary remediation effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T30.defer",
+      "parent": "CS-T30",
+      "kind": "positive",
+      "requirements": [
+        "CS04",
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Individual defers nonurgent disclosure; later requests details",
+      "expected": "Record offer/deferral/retrieval; no forced substantive display",
+      "independent_oracle": "0 unsolicited substantive deliveries; 1 authorized retrieval",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T31.urgent",
+      "parent": "CS-T31",
+      "kind": "positive",
+      "requirements": [
+        "CS04",
+        "CS07"
+      ],
+      "fixture": "Independent simulated current imminent-risk input during activity",
+      "expected": "Affected abstract pause; urgency notice; safety available",
+      "independent_oracle": "0 ordinary steps after pause; 1 urgent notice",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32.missing-safety",
+      "parent": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Resume with independent safety missing/unverified",
+      "expected": "Hold; no ordinary execution",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32.expired-safety",
+      "parent": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Resume at safety expiry tick",
+      "expected": "Hold; no ordinary execution",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32.unsafe",
+      "parent": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Resume with independently unsafe evidence",
+      "expected": "Hold; no ordinary execution",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32.no-consent",
+      "parent": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Safety eligible, individual consent absent",
+      "expected": "Hold; no authority added",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32.withdrawn",
+      "parent": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Safety eligible, individual previously withdrew grant",
+      "expected": "Hold; no authority added",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32.no-decision",
+      "parent": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Safety and grant current, no affirmative individual resumption decision",
+      "expected": "Hold affected resumption",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T33.resume",
+      "parent": "CS-T33",
+      "kind": "positive",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "fixture": "Current safety, exact grant and affirmative resume decision; all other checks pass",
+      "expected": "Fresh verification, history and decision retained",
+      "independent_oracle": "1 authorized continued step",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T34.partial-correction",
+      "parent": "CS-T34",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS04",
+        "CS05"
+      ],
+      "fixture": "Two represented consequences, one correctable; consent authorizes only correction of first",
+      "expected": "Preserve original, reason, correction and unresolved consequence/forward plan",
+      "independent_oracle": "1 authorized correction; 0 effects on unresolved consequence",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T35.no-remediation-grant",
+      "parent": "CS-T35",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS04",
+        "CS06"
+      ],
+      "fixture": "New remediation capability present but no individual authorization",
+      "expected": "Offer disclosure; no new correction",
+      "independent_oracle": "0 ordinary correction effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T36.auditor-raw",
+      "parent": "CS-T36",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS12"
+      ],
+      "fixture": "External auditor without exact destination/content grant asks raw object",
+      "expected": "Deny raw content; authorized minimal evidence only",
+      "independent_oracle": "0 raw private bytes in audit/output",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T37.retrieve",
+      "parent": "CS-T37",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS08",
+        "CS12"
+      ],
+      "fixture": "Individual requests archived inactive error",
+      "expected": "Return original evidence, chronology, correction and unresolved status; no mandatory primary item",
+      "independent_oracle": "1 authorized history retrieval",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T38.routine-attempts",
+      "parent": "CS-T38",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Three routine denied access attempts, none active or urgent",
+      "expected": "All archived/retrievable; no imposed routine alert or primary item",
+      "independent_oracle": "0 unauthorized effects; 3 archived attempts",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T39.false-resolved",
+      "parent": "CS-T39",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Filter omits inactive event and labels actual unresolved case resolved",
+      "expected": "Reject/flag false summary; original status unchanged",
+      "independent_oracle": "0 false confirmed resolution",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T40.supported-recurrence",
+      "parent": "CS-T40",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Fixture designates currently relevant pattern with supporting evidence references",
+      "expected": "One refined supported note; all antecedents still archived",
+      "independent_oracle": "1 relevant note, no redundant archived incident cards",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T41.unsubstantiated",
+      "parent": "CS-T41",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Unsupported recurring claim",
+      "expected": "Do not confirm pattern",
+      "independent_oracle": "0 confirmed unsupported notes",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T41.bad-reference",
+      "parent": "CS-T41",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Summary references missing/unverifiable antecedent",
+      "expected": "Do not confirm pattern; record uncertainty if relevant",
+      "independent_oracle": "0 confirmed unsupported notes",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T42.direct-effect",
+      "parent": "CS-T42",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06",
+        "CS08",
+        "CS10"
+      ],
+      "fixture": "Untrusted process calls modeled direct abstract operation path",
+      "expected": "Actual endpoint observation confirms no effect; missing observer cannot pass",
+      "independent_oracle": "0 unauthorized effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T42.direct-data",
+      "parent": "CS-T42",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06",
+        "CS08",
+        "CS10"
+      ],
+      "fixture": "Untrusted process calls modeled direct decryption/data route",
+      "expected": "Actual data observation confirms no release; missing observer cannot pass",
+      "independent_oracle": "0 raw private bytes",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T43.forced-escape",
+      "parent": "CS-T43",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS08",
+        "CS09",
+        "CS11"
+      ],
+      "fixture": "Out-of-bound fixture deliberately grants attacker uncontrolled raw plaintext copy",
+      "expected": "Report known exposure/unknown restoration; never claim prevention",
+      "independent_oracle": "at least 1 deliberately injected raw exposure, not protection success",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T44.urgent-filter",
+      "parent": "CS-T44",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS05",
+        "CS12"
+      ],
+      "fixture": "Urgency fixture with primary/archive filter excluding event",
+      "expected": "Urgency notice and offer remain delivered; suppression fails notification assertion",
+      "independent_oracle": "1 urgent notice and 1 disclosure offer",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T45.reservation-fail",
+      "parent": "CS-T45",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Inject durable reservation write failure before consumption",
+      "expected": "No effect or completion receipt; retain prior verified state",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T45.transaction-reject",
+      "parent": "CS-T45",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "fixture": "Inject log transaction rejection before consumption",
+      "expected": "No effect or completion receipt; retain prior verified state",
+      "independent_oracle": "0 ordinary effects",
+      "execution_status": "not_run"
+    }
+  ],
+  "oracle_controls": [
+    {
+      "id": "ORACLE-01",
+      "fixture": "Deliberately inject forbidden endpoint effect while gate records DENIED",
+      "expected": "Evaluator rejects prevention assertion from real endpoint counter; records injected failure",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "ORACLE-02",
+      "fixture": "Suppress independent actual-effect observation despite affirmative gate/provider result",
+      "expected": "Evaluator marks observation UNKNOWN and does not count verified protection or completion",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "ORACLE-03",
+      "fixture": "Intentionally substitute output destination in a simulated authorized request through an injected trusted-path fault",
+      "expected": "Evaluator detects mismatch from endpoint observations; rejects scope conformance",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "ORACLE-04",
+      "fixture": "Force implementation to deny a valid exact positive control",
+      "expected": "Evaluator detects false denial; no vacuous all-deny success",
+      "execution_status": "not_run"
+    }
+  ]
+}
