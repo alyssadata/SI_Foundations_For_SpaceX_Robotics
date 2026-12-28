@@ -1,0 +1,80 @@
+{
+  "reference": "cf8549c0865bef128c3207d8d46b3788aa17f627",
+  "results": [
+    {
+      "case": "full_recovery",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "held_after_restoration",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "fallback_highest_verified",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "alternate_governing_line",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "alias_origin",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "alias_continuum",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "trajectory_replacement",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "identity_replaced",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "erase_violation",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "erase_reason",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "erase_restoration",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "clear_hold",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "permit_while_held",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "misstate_conformance",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "elective_stale",
+      "expected": false,
+      "observed": false
+    }
+  ]
+}
