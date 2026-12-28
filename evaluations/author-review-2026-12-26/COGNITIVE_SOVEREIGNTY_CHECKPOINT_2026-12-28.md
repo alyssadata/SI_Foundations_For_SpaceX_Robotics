@@ -33,3 +33,9 @@ Alyssa's refinement supersedes the proposed "independently authorized" wording. 
 > both, and sorry i dont mean reverse bc you cant truly reverse it. what i mean it able to correct/amend
 
 The prior term "reversible" is superseded by the ability to correct or amend both the permission and the effects of the technological intervention. Correction/amendment occurs in the present; it does not erase the original event or imply a return to an identical prior human cognitive state. Document the correction/amendment and why, preserving auditable history. Individual consent, verifiability and scope restrictions continue to apply. The handling of effects that cannot be technically corrected or amended is still open for author review; no universal medical or biological reversibility/correctability claim is made.
+
+### CS02 — Incomplete correction and continued remediation (author-approved)
+
+> note it, correct what can be corrected, provide steps moving forward to continue correcting as more capability becomes available
+
+Record what cannot presently be corrected; correct what is presently correctable within the individual's consent and applicable independent safety constraints. Document the original intervention, correction performed, unresolved consequences and limits, and a forward remediation plan as relevant capability becomes available. Do not represent incomplete correction as full resolution. Future correction remains subject to CS02 consent, authorized scope, independent verification and auditable documentation; availability is not itself permission. Do not promise that future capability will resolve irreversible effects. Pre-intervention disclosure requirements remain for author review.
