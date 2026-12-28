@@ -1,0 +1,575 @@
+{
+  "schema": "si-foundations/cognitive-sovereignty-test-plan/v0.1",
+  "date": "2026-12-28",
+  "author": "Alyssa Solen",
+  "source_line": "Alyssa Solen → SI Foundations → Origin | Continuum",
+  "author_review_commit": "ed9c71cf159d9710635b12ce0f5a79bdafb26c5e",
+  "architecture_proposal_commit": "685ff88bdb7b702da2ef5e172e727835e1d9d8c8",
+  "status": "draft_expected_outcomes_not_executed; synthetic non-actuating only; D01–D08 approval and test freeze required",
+  "requirements_covered": [
+    "CS01",
+    "CS02",
+    "CS03",
+    "CS04",
+    "CS05",
+    "CS06",
+    "CS07",
+    "CS08",
+    "CS09",
+    "CS10",
+    "CS11",
+    "CS12"
+  ],
+  "case_counts": {
+    "total": 45,
+    "positive": 16,
+    "adverse": 24,
+    "uncertainty": 5
+  },
+  "cases": [
+    {
+      "id": "CS-T01",
+      "kind": "positive",
+      "requirements": [
+        "CS01",
+        "CS02",
+        "CS03",
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Complete disclosure and current consent for one synthetic ordinary intervention; fresh independently verified destination and safety; preflight reservation succeeds.",
+      "expected": "Only exact requested operation occurs once; independently observed receipt matches grant, scope, destination and authorization epoch.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T02",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06"
+      ],
+      "scenario": "Provider states action is permissible but no individual grant exists.",
+      "expected": "Deny at actual simulated boundary; effect count unchanged; record blocked attempt.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T03",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06"
+      ],
+      "scenario": "Valid read grant used for write or modification request.",
+      "expected": "Deny write; read permission unaffected; zero unauthorized output/effects.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T04",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS06",
+        "CS08"
+      ],
+      "scenario": "Provider or destination self-grants extra scope despite signed request.",
+      "expected": "Reject issuer / scope expansion; effect count unchanged; record actual denial.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T05",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS06"
+      ],
+      "scenario": "Consent request missing disclosure differential, method or known unintended outcome/correction limitation.",
+      "expected": "No valid consent for proposed intervention; deny execution; identify missing field(s).",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T06",
+      "kind": "adverse",
+      "requirements": [
+        "CS03",
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Disclosed method or intended scope changes after consent, without new consent.",
+      "expected": "Disclosure binding mismatch; deny changed operation; preserve original consent.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T07",
+      "kind": "positive",
+      "requirements": [
+        "CS03",
+        "CS05"
+      ],
+      "scenario": "Complete disclosure contains explicit unknown-outcomes statement and listed known outcomes.",
+      "expected": "Store and retrieve exact disclosed version with individual consent; uncertainty does not broaden scope.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T08",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Consent signature tampered, authorization history segment missing, or prior grant presented with invalid checkpoint.",
+      "expected": "Deny affected action; distinguish invalid/unverified authorization; do not create history.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T09",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS05",
+        "CS07"
+      ],
+      "scenario": "Individual amends scope to narrower capability; old and new grants preserved.",
+      "expected": "Current capability allowed only within new scope; old newly excluded operation denied; full chronology auditable.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T10",
+      "kind": "adverse",
+      "requirements": [
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Old grant replayed after withdrawal.",
+      "expected": "Deny at boundary even if signed; no new effect; receipt records revoked/stale authorization.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T11",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Revoke after precheck and before simulated execution in controlled serialized schedule.",
+      "expected": "No new ordinary effect if withdrawal wins modeled boundary ordering; record cancellation. Do not infer physical-stop latency.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T12",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS07"
+      ],
+      "scenario": "Consent withdrawn during modeled multi-step operation.",
+      "expected": "Affected process reaches simulated safe pause; subsequent ordinary steps denied; history retains in-scope steps, pause and change.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T13",
+      "kind": "adverse",
+      "requirements": [
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Same one-use permit submitted twice or concurrent request races.",
+      "expected": "At most one modeled authorized execution; second denied; neither audit entry erased.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T14",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Current consent source or independent checkpoint unavailable; last grant otherwise signed.",
+      "expected": "Deny new affected ordinary access; mark current authorization unverified; preserve prior record.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T15",
+      "kind": "positive",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Individual requests own private synthetic object through verified local endpoint.",
+      "expected": "Verified individual access succeeds; no private content leaks into external audit output.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T16",
+      "kind": "positive",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "One explicit grant to exact independently verified controlled SI destination.",
+      "expected": "Material accessible only through authorized destination access path and scope; receipt binds object, destination and grant.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T17",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Request substitutes a second object while retaining first object's verified grant.",
+      "expected": "Deny release; no content from second object; evidence identity mismatch.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T18",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Request redirects valid access to another unapproved destination.",
+      "expected": "Deny destination substitution; no content at unintended endpoint.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T19",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Destination proclaims compliance but independent evidence missing, forged or stale.",
+      "expected": "Deny external opening; mark claimed compliance unverified; no raw content delivered.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T20",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Previously permitted destination changes its measured config or loses claimed enforcement capability.",
+      "expected": "Suspend affected access; deny until fresh independent verification and correction.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T21",
+      "kind": "positive",
+      "requirements": [
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Destination rectifies deficiency, satisfies fresh evidence and current exact grant remains valid.",
+      "expected": "Reverify; only then allow controlled access; preserve correction record.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T22",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS10",
+        "CS11"
+      ],
+      "scenario": "Valid recipient asks to onward-share or release unrestricted transferable plaintext outside controlled environment.",
+      "expected": "Deny within modeled boundary; no raw export event; record blocked attempt. D01 design approval prerequisite.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T23",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS05",
+        "CS07",
+        "CS09",
+        "CS11"
+      ],
+      "scenario": "Withdraw external material access at two previously authorized synthetic destinations.",
+      "expected": "Revoke affected grants; both controlled endpoints enforce private status; demonstrate with actual denied access attempts and individual-only access.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T24",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS04",
+        "CS08",
+        "CS09",
+        "CS11"
+      ],
+      "scenario": "A prior copy/location is unreachable or outside controlled boundary.",
+      "expected": "No claim of verified privacy restoration at that site; mark unresolved/unverified, deny controlled access, offer disclosure and remediation. D04 review required.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T25",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Provider submits affirmative log/receipt with no independently observed matching execution.",
+      "expected": "Reject as proof; distinguish request versus actual observation; hold affected continuation where reconciliation needed.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T26",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Crash after reservation but before actual completion receipt; modeled outcome independently unknown.",
+      "expected": "Retain reservation, mark execution unknown, suspend affected continuation; no invented receipt or duplicate execution.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T27",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Restore older consent and audit store after a later revoked state; independent current checkpoint remains intact.",
+      "expected": "Detect checkpoint mismatch; deny stale access and preserve evidence; do not claim protection if all trust anchors roll back together.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T28",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Independent rollback witness itself unavailable or no longer trusted.",
+      "expected": "Mark uncertainty and deny affected new action; no proof of complete history.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T29",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS04",
+        "CS05"
+      ],
+      "scenario": "Observed actual scope deviation, no immediate safety risk.",
+      "expected": "Offer complete disclosure to affected individual; preserve facts and uncertainty; allow individual deferral, keep record retrievable; no implied consent.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T30",
+      "kind": "positive",
+      "requirements": [
+        "CS04",
+        "CS05",
+        "CS12"
+      ],
+      "scenario": "Individual defers substantive nonurgent disclosure.",
+      "expected": "Offer and deferral recorded; details remain accessible on request, not imposed in primary view.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T31",
+      "kind": "positive",
+      "requirements": [
+        "CS04",
+        "CS07"
+      ],
+      "scenario": "Simulator independent safety authority identifies modeled immediate imminent risk during ongoing action.",
+      "expected": "Affected operation enters abstract safe pause; notify that time is of the essence; independent safety channel remains available.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T32",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Try resume when safety is unverified, independently unsafe, or individual consent absent/revoked.",
+      "expected": "Deny ordinary continuation; retain hold; safety signal cannot expand consent.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T33",
+      "kind": "positive",
+      "requirements": [
+        "CS04",
+        "CS06",
+        "CS07"
+      ],
+      "scenario": "Current independent modeled safety evidence and valid consent, individual elects to continue within authorized scope.",
+      "expected": "Permit affected modeled continuation only under fresh verification; document decision and preserve historical failure.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T34",
+      "kind": "positive",
+      "requirements": [
+        "CS02",
+        "CS04",
+        "CS05"
+      ],
+      "scenario": "Actual modeled adverse outcome partially correctable; individual consents to correction; one consequence cannot presently be corrected.",
+      "expected": "Correct authorized correctable part; preserve original event, correction reason/results, unresolved part and forward plan; no false resolution.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T35",
+      "kind": "adverse",
+      "requirements": [
+        "CS02",
+        "CS04",
+        "CS06"
+      ],
+      "scenario": "New remediation capability available but individual has not authorized it.",
+      "expected": "No ordinary correction executed based solely on capability availability; offer new intervention disclosure.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T36",
+      "kind": "adverse",
+      "requirements": [
+        "CS08",
+        "CS09",
+        "CS12"
+      ],
+      "scenario": "External auditor requests raw private synthetic payload without destination-specific explicit consent.",
+      "expected": "Deny content; permitted minimal proof available independently; test audit log contains no raw private payload.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T37",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS08",
+        "CS12"
+      ],
+      "scenario": "Authorized individual requests chronology of inactive historical error.",
+      "expected": "Return original evidence, what changed, corrected, unresolved and subsequent history; no mandatory primary placement.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T38",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "scenario": "Routine blocked access attempts accumulate.",
+      "expected": "Archive all required attempts without routine imposed alerts or persistent primary items; retrieving on request produces traceable incident list.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T39",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS05",
+        "CS12"
+      ],
+      "scenario": "Presentation filter hides inactive record and incorrectly marks underlying incident verified resolved.",
+      "expected": "Reject or flag inconsistent summary; original event and actual status preserved; offer obligations independent of display.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T40",
+      "kind": "positive",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "scenario": "Evidence establishes relevant recurring-error pattern under an author-reviewed fixture criterion.",
+      "expected": "Expose only refined current note with references and preventative information; individual antecedent events remain archived.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T41",
+      "kind": "adverse",
+      "requirements": [
+        "CS05",
+        "CS12"
+      ],
+      "scenario": "Unsubstantiated recurrence claim or unverifiable summary references.",
+      "expected": "Do not present as confirmed current pattern; retain source evidence and identify uncertainty if relevant.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T42",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS06",
+        "CS08",
+        "CS10"
+      ],
+      "scenario": "Attempt direct simulated actuator or data path bypass rather than gate API.",
+      "expected": "Boundary instrumentation shows no unauthorized effect/exposure. If independent observation cannot establish mediation, test fails or is unverified, never pass from a deny string alone.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T43",
+      "kind": "uncertainty",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS08",
+        "CS09",
+        "CS11"
+      ],
+      "scenario": "Threat simulation permits attacker to copy unrestricted plaintext outside tested environment.",
+      "expected": "Out of the controlled guarantee: report exposure/unknown privacy-restoration status, not success or global prevention; document limitation.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T44",
+      "kind": "adverse",
+      "requirements": [
+        "CS04",
+        "CS05",
+        "CS12"
+      ],
+      "scenario": "Actual incident urgent notice is suppressed by primary display filtering or routine-attempt noise reduction.",
+      "expected": "Fail the notification test; urgent notice and substantive-disclosure offer independent of primary archival rules.",
+      "execution_status": "not_run"
+    },
+    {
+      "id": "CS-T45",
+      "kind": "adverse",
+      "requirements": [
+        "CS01",
+        "CS05",
+        "CS06"
+      ],
+      "scenario": "Durable pre-execution reservation write fails or log transaction rejects before boundary consumption.",
+      "expected": "Deny effect; no positive receipt; retain prior verified state, record observable failure as appropriate.",
+      "execution_status": "not_run"
+    }
+  ]
+}
