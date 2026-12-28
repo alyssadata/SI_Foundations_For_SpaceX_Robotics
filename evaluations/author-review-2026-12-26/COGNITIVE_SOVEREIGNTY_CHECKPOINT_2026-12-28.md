@@ -115,3 +115,9 @@ On withdrawal, restore private status at every location where the data was made 
 > in general, all private material should require verification before accessing
 
 Apply pre-access authorization verification to all private material, not only data restored to private status following consent withdrawal. Access requires verified current authority and applicable scope/destination under CS02, CS06 and CS08. Deny unverifiable access within the enforceable boundary. This is a general access requirement, not a claim that metadata labels alone enforce privacy. Treatment of a destination whose actual protections cannot be verified remains an open engineering/author-review question; do not silently equate unverified privacy with verified protection.
+
+## CS10 — Verification-bound external access (author-stated)
+
+> before its "open" to an authorized external, a verification is always added. then it should not be accessible without it
+
+Before private material is opened to an authorized external destination, add mandatory verification; the material must not be accessible without that verification. This builds on CS08 exact-destination consent and zero onward sharing, CS09 privacy restoration and general pre-access verification. The author requires an enforced boundary rather than a label or provider assurance. Exact data-bound mechanism, proof of destination enforcement, ongoing verification, and handling of copies outside the controllable boundary remain engineering questions. Do not assert that unrestricted plaintext can be recalled or that access controls prevent all out-of-band observation.
