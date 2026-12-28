@@ -21,3 +21,9 @@ This is a proposed separate application of SI Foundations, not a revision to its
 Approved by Alyssa: permission to **read** neural data must never inherently confer permission to **write, stimulate, or modify** through a connected device.
 
 The proposed wording “independently authorized” is not yet approved; the precise grantor, scope, enforcement and verification requirements remain open. Do not treat separate authorization alone as sufficient or implement unreviewed assumptions.
+
+### CS02 refinement — authority, scope, audit and reversal (author-stated)
+
+> each capability must be consented to by the individual, verifiable, auditable for future, restricted to authorized scope, and reversible with documentation of the reversal and why. no external system may grant additional authority or exapnd permissions
+
+Alyssa's refinement supersedes the proposed "independently authorized" wording. The individual's consent governs each capability; verifiability, future auditability, scoped restriction and documented reversal are mandatory; external systems may not grant additional authority or expand permissions. Exact technical meaning of reversal (grant/access revocation, reversibility of intervention effects, or both) remains to be clarified with Alyssa before implementation. Do not infer that all real-world neural effects are reversible or that human cognition is a software checkpoint. Neither this record nor the previous read/write approval establishes medical-device validation.
