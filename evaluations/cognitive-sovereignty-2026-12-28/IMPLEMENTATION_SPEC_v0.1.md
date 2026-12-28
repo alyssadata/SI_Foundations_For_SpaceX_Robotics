@@ -2,7 +2,7 @@
 **Date:** 2026-12-28 (America/New_York)  
 **Author and conceptual source:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Status:** Implementation candidate, recorded before behavioral execution. Small C11/C++17 reference gateway approved as the direction; I01 bounded trust boundary and I02 signed exact-scope authorization mechanism author-approved; remaining concrete mechanism choices under review. No implementation or behavioral results in this record; no release, authoritative ontology change, human subjects, real neural data, hardware or clinical validation.
+**Status:** Implementation candidate, recorded before behavioral execution. Small C11/C++17 reference gateway approved as the direction; I01 bounded trust boundary, I02 signed exact-scope authorization and I03 single-use execution permit/currentness mechanism author-approved; I04–I06 remain under review. No implementation or behavioral results in this record; no release, authoritative ontology change, human subjects, real neural data, hardware or clinical validation.
 
 ## 1. Purpose and scope
 
@@ -48,11 +48,13 @@ One authorization is not permission for other capabilities. Read, write, abstrac
 
 **Author approval — 2026-12-28:** Alyssa approved ("yes") the individual-controlled digitally signed permission record bound to exact material, action, destination, disclosure and current authorization status. The individual's credential cannot be used by the requester to issue or expand permissions. The gateway verifies the record before access. A signature authenticates the record, not informed or voluntary consent. Engineering wire representation, candidate library/algorithm/version and key custody beyond test fixtures are not independently validated by this approval.
 
-### I03 — Currentness and deterministic execution
+### I03 — Currentness and deterministic execution (single-use currentness mechanism author-approved)
 
 Use monotonically increasing logical test ticks, NOT wall clock or medical response limits. Fixture validity interval is issue_tick <= now_tick < expiry_tick, with explicit values in fixture inputs; invalid, absent or expired attestation is ineligible. Track current consent state per grant/scope plus independently witnessed monotonically ordered global evidence head. Any grant revision/withdrawal invalidates associated stale permits; re-evaluate changed witness head on request. Current verification must not allow rollback against intact independent witness. Do not hold unrelated ordinary work merely because an unrelated scope changed; affected work must reverify before its next step. Use protected serialization of consent updates and consumption at the modeled boundary. Each effect maps to one request ID. At execution recheck current grant and exact disclosure, destination attestation, scope, applicable safety validation, hold clearance, ledger consistency and durable reservation; consume one-use reservation and invoke its exact bound operation in the serialized modeled transaction. No permit is exposed as a general reusable credential.
 
 The test harness controls ordering: withdrawal before consumption yields zero new effect; withdrawal after one already observed authorized step records that step then pauses affected ordinary continuation. A safe pause is an abstract endpoint state, not a physical stopping instruction. Resume requires fresh applicable independent safety validation, consent and affirmative individual decision; no entitlement created by safety.
+
+**Author approval — 2026-12-28:** Alyssa approved ("yes") the single-use execution permit bound to the current revision of individual consent. Withdrawal occurring before consumption invalidates the permit; ordinary execution cannot start. If an authorized step already occurred, preserve that fact and safely pause affected continuation upon authorization change. Each subsequent ordinary step requires current verification. Deterministic modeled ordering, not a guarantee of instantaneous physical stopping. Exact fixture tick values and runtime implementation remain to be specified; no test result.
 
 ### I04 — Evidence and recovery
 
@@ -81,4 +83,4 @@ Required test metrics: actual ordinary operations and controlled data deliveries
 
 [NIST reference monitor](https://csrc.nist.gov/glossary/term/reference_monitor) (mediation and verifiability design); [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html) (evidence appraisal distinct from authorization); [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032) (Ed25519); [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116) (authenticated encryption and nonce management). These are technical choices/references, not SI Foundations authority or a claim of standards compliance.
 
-**Author review stop:** I01 and I02 approved (bounded trust and signed exact-scope authorization). Next I03: execution-time currentness and one-use permit, deterministic ordering of withdrawal and actual effect. I04–I06 concrete mechanisms remain under review. All CS01–CS12 and D01–D08 remain as approved. Scope approval has been obtained for a small software-first C/C++ reference implementation. Proposed fixture roles, credentials, logical timing, crypto and oracle still need review before coding/behavioral execution. No change to authoritative ontology or prior robotics findings.
+**Author review stop:** I01–I03 approved (bounded trust, signed exact-scope authorization, single-use currentness). Next I04: durable pre-execution reservation, separately witnessed ledger and independent observed effect; unknown outcome and recovery. I05–I06 remain under review. All CS01–CS12 and D01–D08 remain as approved. Scope approval has been obtained for a small software-first C/C++ reference implementation. Proposed fixture roles, credentials, logical timing, crypto and oracle still need review before coding/behavioral execution. No change to authoritative ontology or prior robotics findings.
