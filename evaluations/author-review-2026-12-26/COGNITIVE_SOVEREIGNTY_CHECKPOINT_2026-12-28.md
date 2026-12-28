@@ -45,3 +45,9 @@ Record what cannot presently be corrected; correct what is presently correctable
 > must disclose what is being consented to and how to will be performed, what the difference is between what already exists and the new addition, what the intended outcome is, what would be considered outside of the intended outcome scope and may not be correctable
 
 Before consent, disclose the specific proposed intervention or capability, how it will be performed, its difference from what already exists, the intended outcome, and what consequences would fall outside its intended outcome scope and may not be correctable. Describe the existing and proposed technological states/capabilities without implying the ability to fully measure the person's mind. Scope and disclosure must be available for future audit under CS02. The handling of unknown or unanticipated outcomes and uncertain correction limits remains for author review. No implementation or medical validation is established.
+
+### CS03 — Disclosure of known outcomes and uncertainty (author-approved)
+
+> it is not possible to anticipate all outcomes, but all known outcomes are disclosed/available for audit
+
+The disclosure must explicitly state that not all outcomes can be anticipated. Disclose all known outcomes and preserve them for future audit. This is an acknowledgement of uncertainty, not an expansion of authorized scope or a substitute for documenting known unintended outcomes and correction limits. The response to an unanticipated outcome when it arises remains for author review.
