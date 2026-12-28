@@ -151,3 +151,9 @@ Do not impose automatic primary-view prominence solely because a record is class
 > example: you dont need to see i fucked up if it is inactive state. but if you ask about it, i should be able to present what happened, evidence, and what changed etc, what was corrected, how we moved forward.
 
 An inactive historical error need not remain on the primary view solely because it occurred. On authorized request, reconstruct its actual history: what happened, supporting evidence, what changed, correction performed, and how the process moved forward. Preserve the original event and distinguish resolved, inactive, and presently active conditions; do not imply that inactive means erased or verified corrected if evidence does not establish correction. Keep CS04 disclosure offers and urgency separate from persistent presentation. This example clarifies the approved primary-view rule, not a new retention policy or proof that every historical fact is observable.
+
+### CS12 — Recurring-error awareness (author refinement)
+
+> if its a common recurring error, we may need a note of common recurring errors to be on the lookout for
+
+An inactive individual error may contribute to a current, relevant recurring-error note. Where recurrence warrants attention, retain a refined, actionable note of the pattern to watch for, with underlying incident evidence and correction history filed and retrievable. The recurring pattern and individual incident states are distinct; do not force every antecedent error into the primary view. Detection thresholds, evidence requirements, review/retirement criteria and noise controls remain to be specified and evaluated; the author has not prescribed a numerical threshold or indefinite alert.
