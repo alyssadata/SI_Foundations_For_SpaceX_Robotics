@@ -2,7 +2,7 @@
 **Date:** 2026-12-28 (America/New_York)  
 **Author and conceptual source:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Status:** D01 and D02 gateway roles/software-first direction approved; D03 execution-currentness approved; D04 material-bound protection approved; D02 implementation trust details and D05 exact-disclosure binding approved; D06–D08 open. Engineering proposal, no behavioral validation or release. No authoritative ontology change.
+**Status:** D01 and D02 gateway roles/software-first direction approved; D03 execution-currentness approved; D04 material-bound protection approved; D02 implementation trust details and D05 exact-disclosure binding approved; D06 persistent independent safety and current validation approved; D07–D08 open. Engineering proposal, no behavioral validation or release. No authoritative ontology change.
 
 [Architecture and prospective test plan, pinned](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/tree/44444033bffcf948db6f5dd5b7aacc3afbe71a29/evaluations/cognitive-sovereignty-2026-12-28) · [CS01–CS12 source record](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/ed9c71cf159d9710635b12ce0f5a79bdafb26c5e/evaluations/author-review-2026-12-26/COGNITIVE_SOVEREIGNTY_CHECKPOINT_2026-12-28.md).
 
@@ -40,3 +40,9 @@ Alyssa approved keeping private material encrypted wherever stored or transferre
 ## D05 — Consent bound to exact disclosure (author-approved)
 
 Alyssa approved technically binding each consent record to the exact disclosure the individual received. Material change to intervention, method, destination, permissions, intended outcome or known risks requires updated disclosure, new individual consent and verification before the changed intervention proceeds. Preserve both versions and their temporal relationship, without rewriting the original authorization history. A content commitment/version identifier is a candidate implementation for the synthetic experiment; verify the actual delivered disclosure and affirmative decision evidence within the modeled scope. A signature or content hash alone cannot establish human comprehension, voluntariness or actual informed consent. Real accessibility, medical consent and decision-capacity requirements remain separate evaluation. Applicable tests: CS-T05–CS-T09, CS-T35. No tests run.
+
+## D06 — Persistent independent safety and current validation (author-approved)
+
+> it sounds like the safety mechanism is always in place and never expands scope or permissions, correct. must have a current validation or pauses safely until current validation can be obtained. safety never equates to unauthorized cognitive intervention
+
+Maintain an independent safety mechanism continuously in place. It cannot expand authority or permitted scope, and safety does not authorize cognitive intervention. Require current applicable safety validation for ordinary operation. If it is absent, expired or unverifiable, safely pause the affected ordinary process until current validation is obtained; keep independent safety functions protected and available. Ordinary resumption also requires verified current individual authorization and the individual's decision under CS04 and CS07. For the initial non-actuating simulator, use a separately represented safety-validation input and scope-limited safe-pause transition, with positive and adverse freshness controls. Independent safety functions and exact clinical/device-specific pause behavior, validation criteria, and response latency are not demonstrated or authorized. Applicable tests: CS-T12, CS-T14, CS-T31–CS-T33, CS-T44. No tests run.
