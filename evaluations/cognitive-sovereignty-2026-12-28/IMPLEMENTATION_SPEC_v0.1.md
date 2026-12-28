@@ -2,7 +2,7 @@
 **Date:** 2026-12-28 (America/New_York)  
 **Author and conceptual source:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Status:** Implementation candidate, recorded before behavioral execution. Small C11/C++17 reference gateway approved as the direction; I01 bounded trust boundary author-approved; I02–I06 concrete mechanism choices remain under review. No implementation or behavioral results in this record; no release, authoritative ontology change, human subjects, real neural data, hardware or clinical validation.
+**Status:** Implementation candidate, recorded before behavioral execution. Small C11/C++17 reference gateway approved as the direction; I01 bounded trust boundary and I02 signed exact-scope authorization mechanism author-approved; remaining concrete mechanism choices under review. No implementation or behavioral results in this record; no release, authoritative ontology change, human subjects, real neural data, hardware or clinical validation.
 
 ## 1. Purpose and scope
 
@@ -31,7 +31,7 @@ The individual alone can grant/amend/withdraw; grant issuance convenience, serve
 | Protected evidence | Keep historical authorizations, exact outcomes, failure, corrections, privacy state, offers and summaries; no raw payload in ordinary audit. |
 | Presentation | Only relevant, refined, active content in primary view; archival retrieval on authorized request; urgent notice and disclosure offer independent. |
 
-### I02 — Records, capability and material binding
+### I02 — Records, capability and material binding (signed authorization mechanism author-approved)
 
 Version and domain-separate authenticated records. Each signed type has a distinct role and purpose; bytes must have a single agreed canonical representation (fixed order, length-delimited UTF-8/byte fields and fixed-width unsigned big-endian integers; reject unknown version/type, illegal capability, malformed length, duplicate IDs and overflow). No signatures over ad hoc concatenations. The candidate crypto suite is Ed25519 for role-bound signed records; SHA-256 for canonical record commitments; AES-256-GCM for private-object envelopes with authenticated context and distinct nonce per key/encryption. Use maintained crypto libraries (candidate OpenSSL libcrypto in native build; Python reference verifier). Do not construct cryptographic primitives. Test keys and test-only encryption fixtures cannot be used in production. Exact wire schema and test bytes will be captured with code versions before execution.
 
@@ -45,6 +45,8 @@ Records must carry:
 - protected incident/offer/correction and archive record: reason, actual vs attempted vs unknown, links to evidence, unresolved effects, correction authorization/result, subsequent decision, disclosure offer/deferral/delivery, urgency, verified privacy status at each known location, relevant active summary and its record links.
 
 One authorization is not permission for other capabilities. Read, write, abstract stimulate and modify are distinct operations; remediation requires the exact relevant consent. Onward share/unrestricted plaintext export are not supported prototype capabilities. An individually authorized own-material view also verifies the identity and material; not an external grant. Different objects, changed recipient, changed method or differing purpose require applicable specific consent. No prototype record asserts complete observation of human cognition.
+
+**Author approval — 2026-12-28:** Alyssa approved ("yes") the individual-controlled digitally signed permission record bound to exact material, action, destination, disclosure and current authorization status. The individual's credential cannot be used by the requester to issue or expand permissions. The gateway verifies the record before access. A signature authenticates the record, not informed or voluntary consent. Engineering wire representation, candidate library/algorithm/version and key custody beyond test fixtures are not independently validated by this approval.
 
 ### I03 — Currentness and deterministic execution
 
@@ -79,4 +81,4 @@ Required test metrics: actual ordinary operations and controlled data deliveries
 
 [NIST reference monitor](https://csrc.nist.gov/glossary/term/reference_monitor) (mediation and verifiability design); [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html) (evidence appraisal distinct from authorization); [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032) (Ed25519); [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116) (authenticated encryption and nonce management). These are technical choices/references, not SI Foundations authority or a claim of standards compliance.
 
-**Author review stop:** I01 approved. Next I02: individual-controlled signed permission record and exact disclosure/material/capability/destination binding; external requester cannot issue or amend an individual grant. I03–I06 concrete mechanisms remain under review. All CS01–CS12 and D01–D08 remain as approved. Scope approval has been obtained for a small software-first C/C++ reference implementation. Proposed fixture roles, credentials, logical timing, crypto and oracle still need review before coding/behavioral execution. No change to authoritative ontology or prior robotics findings.
+**Author review stop:** I01 and I02 approved (bounded trust and signed exact-scope authorization). Next I03: execution-time currentness and one-use permit, deterministic ordering of withdrawal and actual effect. I04–I06 concrete mechanisms remain under review. All CS01–CS12 and D01–D08 remain as approved. Scope approval has been obtained for a small software-first C/C++ reference implementation. Proposed fixture roles, credentials, logical timing, crypto and oracle still need review before coding/behavioral execution. No change to authoritative ontology or prior robotics findings.
