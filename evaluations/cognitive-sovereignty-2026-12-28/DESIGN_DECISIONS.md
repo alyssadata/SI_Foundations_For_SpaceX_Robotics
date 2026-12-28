@@ -2,7 +2,7 @@
 **Date:** 2026-12-28 (America/New_York)  
 **Author and conceptual source:** Alyssa Solen  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Status:** D01 and D02 gateway roles/software-first direction approved; D03 execution-currentness approved; D04 material-bound protection approved; D02 implementation trust details and D05–D08 open. Engineering proposal, no behavioral validation or release. No authoritative ontology change.
+**Status:** D01 and D02 gateway roles/software-first direction approved; D03 execution-currentness approved; D04 material-bound protection approved; D02 implementation trust details and D05 exact-disclosure binding approved; D06–D08 open. Engineering proposal, no behavioral validation or release. No authoritative ontology change.
 
 [Architecture and prospective test plan, pinned](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/tree/44444033bffcf948db6f5dd5b7aacc3afbe71a29/evaluations/cognitive-sovereignty-2026-12-28) · [CS01–CS12 source record](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/ed9c71cf159d9710635b12ce0f5a79bdafb26c5e/evaluations/author-review-2026-12-26/COGNITIVE_SOVEREIGNTY_CHECKPOINT_2026-12-28.md).
 
@@ -36,3 +36,7 @@ Alyssa approved the explicit race scenario: individual consents, gateway verifie
 ## D04 — Material-bound encrypted protection (author-approved)
 
 Alyssa approved keeping private material encrypted wherever stored or transferred. Readability is conditional on verified current individual consent, exact material and exact destination, and access within the verified controlled environment. Withdrawal prevents subsequent authorized access while historical authorization/audit evidence remains preserved. The protection binds material access to the consent and enforcement boundary; it is not merely a private label or destination policy. For the initial synthetic experiment, evaluate an encrypted envelope with controlled key release/access mediation; no unrestricted external plaintext export. Exact cryptographic protocol, key custody/recovery, approved output boundaries, retention/deletion and treatment of unverifiable external locations remain engineering details subject to review. No claim that previously uncontrolled plaintext can be recalled or that encryption alone establishes zero onward sharing. Applicable tests: CS-T15–CS-T24, CS-T36, CS-T43. No tests run.
+
+## D05 — Consent bound to exact disclosure (author-approved)
+
+Alyssa approved technically binding each consent record to the exact disclosure the individual received. Material change to intervention, method, destination, permissions, intended outcome or known risks requires updated disclosure, new individual consent and verification before the changed intervention proceeds. Preserve both versions and their temporal relationship, without rewriting the original authorization history. A content commitment/version identifier is a candidate implementation for the synthetic experiment; verify the actual delivered disclosure and affirmative decision evidence within the modeled scope. A signature or content hash alone cannot establish human comprehension, voluntariness or actual informed consent. Real accessibility, medical consent and decision-capacity requirements remain separate evaluation. Applicable tests: CS-T05–CS-T09, CS-T35. No tests run.
