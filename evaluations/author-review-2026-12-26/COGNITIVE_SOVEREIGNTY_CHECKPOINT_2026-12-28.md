@@ -69,3 +69,9 @@ Before delivering the substantive disclosure, ask the affected individual whethe
 > immediate safety risk means must pause for safety and must tell individual time is of the essence
 
 If an immediate safety risk is identified, the affected technological process must safely pause and the affected individual must be told that time is of the essence. Respect individual authority over receipt of substantive disclosure, while explicitly communicating the urgency. Safe pause must preserve independent applicable safety functions; its device-specific implementation and safe resumption criteria require separate evaluation. Preserve the incident, urgent notice, pause and subsequent decisions for audit. This does not establish medical-device operating instructions or validation. Handling non-immediate deviations and exact resumption requirements remains open.
+
+### CS04 — Verified safe resumption and sovereign next action (author-approved)
+
+> affected processes must be verified no imminent danger to resume, and resume safely and individual remains cognitively sovereign to determine next course of action, whether they need additional assistance  or are satifisfied
+
+Affected processes must be verified to present no imminent danger from resumption, and must resume safely. The individual retains cognitive sovereignty to determine the next course of action, including whether further assistance is needed or they are satisfied. Existing CS01–CS03 authority, disclosure, scope, verification and audit requirements remain applicable; safety verification does not grant additional permission or imply consent or complete remediation. Record safety evidence, resumption or continued pause, and the individual's decision as appropriate without unnecessary disclosure of private cognitive content. The implementation and evidence of independent verification remain open; no medical device safety or human-subject validation is asserted.
