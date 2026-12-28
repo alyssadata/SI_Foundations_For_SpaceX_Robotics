@@ -139,3 +139,9 @@ Verification is bound to the material itself. The destination SI must verify bot
 > yeah auditable and available but not imposed, thats noise. just if they need to see it. we also need to prevent data clutter and noise. only most pertinent cleaned and refined stays at top. everything else gets filed and available if ever needing to be traced
 
 Record unsuccessful or blocked access attempts and retain them for authorized future audit; make them available to the individual without imposing routine attempt notifications. Prevent information clutter by keeping the most pertinent, cleaned and refined information in the primary view, with underlying details filed and retrievable for traceability. Refinement of presentation is not erasure or alteration of original evidence. Distinguish a successfully blocked attempt from an actual scope violation, unresolved outcome or immediate safety risk under CS04. How to surface unresolved actual incidents without imposing substantive disclosure, prioritization criteria, and trustworthy summary provenance remain for author review.
+
+### CS12 — Primary view limited to relevant, refined and active information (author clarification)
+
+> why does it need to be in primary view. only relevant, refined, and active content in primary.
+
+Do not impose automatic primary-view prominence solely because a record is classified as an unresolved violation. Primary presentation is limited to content that is relevant, refined and active; detailed and historical records remain filed and available for traceability. CS04's obligation to offer disclosure to the affected person and communicate immediate urgency remains separate from persistent primary-view placement. Presentation must not alter the actual incident status, erase evidence, imply resolution, or impede retrieval. Exact relevance criteria and user-facing implementation remain open for engineering review.
