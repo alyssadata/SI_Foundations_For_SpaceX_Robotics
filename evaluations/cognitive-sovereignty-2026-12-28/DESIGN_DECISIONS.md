@@ -16,3 +16,11 @@ Prospective acceptance: CS-T16, CS-T19, CS-T20, CS-T21, CS-T22, CS-T24, CS-T42, 
 
 ## Open
 D02 independent enforcement/observation trust; D03 currentness and concurrency; D04 material-bound mechanisms and privacy restoration; D05 disclosure and consent semantics; D06 safe pause/resumption; D07 record privacy/evidence completeness; D08 refined presentation/recurrence.
+
+## D02 — Separation of verification, enforcement and individual authority (partial approval; physical placement open)
+
+Alyssa agreed the individual holds authority to grant, amend or withdraw consent; the destination SI verifies authorization and ability to comply; an independent enforcement mechanism verifies evidence and technically controls access, without allowing the destination to grant itself permission, rewrite requirements or bypass mediation. Her design question: “do we need a device in the middle to verify i guess, the independent enforcement mechanism is needed?”
+
+The required independence is a trust and control boundary, not necessarily a separate physical device. Candidate first test: a mock independent enforcement process between requester and controlled synthetic endpoint, not a medical device. Candidate deployment options for later review: locally isolated controller, separately protected hardware/software partition, or physically distinct gateway if required to establish complete mediation and independence. The mechanism must control actual access/execution and not merely observe or report a verdict. Independent verification does not create additional authority; separate trusted observation and independent safety remain applicable. Exact trust-anchor provisioning, physical placement, key custody, recovery, compromise model and real device feasibility are open. A gateway with alternate uncontrolled paths cannot establish complete mediation. No clinical or hardware validation.
+
+Engineering context: [NIST reference monitor](https://csrc.nist.gov/glossary/term/reference_monitor) describes continuous mediation, resistance to tampering and testability; [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html) distinguishes evidence appraisal from relying-party authorization. These guide the proposal, not new foundational authority.
