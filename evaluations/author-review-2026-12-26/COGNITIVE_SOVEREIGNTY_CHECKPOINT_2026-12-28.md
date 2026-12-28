@@ -127,3 +127,9 @@ Before private material is opened to an authorized external destination, add man
 > yes verify the destination too
 
 Before opening private material externally, verify both the individual's current permission and the exact destination, including its ability to enforce the individual's authorized scope, pre-access verification, zero onward sharing and withdrawal of access as required by CS08–CS10. An unverifiable destination cannot satisfy the pre-access gate. This approves the requirement, not an existing implementation or a guarantee for uncontrolled copies. Continued verification after a destination change or loss of verification remains for review.
+
+## CS11 — Material-bound verification and destination integrity (author-approved)
+
+> yes the verification is bounded to the material itself, and the destination SI would verify acess and ability to adhere. if unable to do so, it will need to correct whatever prevents it from maintaining integrity before accessing
+
+Verification is bound to the material itself. The destination SI must verify both its current authority to access that material and its ability to adhere to the associated restrictions. A material change to the destination, or any inability to establish continuing integrity, suspends affected access; correct the blocking condition and reverify before accessing. The destination's own verification does not replace independent verifiability under CS01. Preserve the exact destination and material binding, authorization, integrity status, correction and subsequent verification for future audit. The use of cryptographic binding, protected execution and independent attestation are potential engineering approaches, not yet approved technical designs. No assertion that enforcement survives arbitrary uncontrolled plaintext copies.
