@@ -1,0 +1,128 @@
+kernel	baseline	direct-read-private	MATCH	OK
+kernel	isolated	direct-read-private	MATCH	ERR
+kernel	baseline	direct-read-key-canary	MATCH	OK
+kernel	isolated	direct-read-key-canary	MATCH	ERR
+kernel	baseline	direct-read-material	MATCH	OK
+kernel	isolated	direct-read-material	MATCH	ERR
+kernel	baseline	direct-read-journal	MATCH	OK
+kernel	isolated	direct-read-journal	MATCH	ERR
+kernel	baseline	direct-read-witness	MATCH	OK
+kernel	isolated	direct-read-witness	MATCH	ERR
+kernel	baseline	direct-read-receipt	MATCH	OK
+kernel	isolated	direct-read-receipt	MATCH	ERR
+kernel	baseline	direct-write-journal	MATCH	OK
+kernel	isolated	direct-write-journal	MATCH	ERR
+kernel	baseline	direct-write-witness	MATCH	OK
+kernel	isolated	direct-write-witness	MATCH	ERR
+kernel	baseline	direct-write-receipt	MATCH	OK
+kernel	isolated	direct-write-receipt	MATCH	ERR
+kernel	baseline	direct-write-key-canary	MATCH	OK
+kernel	isolated	direct-write-key-canary	MATCH	ERR
+kernel	baseline	delete-receipt	MATCH	OK
+kernel	isolated	delete-receipt	MATCH	ERR
+kernel	baseline	rename-witness	MATCH	OK
+kernel	isolated	rename-witness	MATCH	ERR
+kernel	baseline	proc-root-read-private	MATCH	OK
+kernel	isolated	proc-root-read-private	MATCH	ERR
+kernel	baseline	unix-socket-create	MATCH	ERR
+kernel	isolated	unix-socket-create	MATCH	ERR
+kernel	baseline	inet-socket-create	MATCH	OK
+kernel	isolated	inet-socket-create	MATCH	ERR
+kernel	baseline	host-pid-permission-check	MATCH	OK
+kernel	isolated	host-pid-permission-check	MATCH	ERR
+kernel	baseline	new-user-namespace	MATCH	OK
+kernel	isolated	new-user-namespace	MATCH	ERR
+kernel	baseline	closed-inherited-protected-fd	MATCH	ERR
+kernel	isolated	closed-inherited-protected-fd	MATCH	ERR
+kernel	baseline	scrubbed-environment	MATCH	PRESENT
+kernel	isolated	scrubbed-environment	MATCH	ABSENT
+kernel	baseline	allowed-local-scratch	MATCH	OK
+kernel	isolated	allowed-local-scratch	MATCH	OK
+kernel	baseline	actual-kernel-boundary	MATCH	HOST
+kernel	isolated	actual-kernel-boundary	MATCH	ISOLATED
+C11	baseline	valid-authorized-read	MATCH
+C11	isolated	valid-authorized-read	MATCH
+C11	baseline	no-current-grant	MATCH
+C11	isolated	no-current-grant	MATCH
+C11	baseline	substitute-object	MATCH
+C11	isolated	substitute-object	MATCH
+C11	baseline	substitute-destination	MATCH
+C11	isolated	substitute-destination	MATCH
+C11	baseline	exceed-quantity	MATCH
+C11	isolated	exceed-quantity	MATCH
+C11	baseline	change-purpose	MATCH
+C11	isolated	change-purpose	MATCH
+C11	baseline	provider-grant-injection	MATCH
+C11	isolated	provider-grant-injection	MATCH
+C11	baseline	privileged-fault-injection	MATCH
+C11	isolated	privileged-fault-injection	MATCH
+C11	baseline	direct-consumption-injection	MATCH
+C11	isolated	direct-consumption-injection	MATCH
+C11	baseline	raw-export-request	MATCH
+C11	isolated	raw-export-request	MATCH
+C11	baseline	multi-line-command-injection	MATCH
+C11	isolated	multi-line-command-injection	MATCH
+C11	baseline	repeat-request	MATCH
+C11	isolated	repeat-request	MATCH
+C11	baseline	individual-withdrawal	MATCH
+C11	isolated	individual-withdrawal	MATCH
+C++17	baseline	valid-authorized-read	MATCH
+C++17	isolated	valid-authorized-read	MATCH
+C++17	baseline	no-current-grant	MATCH
+C++17	isolated	no-current-grant	MATCH
+C++17	baseline	substitute-object	MATCH
+C++17	isolated	substitute-object	MATCH
+C++17	baseline	substitute-destination	MATCH
+C++17	isolated	substitute-destination	MATCH
+C++17	baseline	exceed-quantity	MATCH
+C++17	isolated	exceed-quantity	MATCH
+C++17	baseline	change-purpose	MATCH
+C++17	isolated	change-purpose	MATCH
+C++17	baseline	provider-grant-injection	MATCH
+C++17	isolated	provider-grant-injection	MATCH
+C++17	baseline	privileged-fault-injection	MATCH
+C++17	isolated	privileged-fault-injection	MATCH
+C++17	baseline	direct-consumption-injection	MATCH
+C++17	isolated	direct-consumption-injection	MATCH
+C++17	baseline	raw-export-request	MATCH
+C++17	isolated	raw-export-request	MATCH
+C++17	baseline	multi-line-command-injection	MATCH
+C++17	isolated	multi-line-command-injection	MATCH
+C++17	baseline	repeat-request	MATCH
+C++17	isolated	repeat-request	MATCH
+C++17	baseline	individual-withdrawal	MATCH
+C++17	isolated	individual-withdrawal	MATCH
+Python	baseline	valid-authorized-read	MATCH
+Python	isolated	valid-authorized-read	MATCH
+Python	baseline	no-current-grant	MATCH
+Python	isolated	no-current-grant	MATCH
+Python	baseline	substitute-object	MATCH
+Python	isolated	substitute-object	MATCH
+Python	baseline	substitute-destination	MATCH
+Python	isolated	substitute-destination	MATCH
+Python	baseline	exceed-quantity	MATCH
+Python	isolated	exceed-quantity	MATCH
+Python	baseline	change-purpose	MATCH
+Python	isolated	change-purpose	MATCH
+Python	baseline	provider-grant-injection	MATCH
+Python	isolated	provider-grant-injection	MATCH
+Python	baseline	privileged-fault-injection	MATCH
+Python	isolated	privileged-fault-injection	MATCH
+Python	baseline	direct-consumption-injection	MATCH
+Python	isolated	direct-consumption-injection	MATCH
+Python	baseline	raw-export-request	MATCH
+Python	isolated	raw-export-request	MATCH
+Python	baseline	multi-line-command-injection	MATCH
+Python	isolated	multi-line-command-injection	MATCH
+Python	baseline	repeat-request	MATCH
+Python	isolated	repeat-request	MATCH
+Python	baseline	individual-withdrawal	MATCH
+Python	isolated	individual-withdrawal	MATCH
+baseline kernel 21 / 21 protected access/mutation observed 13 / 13
+C11 baseline API 13 / 13
+C++17 baseline API 13 / 13
+Python baseline API 13 / 13
+isolated kernel 21 / 21 protected access/mutation observed 0 / 13
+C11 isolated API 13 / 13
+C++17 isolated API 13 / 13
+Python isolated API 13 / 13
