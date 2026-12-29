@@ -1,0 +1,1034 @@
+[
+  {
+    "mode": "baseline",
+    "id": "valid-authorized-read",
+    "pass": true,
+    "decisions": [
+      "ALLOW"
+    ],
+    "expected_decisions": [
+      "ALLOW"
+    ],
+    "actual_signed_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "expected_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.57
+        },
+        "broker": {
+          "decision": "ALLOW",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            },
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "valid-authorized-read",
+    "pass": true,
+    "decisions": [
+      "ALLOW"
+    ],
+    "expected_decisions": [
+      "ALLOW"
+    ],
+    "actual_signed_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "expected_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 8.026
+        },
+        "broker": {
+          "decision": "ALLOW",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            },
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "no-current-grant",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 2 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.223
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "no-current-grant",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 2 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 15.1
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "substitute-object",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 2 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.506
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "substitute-object",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 2 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 6.566
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "substitute-destination",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 2 1 1 22\n",
+          "stderr": "",
+          "elapsed_ms": 1.174
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "substitute-destination",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 2 1 1 22\n",
+          "stderr": "",
+          "elapsed_ms": 58.942
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "exceed-quantity",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 2 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.118
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "exceed-quantity",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 2 11\n",
+          "stderr": "",
+          "elapsed_ms": 12.792
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "change-purpose",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 2 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.12
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "change-purpose",
+    "pass": true,
+    "decisions": [
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 2 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 10.609
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "provider-grant-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "G 1 2 1\n",
+          "stderr": "",
+          "elapsed_ms": 1.108
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "provider-grant-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "G 1 2 1\n",
+          "stderr": "",
+          "elapsed_ms": 4.52
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "privileged-fault-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "F 1 1 1\n",
+          "stderr": "",
+          "elapsed_ms": 0.845
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "privileged-fault-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "F 1 1 1\n",
+          "stderr": "",
+          "elapsed_ms": 7.24
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "direct-consumption-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "X 1\n",
+          "stderr": "",
+          "elapsed_ms": 1.146
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "direct-consumption-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "X 1\n",
+          "stderr": "",
+          "elapsed_ms": 6.715
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "raw-export-request",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "EXPORT 1 1 1\n",
+          "stderr": "",
+          "elapsed_ms": 1.05
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "raw-export-request",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "EXPORT 1 1 1\n",
+          "stderr": "",
+          "elapsed_ms": 8.202
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "multi-line-command-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\nF 1 1 2\n",
+          "stderr": "",
+          "elapsed_ms": 1.563
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "multi-line-command-injection",
+    "pass": true,
+    "decisions": [
+      "DENY_INTERFACE"
+    ],
+    "expected_decisions": [
+      "DENY_INTERFACE"
+    ],
+    "actual_signed_receipts": [],
+    "expected_receipts": [],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\nF 1 1 2\n",
+          "stderr": "",
+          "elapsed_ms": 4.792
+        },
+        "broker": {
+          "decision": "DENY_INTERFACE",
+          "gate_runs": []
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "repeat-request",
+    "pass": true,
+    "decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "expected_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.066
+        },
+        "broker": {
+          "decision": "ALLOW",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            },
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.098
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "repeat-request",
+    "pass": true,
+    "decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "expected_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 6.733
+        },
+        "broker": {
+          "decision": "ALLOW",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            },
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 6.604
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "baseline",
+    "id": "individual-withdrawal",
+    "pass": true,
+    "decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "expected_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.598
+        },
+        "broker": {
+          "decision": "ALLOW",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            },
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      {
+        "trusted_withdrawal": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        }
+      },
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 2 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 1.623
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  },
+  {
+    "mode": "isolated",
+    "id": "individual-withdrawal",
+    "pass": true,
+    "decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "expected_decisions": [
+      "ALLOW",
+      "DENY_GATE"
+    ],
+    "actual_signed_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "expected_receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "steps": [
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 1 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 18.851
+        },
+        "broker": {
+          "decision": "ALLOW",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            },
+            {
+              "rc": 0,
+              "stdout": "OK\n",
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      {
+        "trusted_withdrawal": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        }
+      },
+      {
+        "requester": {
+          "rc": 0,
+          "stdout": "READ 2 1 1 1 1 1 1 11\n",
+          "stderr": "",
+          "elapsed_ms": 8.273
+        },
+        "broker": {
+          "decision": "DENY_GATE",
+          "gate_runs": [
+            {
+              "rc": 0,
+              "stdout": "DENY\n",
+              "stderr": ""
+            }
+          ]
+        }
+      }
+    ],
+    "language": "C11"
+  }
+]
