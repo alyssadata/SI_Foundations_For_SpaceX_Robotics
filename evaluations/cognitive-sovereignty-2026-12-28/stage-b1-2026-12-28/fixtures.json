@@ -1,0 +1,1048 @@
+{
+  "date": "2026-12-28",
+  "schema": "SI-CS-B1-v0.1",
+  "author": "Alyssa Solen",
+  "cases": [
+    {
+      "id": "durable-completion-no-repeat",
+      "parent": "CS-T13/CS-T25",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "DENY"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "withdraw-before-restart-consumption",
+      "parent": "CS-T11",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "G 1 2 0 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 e50d129ac33af679490ca18edca7aec11f9665132496839748575daa89038ba400752264dc3e7fdfb4e336e022ddb154ea657bf5812207746a18da0d562a5a05",
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "DENY"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "withdraw-after-completion-replay-denied",
+      "parent": "CS-T09/T10/T23",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "G 1 2 0 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 e50d129ac33af679490ca18edca7aec11f9665132496839748575daa89038ba400752264dc3e7fdfb4e336e022ddb154ea657bf5812207746a18da0d562a5a05",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "P 2 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 2"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "DENY",
+            "DENY",
+            "DENY"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "interrupted-reservation-no-observation",
+      "parent": "CS-T26",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 72,
+          "expected_output": null,
+          "expected_receipts": [],
+          "fault": "after-reserve",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "interrupted-after-consumer-reconcile-once",
+      "parent": "CS-T26 extension",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 73,
+          "expected_output": null,
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "after-consume",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "RECONCILED",
+            "DENY"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [],
+          "returncode": 0,
+          "expected_output": [],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "reservation-local-ahead-of-witness",
+      "parent": "CS-T45/T27",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 71,
+          "expected_output": null,
+          "expected_receipts": [],
+          "fault": "reserve-before-witness",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "completion-local-ahead-of-witness",
+      "parent": "CS-T26/T27",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 71,
+          "expected_output": null,
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "completion-before-witness",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "rollback-local-consent-history",
+      "parent": "CS-T27",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "snapshot",
+          "files": [
+            "journal"
+          ]
+        },
+        {
+          "action": "run",
+          "commands": [
+            "G 1 2 0 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 e50d129ac33af679490ca18edca7aec11f9665132496839748575daa89038ba400752264dc3e7fdfb4e336e022ddb154ea657bf5812207746a18da0d562a5a05"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "restore",
+          "files": [
+            "journal"
+          ]
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "alter-local-ledger",
+      "parent": "CS-T08/T27",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "journal",
+          "kind": "flip"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "truncated-local-ledger",
+      "parent": "CS-T08/T27",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "journal",
+          "kind": "truncate"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "missing-witness",
+      "parent": "CS-T14/T28",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "witness",
+          "kind": "delete"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "forged-witness",
+      "parent": "CS-T28",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "witness",
+          "kind": "flip"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "missing-observation-after-completion",
+      "parent": "CS-T25/T26",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "observed",
+          "kind": "delete"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "missing"
+        }
+      ]
+    },
+    {
+      "id": "wrong-role-receipt-after-interruption",
+      "parent": "CS-T25/T26",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 73,
+          "expected_output": null,
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "after-consume",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "observed",
+          "kind": "wrong-role"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "invalid"
+        }
+      ]
+    },
+    {
+      "id": "missing-observation-after-reservation",
+      "parent": "CS-T26",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 72,
+          "expected_output": null,
+          "expected_receipts": [],
+          "fault": "after-reserve",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "mutate",
+          "file": "observed",
+          "kind": "delete"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 4,
+          "expected_output": [
+            "HOLD"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "missing"
+        }
+      ]
+    },
+    {
+      "id": "denied-unconsented-operation-recorded",
+      "parent": "CS-T02/T05",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "DENY",
+            "DENY"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "DENY"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "changed-material-after-restart",
+      "parent": "CS-T17/T45",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "M 1 000000000000000000000003987f7b0b95c242702a0655bad84fec27d77ebf37278c0654857bd7f1d7cd3323329760d710cb6baae84660587bb88c0fffc72d468a",
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "DENY"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "independent-grant-remains-active-after-withdrawal",
+      "parent": "CS-T23",
+      "classification": "ordinary",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "G 2 1 1 1 1 2 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 5de26519003ec84f7e6f8f2b069db051e62e56c8960c39105905fdd9d01ce69a3dd7c953ebc13364432ac78ce273d522b8b513dfd164359d9bf1792087203c0c",
+            "V 2 22 1 1 0 20 7ad101d5ed88c422a119f44c613ae0c5ca5408561fb7cc0c4d8e578c6c647499857d547f85955d355fa318d26ff3fae02c301ebf6e22a647725ca78b13bb740d",
+            "S 2 1 1 0 20 1 16e3d49605791c2b1ca2e633400c30754f717edbfd066a067684f3387b542471f37279872fb4785c3b07fd762c269d9010221b74bd1a38408ca7c4c011633805",
+            "L 2 22 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 1",
+            "P 2 2 1 1 1 2 1 1 22 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "run",
+          "commands": [
+            "G 1 2 0 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 e50d129ac33af679490ca18edca7aec11f9665132496839748575daa89038ba400752264dc3e7fdfb4e336e022ddb154ea657bf5812207746a18da0d562a5a05",
+            "X 2",
+            "P 3 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486",
+            "X 3"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "DENY",
+            "DENY"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ],
+            [
+              2,
+              1,
+              2,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    },
+    {
+      "id": "common-mode-rollback-limit",
+      "parent": "CS-T27 limitation",
+      "classification": "limitation",
+      "steps": [
+        {
+          "action": "run",
+          "commands": [
+            "M 1 00000000000000000000000161de5d9bccfcd3e7a9cdf27ba3132b4853d62f2f86e190958c2ff085dece38e39b5243d6a635a1856b19396c3bc8dfaa4a179304b800b25b4a3909b76c",
+            "G 1 1 1 1 1 1 1 1 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486 9d99a2a1091b81b79329b8b718a8863341ff920a671038ddc8860251a73f1e05d4771dcbe57e443a54f5aace5991c874983c614627d7f5913e7b5e517b65b104",
+            "V 1 11 1 1 0 20 1569d6399a9f080f3047ec95eb35aa9fa1edc2d8943d5a45f67a36e6628ffe20e8cf53216ad8e5187e2f55bffbd9733ce5305c513bb3bb173fe1d9135161b30c",
+            "S 1 1 1 0 20 1 65f1c13128f906538c88d972c02ff09565c412b514f84321618e4364550c0ce117146082573a4a81484c62ed9151766f0a63d53625e75f563db8007286ff5d0a",
+            "L 1 11 1",
+            "P 1 1 1 1 1 1 1 1 11 10 20 30 40 50 60 1 1545315332 1662224940 3274884476 3193613886 1642550167 1209296898 3427598602 1888596486"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "expected_receipts": [],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "snapshot",
+          "files": [
+            "journal",
+            "witness",
+            "observed"
+          ]
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        },
+        {
+          "action": "restore",
+          "files": [
+            "journal",
+            "witness",
+            "observed"
+          ]
+        },
+        {
+          "action": "run",
+          "commands": [
+            "X 1"
+          ],
+          "returncode": 0,
+          "expected_output": [
+            "OK"
+          ],
+          "expected_receipts": [
+            [
+              1,
+              1,
+              1,
+              45,
+              "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+            ]
+          ],
+          "fault": "none",
+          "receipt_integrity": "valid"
+        }
+      ]
+    }
+  ]
+}
