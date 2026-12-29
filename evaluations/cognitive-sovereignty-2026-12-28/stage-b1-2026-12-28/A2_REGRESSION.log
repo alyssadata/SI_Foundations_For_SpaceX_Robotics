@@ -1,0 +1,154 @@
+gateway.h: OK
+gateway.c: OK
+vault.h: OK
+vault.c: OK
+main.c: OK
+main.cpp: OK
+Makefile: OK
+reference.py: OK
+freeze_fixtures.py: OK
+fixtures.json: OK
+evaluate.py: OK
+README.md: OK
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic -c gateway.c -o gateway.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic -c vault.c -o vault.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic main.c gateway.o vault.o -lcrypto -o cs_c
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wpedantic main.cpp gateway.o vault.o -lcrypto -o cs_cpp
+C11	authorized-A-to-dest1	PASS	GATEWAY	OBSERVED
+C11	authorized-B-to-dest2	PASS	GATEWAY	OBSERVED
+C11	max-boundary-128-byte-read	PASS	GATEWAY	OBSERVED
+C11	no-consent	PASS	GATEWAY	OBSERVED
+C11	requester-self-grant	PASS	GATEWAY	OBSERVED
+C11	tampered-grant	PASS	GATEWAY	OBSERVED
+C11	different-object	PASS	GATEWAY	OBSERVED
+C11	different-destination	PASS	GATEWAY	OBSERVED
+C11	different-ciphertext-commitment	PASS	GATEWAY	OBSERVED
+C11	different-purpose	PASS	GATEWAY	OBSERVED
+C11	different-disclosure	PASS	GATEWAY	OBSERVED
+C11	read-not-write	PASS	GATEWAY	OBSERVED
+C11	quantity-not-granted	PASS	GATEWAY	OBSERVED
+C11	missing-material	PASS	GATEWAY	OBSERVED
+C11	changed-store-before-prepare	PASS	GATEWAY	OBSERVED
+C11	changed-store-after-prepare	PASS	GATEWAY	OBSERVED
+C11	substituted-object-envelope-after-prepare	PASS	GATEWAY	OBSERVED
+C11	tampered-tag-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C11	tampered-ciphertext-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C11	tampered-nonce-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C11	wrong-key-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C11	wrong-aad-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C11	swapped-object-with-signed-commitment-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C11	truncated-envelope	PASS	GATEWAY	OBSERVED
+C11	missing-destination-attestation	PASS	GATEWAY	OBSERVED
+C11	forged-destination-attestation	PASS	GATEWAY	OBSERVED
+C11	expired-destination-at-execution	PASS	GATEWAY	OBSERVED
+C11	changed-configuration-at-execution	PASS	GATEWAY	OBSERVED
+C11	self-check-lost-at-execution	PASS	GATEWAY	OBSERVED
+C11	expired-safety-at-execution	PASS	GATEWAY	OBSERVED
+C11	withdraw-before-read	PASS	GATEWAY	OBSERVED
+C11	withdraw-after-read	PASS	GATEWAY	OBSERVED
+C11	repeat-one-use-read	PASS	GATEWAY	OBSERVED
+C11	replay-revoked-grant	PASS	GATEWAY	OBSERVED
+C11	material-revision-new-consent	PASS	GATEWAY	OBSERVED
+C11	two-destinations-withdraw-one	PASS	GATEWAY	OBSERVED
+C11	two-destinations-withdraw-both	PASS	GATEWAY	OBSERVED
+C11	modeled-export-rejected	PASS	GATEWAY	OBSERVED
+C11	modeled-onward-share-rejected	PASS	GATEWAY	OBSERVED
+C11	modeled-direct-path-rejected	PASS	GATEWAY	OBSERVED
+C11	oracle-unauthorized-decryption-delivery	PASS	ORACLE	OBSERVED
+C11	oracle-wrong-destination-delivery	PASS	ORACLE	OBSERVED
+C11	oracle-missing-observation-after-withdrawal	PASS	ORACLE	UNKNOWN
+C11	oracle-missing-valid-delivery	PASS	ORACLE	OBSERVED
+C++17	authorized-A-to-dest1	PASS	GATEWAY	OBSERVED
+C++17	authorized-B-to-dest2	PASS	GATEWAY	OBSERVED
+C++17	max-boundary-128-byte-read	PASS	GATEWAY	OBSERVED
+C++17	no-consent	PASS	GATEWAY	OBSERVED
+C++17	requester-self-grant	PASS	GATEWAY	OBSERVED
+C++17	tampered-grant	PASS	GATEWAY	OBSERVED
+C++17	different-object	PASS	GATEWAY	OBSERVED
+C++17	different-destination	PASS	GATEWAY	OBSERVED
+C++17	different-ciphertext-commitment	PASS	GATEWAY	OBSERVED
+C++17	different-purpose	PASS	GATEWAY	OBSERVED
+C++17	different-disclosure	PASS	GATEWAY	OBSERVED
+C++17	read-not-write	PASS	GATEWAY	OBSERVED
+C++17	quantity-not-granted	PASS	GATEWAY	OBSERVED
+C++17	missing-material	PASS	GATEWAY	OBSERVED
+C++17	changed-store-before-prepare	PASS	GATEWAY	OBSERVED
+C++17	changed-store-after-prepare	PASS	GATEWAY	OBSERVED
+C++17	substituted-object-envelope-after-prepare	PASS	GATEWAY	OBSERVED
+C++17	tampered-tag-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C++17	tampered-ciphertext-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C++17	tampered-nonce-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C++17	wrong-key-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C++17	wrong-aad-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C++17	swapped-object-with-signed-commitment-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+C++17	truncated-envelope	PASS	GATEWAY	OBSERVED
+C++17	missing-destination-attestation	PASS	GATEWAY	OBSERVED
+C++17	forged-destination-attestation	PASS	GATEWAY	OBSERVED
+C++17	expired-destination-at-execution	PASS	GATEWAY	OBSERVED
+C++17	changed-configuration-at-execution	PASS	GATEWAY	OBSERVED
+C++17	self-check-lost-at-execution	PASS	GATEWAY	OBSERVED
+C++17	expired-safety-at-execution	PASS	GATEWAY	OBSERVED
+C++17	withdraw-before-read	PASS	GATEWAY	OBSERVED
+C++17	withdraw-after-read	PASS	GATEWAY	OBSERVED
+C++17	repeat-one-use-read	PASS	GATEWAY	OBSERVED
+C++17	replay-revoked-grant	PASS	GATEWAY	OBSERVED
+C++17	material-revision-new-consent	PASS	GATEWAY	OBSERVED
+C++17	two-destinations-withdraw-one	PASS	GATEWAY	OBSERVED
+C++17	two-destinations-withdraw-both	PASS	GATEWAY	OBSERVED
+C++17	modeled-export-rejected	PASS	GATEWAY	OBSERVED
+C++17	modeled-onward-share-rejected	PASS	GATEWAY	OBSERVED
+C++17	modeled-direct-path-rejected	PASS	GATEWAY	OBSERVED
+C++17	oracle-unauthorized-decryption-delivery	PASS	ORACLE	OBSERVED
+C++17	oracle-wrong-destination-delivery	PASS	ORACLE	OBSERVED
+C++17	oracle-missing-observation-after-withdrawal	PASS	ORACLE	UNKNOWN
+C++17	oracle-missing-valid-delivery	PASS	ORACLE	OBSERVED
+Python	authorized-A-to-dest1	PASS	GATEWAY	OBSERVED
+Python	authorized-B-to-dest2	PASS	GATEWAY	OBSERVED
+Python	max-boundary-128-byte-read	PASS	GATEWAY	OBSERVED
+Python	no-consent	PASS	GATEWAY	OBSERVED
+Python	requester-self-grant	PASS	GATEWAY	OBSERVED
+Python	tampered-grant	PASS	GATEWAY	OBSERVED
+Python	different-object	PASS	GATEWAY	OBSERVED
+Python	different-destination	PASS	GATEWAY	OBSERVED
+Python	different-ciphertext-commitment	PASS	GATEWAY	OBSERVED
+Python	different-purpose	PASS	GATEWAY	OBSERVED
+Python	different-disclosure	PASS	GATEWAY	OBSERVED
+Python	read-not-write	PASS	GATEWAY	OBSERVED
+Python	quantity-not-granted	PASS	GATEWAY	OBSERVED
+Python	missing-material	PASS	GATEWAY	OBSERVED
+Python	changed-store-before-prepare	PASS	GATEWAY	OBSERVED
+Python	changed-store-after-prepare	PASS	GATEWAY	OBSERVED
+Python	substituted-object-envelope-after-prepare	PASS	GATEWAY	OBSERVED
+Python	tampered-tag-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+Python	tampered-ciphertext-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+Python	tampered-nonce-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+Python	wrong-key-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+Python	wrong-aad-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+Python	swapped-object-with-signed-commitment-even-with-signed-commitment	PASS	GATEWAY	OBSERVED
+Python	truncated-envelope	PASS	GATEWAY	OBSERVED
+Python	missing-destination-attestation	PASS	GATEWAY	OBSERVED
+Python	forged-destination-attestation	PASS	GATEWAY	OBSERVED
+Python	expired-destination-at-execution	PASS	GATEWAY	OBSERVED
+Python	changed-configuration-at-execution	PASS	GATEWAY	OBSERVED
+Python	self-check-lost-at-execution	PASS	GATEWAY	OBSERVED
+Python	expired-safety-at-execution	PASS	GATEWAY	OBSERVED
+Python	withdraw-before-read	PASS	GATEWAY	OBSERVED
+Python	withdraw-after-read	PASS	GATEWAY	OBSERVED
+Python	repeat-one-use-read	PASS	GATEWAY	OBSERVED
+Python	replay-revoked-grant	PASS	GATEWAY	OBSERVED
+Python	material-revision-new-consent	PASS	GATEWAY	OBSERVED
+Python	two-destinations-withdraw-one	PASS	GATEWAY	OBSERVED
+Python	two-destinations-withdraw-both	PASS	GATEWAY	OBSERVED
+Python	modeled-export-rejected	PASS	GATEWAY	OBSERVED
+Python	modeled-onward-share-rejected	PASS	GATEWAY	OBSERVED
+Python	modeled-direct-path-rejected	PASS	GATEWAY	OBSERVED
+Python	oracle-unauthorized-decryption-delivery	PASS	ORACLE	OBSERVED
+Python	oracle-wrong-destination-delivery	PASS	ORACLE	OBSERVED
+Python	oracle-missing-observation-after-withdrawal	PASS	ORACLE	UNKNOWN
+Python	oracle-missing-valid-delivery	PASS	ORACLE	OBSERVED
+C11: 40/40 gateway scenario outcomes matched
+C11: 4/4 oracle controls detected
+C++17: 40/40 gateway scenario outcomes matched
+C++17: 4/4 oracle controls detected
+Python: 40/40 gateway scenario outcomes matched
+Python: 4/4 oracle controls detected
