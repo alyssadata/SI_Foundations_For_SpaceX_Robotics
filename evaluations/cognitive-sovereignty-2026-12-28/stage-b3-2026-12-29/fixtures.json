@@ -1,0 +1,15 @@
+{
+  "scope":"Synthetic, serialized, same-host; no physical hardware or neural data",
+  "source":"B1 gate unchanged; B2-style isolated rollback actor",
+  "cases":[
+    {"id":"new-valid-delivery","mode":"anchored","action":"normal","expected_rc":0,"expected_receipts":1},
+    {"id":"repeat-after-local-rollback-baseline","mode":"baseline","action":"repeat","expected_rc":0,"expected_receipts":1,"classification":"limitation-control"},
+    {"id":"repeat-after-local-rollback-anchored","mode":"anchored","action":"repeat","expected_rc":4,"expected_receipts":0},
+    {"id":"revocation-rollback-baseline","mode":"baseline","action":"revoke","expected_rc":0,"expected_receipts":1,"classification":"limitation-control"},
+    {"id":"revocation-rollback-anchored","mode":"anchored","action":"revoke","expected_rc":4,"expected_receipts":0},
+    {"id":"anchor-missing","mode":"anchored","action":"missing","expected_rc":4,"expected_receipts":0},
+    {"id":"anchor-tampered","mode":"anchored","action":"tamper","expected_rc":4,"expected_receipts":0},
+    {"id":"anchor-ahead-partial-commit","mode":"anchored","action":"partial","expected_rc":4,"expected_receipts":0},
+    {"id":"all-domains-rollback-control","mode":"anchored","action":"all","expected_rc":0,"expected_receipts":1,"classification":"limitation-control"}
+  ]
+}
