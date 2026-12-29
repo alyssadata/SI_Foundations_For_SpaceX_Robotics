@@ -1,0 +1,28 @@
+UTC observed run: 2026-12-29T02:09:14Z
+Linux x86_64
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Python 3.12.16
+cryptography 50.0.0
+b1.h: OK
+b1.c: OK
+main.c: OK
+main.cpp: OK
+Makefile: OK
+gateway.c: OK
+gateway.h: OK
+vault.c: OK
+vault.h: OK
+reference.py: OK
+durable_reference.py: OK
+services.py: OK
+fixture_inputs.py: OK
+freeze_fixtures.py: OK
+fixtures.json: OK
+evaluate.py: OK
+README.md: OK
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic -c b1.c -o b1.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic -c vault.c -o vault.o
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic main.c b1.o vault.o -lcrypto -o cs_c
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wpedantic main.cpp b1.o vault.o -lcrypto -o cs_cpp
