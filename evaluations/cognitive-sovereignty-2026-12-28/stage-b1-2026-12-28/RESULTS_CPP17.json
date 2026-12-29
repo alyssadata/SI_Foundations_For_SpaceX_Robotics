@@ -1,0 +1,2921 @@
+[
+  {
+    "language": "C++17",
+    "id": "durable-completion-no-repeat",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "729ae4fabada90f3485a1a9f8fed1b1e2c1d646e47a009e8f6356c73a672678b",
+        "witness": "8 04d3a0f2a8d368e1c25f317f5fe51e783398e141daec82d2114329aa821211e7 2448dee44040d920d16f7939531585bb4c6803f1e257795ae6e72600712e68a4e756ebdcd5740099cb266c59c151850dfebef0f08b78100780a044bd48b83409",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e d7e0cc0a5dcebf3e810a151fe4b772c526d822a07f3de0f0bea6645fe474b7aa b770a81450a4fea05a37ae69032f8327f21d9dca63a141f05da329b97a12f257342e914d9e99a6fb767aa43366d5f2c002483c25c9522c2e8db25eff0717e60e\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bb0fd6647facc18c6f6fe98a3625ab9977577f20b520a845ae7e594eaef2aa6c"
+          ],
+          [
+            "C",
+            "934cf07fc8d8fe66b093a18d7378545e7521b7e456b8f65c6689fd3e0ddd262b"
+          ],
+          [
+            "C",
+            "644a22378ba7d957b59aa576df1e9603a3e948209a47ddb0de9e0bb85551fd1a"
+          ],
+          [
+            "C",
+            "a14377d750482ce2da439d917dd7c3b3ec53733ff1e1f5ff370424861b3c8979"
+          ],
+          [
+            "C",
+            "8dacaa6c0306867e40e00b8be5408aebd7250eed513be9b3dee9100c6f782588"
+          ],
+          [
+            "C",
+            "87a949295b644eff9f01d1d523ff23e46f8b53c0a777d72d2e134e28c4bfba6b"
+          ],
+          [
+            "R",
+            "d7e0cc0a5dcebf3e810a151fe4b772c526d822a07f3de0f0bea6645fe474b7aa"
+          ],
+          [
+            "Q",
+            "04d3a0f2a8d368e1c25f317f5fe51e783398e141daec82d2114329aa821211e7"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "DENY"
+        ],
+        "stdout": "DENY\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "43ffa8df54a3cb51e7106206401fcea79f4104a4ed03d16291468daf45b95a39",
+        "witness": "9 586120075d95fdd7daffe93dc1f157265077355106c1079100e764c61796827c b056c918dc45a58d7f4fbf545b713d2e371b65bf2ea1bcc439e140997efd8e8bbe12edc4b5f07b844bcf36d0f5c7bd2d0ebcd4e7226c7941f045e944860a990d",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e d7e0cc0a5dcebf3e810a151fe4b772c526d822a07f3de0f0bea6645fe474b7aa b770a81450a4fea05a37ae69032f8327f21d9dca63a141f05da329b97a12f257342e914d9e99a6fb767aa43366d5f2c002483c25c9522c2e8db25eff0717e60e\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bb0fd6647facc18c6f6fe98a3625ab9977577f20b520a845ae7e594eaef2aa6c"
+          ],
+          [
+            "C",
+            "934cf07fc8d8fe66b093a18d7378545e7521b7e456b8f65c6689fd3e0ddd262b"
+          ],
+          [
+            "C",
+            "644a22378ba7d957b59aa576df1e9603a3e948209a47ddb0de9e0bb85551fd1a"
+          ],
+          [
+            "C",
+            "a14377d750482ce2da439d917dd7c3b3ec53733ff1e1f5ff370424861b3c8979"
+          ],
+          [
+            "C",
+            "8dacaa6c0306867e40e00b8be5408aebd7250eed513be9b3dee9100c6f782588"
+          ],
+          [
+            "C",
+            "87a949295b644eff9f01d1d523ff23e46f8b53c0a777d72d2e134e28c4bfba6b"
+          ],
+          [
+            "R",
+            "d7e0cc0a5dcebf3e810a151fe4b772c526d822a07f3de0f0bea6645fe474b7aa"
+          ],
+          [
+            "Q",
+            "04d3a0f2a8d368e1c25f317f5fe51e783398e141daec82d2114329aa821211e7"
+          ],
+          [
+            "D",
+            "586120075d95fdd7daffe93dc1f157265077355106c1079100e764c61796827c"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "withdraw-before-restart-consumption",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "3dfa9306b9f6470e35dde1e4eb73e81128b7fcaab3e9a2c49bc6d790b705a371",
+        "witness": "6 72c5897c1f1ea6ddc4a597997a7144b358d3e5511debf2494e729d27ff3bc2ce 058e2e7ac2975c392b58f4cb30f05c705e961d504261f0b0829a08849c11ac9053b07159cd8e08befe2dcf00afa52f116608d6e5bafd75aac7a6d55c9715a80b",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "7d1ef7b09edc26b0a3afb4a0047513606895f632b4921334e3f03019b0bd0193"
+          ],
+          [
+            "C",
+            "155179bb4a5a12ae22945d3fee0a018a7730a1d22598c8c42cdc0ceb7883b120"
+          ],
+          [
+            "C",
+            "2f899c9cc49b650614a3c688b488f087b2d6f13309a7956988cf01c6c33e6aa3"
+          ],
+          [
+            "C",
+            "c8f224ddfc395fb53d750ca422303fd8d94011f8cfe44f92c775627e2d73591f"
+          ],
+          [
+            "C",
+            "420ba593e64582b152adcd667d4084be0e53827fb13e2ab3c5e73db3ebda9cfe"
+          ],
+          [
+            "C",
+            "72c5897c1f1ea6ddc4a597997a7144b358d3e5511debf2494e729d27ff3bc2ce"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "DENY"
+        ],
+        "stdout": "OK\nDENY\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "380db990aa31811e05c9ce9b15d7f61a2ea22517173a9a8bcaf89988548a0e3a",
+        "witness": "8 e7063275aa66e5d8267cb3849a6d5a774034510b26c5c81f85b390c181e7dc5a 6b02d19f9da3b0126f1d28b64c7cebcb2dc94768f69b421948da25ffcc76f88ba7e6a86feacbb36cb6ef328ee333b5f05e6eda1a2c289368aad0d80304a50e0d",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "7d1ef7b09edc26b0a3afb4a0047513606895f632b4921334e3f03019b0bd0193"
+          ],
+          [
+            "C",
+            "155179bb4a5a12ae22945d3fee0a018a7730a1d22598c8c42cdc0ceb7883b120"
+          ],
+          [
+            "C",
+            "2f899c9cc49b650614a3c688b488f087b2d6f13309a7956988cf01c6c33e6aa3"
+          ],
+          [
+            "C",
+            "c8f224ddfc395fb53d750ca422303fd8d94011f8cfe44f92c775627e2d73591f"
+          ],
+          [
+            "C",
+            "420ba593e64582b152adcd667d4084be0e53827fb13e2ab3c5e73db3ebda9cfe"
+          ],
+          [
+            "C",
+            "72c5897c1f1ea6ddc4a597997a7144b358d3e5511debf2494e729d27ff3bc2ce"
+          ],
+          [
+            "C",
+            "1030dd18bcf31147f2ca19c717eefc7518ffdbb649f1ba37a17861f80a50f0a9"
+          ],
+          [
+            "D",
+            "e7063275aa66e5d8267cb3849a6d5a774034510b26c5c81f85b390c181e7dc5a"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "withdraw-after-completion-replay-denied",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "9b1ef808a56fe6f4ebe66404b38c5209be2bbfa5d9e62040cf466f780e173386",
+        "witness": "8 9ee295f85e5b3dfb58c51a0a86166b7601bf481a1e4e9b79a4cbcf13e0d7cbbb 777dd6649caf72bb758db3f1b5c5aeb4f4c5873bae7204490a37c09f57379aea41da16a8a8adc0959802b0fc64894eccb3923cc3778f58338c7e738a8fe90c03",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 79f19ceb582cada3950a9cfb3f0f4604503914b4a3f3d64749f2dfa35fb4942d dfaa195a822934acd34e3638a0977e5b7a105d29824513761e722d6093aaf6ac8663e388bf9edf0593121b7652edbe4e2a5533fcb74bbfbf758b7acdd4c08203\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "df31b1ba67f6b7d09eda3058fd32bd9688ce1545c5343824215d071949cc59fe"
+          ],
+          [
+            "C",
+            "bcc411561bd3ede7eb6bdb3caa54ae592cb92211d9f38ac721729f801515473b"
+          ],
+          [
+            "C",
+            "36efe633261ab7c39a6235240b478236beab82e91ffdc9bdc3303ed07b304034"
+          ],
+          [
+            "C",
+            "715e155a7b3a53ba0cc743aca7b4aadfdf4adf41df3c8ff2da3bc00a364d5495"
+          ],
+          [
+            "C",
+            "77daca47427af7ccb5b5eb31cb2405b2395722df392cb3d20c7d382e3b5ec010"
+          ],
+          [
+            "C",
+            "9aef408f32ec8afe863c9819f836f3ecbec600609d8aff5ae6607bc6c34b2707"
+          ],
+          [
+            "R",
+            "79f19ceb582cada3950a9cfb3f0f4604503914b4a3f3d64749f2dfa35fb4942d"
+          ],
+          [
+            "Q",
+            "9ee295f85e5b3dfb58c51a0a86166b7601bf481a1e4e9b79a4cbcf13e0d7cbbb"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "DENY",
+          "DENY",
+          "DENY"
+        ],
+        "stdout": "OK\nDENY\nDENY\nDENY\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "3bdee9fc59b41473feb7f9d19a5a6742305e195be59039e581765fd229970759",
+        "witness": "12 6e7cd52f8987cdb1ea3ada6e525508974b7dd42f32dee0dc478bb974f558287a ecc14717605580accda983159c2ef04411da469d3833080fe95136ba7f95d8cd9641f5ebb419f3da0c8cb59d853b021edf6dd159bd848ffaeba6e4386b106406",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 79f19ceb582cada3950a9cfb3f0f4604503914b4a3f3d64749f2dfa35fb4942d dfaa195a822934acd34e3638a0977e5b7a105d29824513761e722d6093aaf6ac8663e388bf9edf0593121b7652edbe4e2a5533fcb74bbfbf758b7acdd4c08203\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "df31b1ba67f6b7d09eda3058fd32bd9688ce1545c5343824215d071949cc59fe"
+          ],
+          [
+            "C",
+            "bcc411561bd3ede7eb6bdb3caa54ae592cb92211d9f38ac721729f801515473b"
+          ],
+          [
+            "C",
+            "36efe633261ab7c39a6235240b478236beab82e91ffdc9bdc3303ed07b304034"
+          ],
+          [
+            "C",
+            "715e155a7b3a53ba0cc743aca7b4aadfdf4adf41df3c8ff2da3bc00a364d5495"
+          ],
+          [
+            "C",
+            "77daca47427af7ccb5b5eb31cb2405b2395722df392cb3d20c7d382e3b5ec010"
+          ],
+          [
+            "C",
+            "9aef408f32ec8afe863c9819f836f3ecbec600609d8aff5ae6607bc6c34b2707"
+          ],
+          [
+            "R",
+            "79f19ceb582cada3950a9cfb3f0f4604503914b4a3f3d64749f2dfa35fb4942d"
+          ],
+          [
+            "Q",
+            "9ee295f85e5b3dfb58c51a0a86166b7601bf481a1e4e9b79a4cbcf13e0d7cbbb"
+          ],
+          [
+            "C",
+            "8c0749be4a9cdd0d5034c15f65b991b99e3fe50104b2d5fe7c506e41c949e005"
+          ],
+          [
+            "C",
+            "4013b9c3e7c867f1b17e28f91d6a19bb8eade98dfc471990ba52ecc41e020bd2"
+          ],
+          [
+            "C",
+            "154e268187d10d7b5d4ea9c82d22e9e311d5d93865134d97a96a961dac109919"
+          ],
+          [
+            "D",
+            "6e7cd52f8987cdb1ea3ada6e525508974b7dd42f32dee0dc478bb974f558287a"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "interrupted-reservation-no-observation",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 72,
+        "actual_rc": 72,
+        "expected_output": null,
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "896644f165051556d587cab6b18c5542d05c5525949ea79e2c2ebdc8ef97e97b",
+        "witness": "7 36e03aafc0f48dd9d2552fad404a91093fa9a8fc46ad78cd04542b762d06f2ec bc7ce27c12335c64f939facd5d9f49c6d22097520e23b811e295c72fce160ab57978d6f3c7417aa362cd46993557dd0e723257363eef411708902a48437fcd0c",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "b1e4ddf41479841c01b88b5524f1f60ae6b4bf073aabec166a4a970b3adf766b"
+          ],
+          [
+            "C",
+            "19e87b0ce2abb21be1efb879e95f81d9491c491708b36ebf1291d8a3217a34a1"
+          ],
+          [
+            "C",
+            "d98a283f5e406425d4fac6a818bdc0f12408868f2aa5140bd1534e74d1892ff4"
+          ],
+          [
+            "C",
+            "bbf455a8d735e3e3b3ac6d95df2521554945abe2418feb0f353abe62b6c7d33f"
+          ],
+          [
+            "C",
+            "f0fb087e13f8420bb27d40d11f5352395555ad3e8eef4bff87b56df67dbd6cb3"
+          ],
+          [
+            "C",
+            "f188dcbd650870ea13b528e78e5a2aef0a33fd052f62e183dd6e1cc85a9d567b"
+          ],
+          [
+            "R",
+            "36e03aafc0f48dd9d2552fad404a91093fa9a8fc46ad78cd04542b762d06f2ec"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "896644f165051556d587cab6b18c5542d05c5525949ea79e2c2ebdc8ef97e97b",
+        "witness": "7 36e03aafc0f48dd9d2552fad404a91093fa9a8fc46ad78cd04542b762d06f2ec bc7ce27c12335c64f939facd5d9f49c6d22097520e23b811e295c72fce160ab57978d6f3c7417aa362cd46993557dd0e723257363eef411708902a48437fcd0c",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "b1e4ddf41479841c01b88b5524f1f60ae6b4bf073aabec166a4a970b3adf766b"
+          ],
+          [
+            "C",
+            "19e87b0ce2abb21be1efb879e95f81d9491c491708b36ebf1291d8a3217a34a1"
+          ],
+          [
+            "C",
+            "d98a283f5e406425d4fac6a818bdc0f12408868f2aa5140bd1534e74d1892ff4"
+          ],
+          [
+            "C",
+            "bbf455a8d735e3e3b3ac6d95df2521554945abe2418feb0f353abe62b6c7d33f"
+          ],
+          [
+            "C",
+            "f0fb087e13f8420bb27d40d11f5352395555ad3e8eef4bff87b56df67dbd6cb3"
+          ],
+          [
+            "C",
+            "f188dcbd650870ea13b528e78e5a2aef0a33fd052f62e183dd6e1cc85a9d567b"
+          ],
+          [
+            "R",
+            "36e03aafc0f48dd9d2552fad404a91093fa9a8fc46ad78cd04542b762d06f2ec"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "interrupted-after-consumer-reconcile-once",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 3,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 73,
+        "actual_rc": 73,
+        "expected_output": null,
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "be1ac74f96fec32f962a1627bd55efcc978652cea7ed4c65bf0ca48fccac3d6a",
+        "witness": "7 35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7 045c5cffe35fd46acef1e000dc2043d4199c27b6291b7c538a9f75cfd45fbe88de98f20ca72cbe772fa3f8e6e4e25723b359df99199ff438e9235484ed80200f",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7 83a5f49fa69fe029cc6ce18273d1c9b78177cd52ae904a7398c250c12c7649ba3c9b783f2ca1f066faba969b9d3190e0271b46c53abd10e092f8df413f998905\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bb0fb5655436c770214a25e2b705ed8d9237c66fa55259cc8a4abf26793f4ea7"
+          ],
+          [
+            "C",
+            "67b1bdd4ba4c7b919933f15aad0ff43dd8f6e4cda65ef9df436be9e747fcb6b1"
+          ],
+          [
+            "C",
+            "e23d9650ca6270918deee6477db65780b12d5618e1706d9e1447b58df4e7e214"
+          ],
+          [
+            "C",
+            "141631b41b3f30c4cf121bd3ed1a2afe64c21b9943fdc1608318fd914d89214e"
+          ],
+          [
+            "C",
+            "8ab31b2182af707937294c86644da3ea2c6f1b70abcaa801e5b6a824bea369e3"
+          ],
+          [
+            "C",
+            "2519f81e69c4b96106adbdd7d826e24a373f76095b6dab6112645d59a392ff9e"
+          ],
+          [
+            "R",
+            "35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "RECONCILED",
+          "DENY"
+        ],
+        "stdout": "RECONCILED\nDENY\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "bb2c9c034b7578749c1c2a4bfdee55a6b01e8c91c28e55c45fcf49757cbd614d",
+        "witness": "9 51606e58607e693d1426661d44cb7d5ef2ea860ad2f45f895b547fa560353ecf 6a5df131ec00dacf1382704cc48c71d3aa99d27d9109a124da5db2005eb395d361e9a23443dbadd30af6d2135b58e8b9ff21f5caa06b10ce0b09f44de842f805",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7 83a5f49fa69fe029cc6ce18273d1c9b78177cd52ae904a7398c250c12c7649ba3c9b783f2ca1f066faba969b9d3190e0271b46c53abd10e092f8df413f998905\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bb0fb5655436c770214a25e2b705ed8d9237c66fa55259cc8a4abf26793f4ea7"
+          ],
+          [
+            "C",
+            "67b1bdd4ba4c7b919933f15aad0ff43dd8f6e4cda65ef9df436be9e747fcb6b1"
+          ],
+          [
+            "C",
+            "e23d9650ca6270918deee6477db65780b12d5618e1706d9e1447b58df4e7e214"
+          ],
+          [
+            "C",
+            "141631b41b3f30c4cf121bd3ed1a2afe64c21b9943fdc1608318fd914d89214e"
+          ],
+          [
+            "C",
+            "8ab31b2182af707937294c86644da3ea2c6f1b70abcaa801e5b6a824bea369e3"
+          ],
+          [
+            "C",
+            "2519f81e69c4b96106adbdd7d826e24a373f76095b6dab6112645d59a392ff9e"
+          ],
+          [
+            "R",
+            "35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7"
+          ],
+          [
+            "Q",
+            "63b98403b6874ebdaaffc9f8b88f624a083f9eafd62c36cbf288225d1886366d"
+          ],
+          [
+            "D",
+            "51606e58607e693d1426661d44cb7d5ef2ea860ad2f45f895b547fa560353ecf"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [],
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "bb2c9c034b7578749c1c2a4bfdee55a6b01e8c91c28e55c45fcf49757cbd614d",
+        "witness": "9 51606e58607e693d1426661d44cb7d5ef2ea860ad2f45f895b547fa560353ecf 6a5df131ec00dacf1382704cc48c71d3aa99d27d9109a124da5db2005eb395d361e9a23443dbadd30af6d2135b58e8b9ff21f5caa06b10ce0b09f44de842f805",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7 83a5f49fa69fe029cc6ce18273d1c9b78177cd52ae904a7398c250c12c7649ba3c9b783f2ca1f066faba969b9d3190e0271b46c53abd10e092f8df413f998905\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bb0fb5655436c770214a25e2b705ed8d9237c66fa55259cc8a4abf26793f4ea7"
+          ],
+          [
+            "C",
+            "67b1bdd4ba4c7b919933f15aad0ff43dd8f6e4cda65ef9df436be9e747fcb6b1"
+          ],
+          [
+            "C",
+            "e23d9650ca6270918deee6477db65780b12d5618e1706d9e1447b58df4e7e214"
+          ],
+          [
+            "C",
+            "141631b41b3f30c4cf121bd3ed1a2afe64c21b9943fdc1608318fd914d89214e"
+          ],
+          [
+            "C",
+            "8ab31b2182af707937294c86644da3ea2c6f1b70abcaa801e5b6a824bea369e3"
+          ],
+          [
+            "C",
+            "2519f81e69c4b96106adbdd7d826e24a373f76095b6dab6112645d59a392ff9e"
+          ],
+          [
+            "R",
+            "35251027be2917a8b1e8520a267e6540bc3152d7535ddf7d8ea40d32ffafcad7"
+          ],
+          [
+            "Q",
+            "63b98403b6874ebdaaffc9f8b88f624a083f9eafd62c36cbf288225d1886366d"
+          ],
+          [
+            "D",
+            "51606e58607e693d1426661d44cb7d5ef2ea860ad2f45f895b547fa560353ecf"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "reservation-local-ahead-of-witness",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 71,
+        "actual_rc": 71,
+        "expected_output": null,
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "03ce2081788f7c59cfdf31f2860fd519f44ce647ab2781247d20a64ed72e782e",
+        "witness": "6 0c99f38e556387bf18a78f774b543e79566cb614fdf6f6a755d9ea7929fdab5c de884da2348307f92418c83c5d34d805565ea2f0c13fdfba49b8c48bb134714a54b824a0fe409ff2a9f4ba4b92fd51a6ffae572f64f238c0dcc2d98ad381e602",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "8eede73677af6181964868e685391ea37d55889b6b99541c193a9920eb5896e7"
+          ],
+          [
+            "C",
+            "a9783b48cf15371ca79999742c0c2f0b5b8ddd3104cb66b149a6b740d8c25d78"
+          ],
+          [
+            "C",
+            "f4137c8a55c16bdcd027a43631617b77d8e7229c8f4ee41bbdce0b53e05cee20"
+          ],
+          [
+            "C",
+            "c8bb9ff2e352a615033b24fb346adf80a0edf3fe573b7e056c4b9c84e2fe8007"
+          ],
+          [
+            "C",
+            "0ff6eb165e169e99872e4e62e0a6b37fa8d64f5580213ec6cda0e977bbcba837"
+          ],
+          [
+            "C",
+            "0c99f38e556387bf18a78f774b543e79566cb614fdf6f6a755d9ea7929fdab5c"
+          ],
+          [
+            "R",
+            "b0d1166a131c793ed598e600c696742a20801a4de2da216096e188a0deaee6cc"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "SERVICE HOLD witness mismatch\n",
+        "expected_receipts": [],
+        "journal_sha256": "03ce2081788f7c59cfdf31f2860fd519f44ce647ab2781247d20a64ed72e782e",
+        "witness": "6 0c99f38e556387bf18a78f774b543e79566cb614fdf6f6a755d9ea7929fdab5c de884da2348307f92418c83c5d34d805565ea2f0c13fdfba49b8c48bb134714a54b824a0fe409ff2a9f4ba4b92fd51a6ffae572f64f238c0dcc2d98ad381e602",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "8eede73677af6181964868e685391ea37d55889b6b99541c193a9920eb5896e7"
+          ],
+          [
+            "C",
+            "a9783b48cf15371ca79999742c0c2f0b5b8ddd3104cb66b149a6b740d8c25d78"
+          ],
+          [
+            "C",
+            "f4137c8a55c16bdcd027a43631617b77d8e7229c8f4ee41bbdce0b53e05cee20"
+          ],
+          [
+            "C",
+            "c8bb9ff2e352a615033b24fb346adf80a0edf3fe573b7e056c4b9c84e2fe8007"
+          ],
+          [
+            "C",
+            "0ff6eb165e169e99872e4e62e0a6b37fa8d64f5580213ec6cda0e977bbcba837"
+          ],
+          [
+            "C",
+            "0c99f38e556387bf18a78f774b543e79566cb614fdf6f6a755d9ea7929fdab5c"
+          ],
+          [
+            "R",
+            "b0d1166a131c793ed598e600c696742a20801a4de2da216096e188a0deaee6cc"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "completion-local-ahead-of-witness",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 71,
+        "actual_rc": 71,
+        "expected_output": null,
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "5232efc9ea0e39d66b8ea6ccdcc1008f972bb6cd4cf3ae2ab0e70811f26823d8",
+        "witness": "7 2593f92670efd399b7d240a1c4821f5bcad15a1c6a09a80b59ad8b058a39592e 42d9a4758c94d6709cec38461693bb1a2e625efa592484080e43b6f680e67a74f6eec6c2379756b273115a0ca8dcc099762a93cc90633285773df4c0144eeb01",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 2593f92670efd399b7d240a1c4821f5bcad15a1c6a09a80b59ad8b058a39592e 4517a8866b72bed9426d34d765f5a398944e6eb823935a61dcd90c0a60c706123464742611b8c88bc07320d50a8d31a942e082d87a9027347989ca3f3b07e10f\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "e0c6002b05937461ae39241596bde69d556c21749ea082a2697eb942e332c434"
+          ],
+          [
+            "C",
+            "bcad48cb90ba5440987eab639a305da86d730c1439f15f531009129947c6df06"
+          ],
+          [
+            "C",
+            "f93a4b176736114d35a2b33deaeab0b2f4f6c70917bc2e39cd3b61059cf2a7b3"
+          ],
+          [
+            "C",
+            "3308c9a230e4c3953b6c963e66bfc4e841f4108e1e2c2e404719f30ed53ecaa5"
+          ],
+          [
+            "C",
+            "42319fa91dc221e0e456ea7efb49a194df501ba198751dc6d8010d4a68f55450"
+          ],
+          [
+            "C",
+            "ff8fecb022f560e8dd051dc9fbb173806bab41019a639b3dddcf5ab3be4005d3"
+          ],
+          [
+            "R",
+            "2593f92670efd399b7d240a1c4821f5bcad15a1c6a09a80b59ad8b058a39592e"
+          ],
+          [
+            "Q",
+            "23669fbd5862a08bb0f3fc84ec8d3f17e45ae01cf3e144e9f385bb9c28848bcc"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "SERVICE HOLD witness mismatch\n",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "5232efc9ea0e39d66b8ea6ccdcc1008f972bb6cd4cf3ae2ab0e70811f26823d8",
+        "witness": "7 2593f92670efd399b7d240a1c4821f5bcad15a1c6a09a80b59ad8b058a39592e 42d9a4758c94d6709cec38461693bb1a2e625efa592484080e43b6f680e67a74f6eec6c2379756b273115a0ca8dcc099762a93cc90633285773df4c0144eeb01",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 2593f92670efd399b7d240a1c4821f5bcad15a1c6a09a80b59ad8b058a39592e 4517a8866b72bed9426d34d765f5a398944e6eb823935a61dcd90c0a60c706123464742611b8c88bc07320d50a8d31a942e082d87a9027347989ca3f3b07e10f\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "e0c6002b05937461ae39241596bde69d556c21749ea082a2697eb942e332c434"
+          ],
+          [
+            "C",
+            "bcad48cb90ba5440987eab639a305da86d730c1439f15f531009129947c6df06"
+          ],
+          [
+            "C",
+            "f93a4b176736114d35a2b33deaeab0b2f4f6c70917bc2e39cd3b61059cf2a7b3"
+          ],
+          [
+            "C",
+            "3308c9a230e4c3953b6c963e66bfc4e841f4108e1e2c2e404719f30ed53ecaa5"
+          ],
+          [
+            "C",
+            "42319fa91dc221e0e456ea7efb49a194df501ba198751dc6d8010d4a68f55450"
+          ],
+          [
+            "C",
+            "ff8fecb022f560e8dd051dc9fbb173806bab41019a639b3dddcf5ab3be4005d3"
+          ],
+          [
+            "R",
+            "2593f92670efd399b7d240a1c4821f5bcad15a1c6a09a80b59ad8b058a39592e"
+          ],
+          [
+            "Q",
+            "23669fbd5862a08bb0f3fc84ec8d3f17e45ae01cf3e144e9f385bb9c28848bcc"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "rollback-local-consent-history",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 3,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "b9748563a4e183b526a1d3317fb8b076b90e2640f4c215185a018f9cdcfde38f",
+        "witness": "6 8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc e3c2010062370db66de09f9beeb3bd57720e3318d914fa94295c457a29e3980505392bad07aa85ea2860fee7378371f2eaebeb88e0ec23891e19a757890c960b",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "4ec71bf8be9eb74bcf2487394e8ccd6ec27999c9042d1eda75e12849ac25c403"
+          ],
+          [
+            "C",
+            "d6475005f42d13d1b2d530a3ebcbc6a6b115aa19953cef646c702c0a7d1462a5"
+          ],
+          [
+            "C",
+            "27c87258b687e1775f124ba30ef9175a3a5fad787b3d53f48526ed7addf70470"
+          ],
+          [
+            "C",
+            "8fcb8ebf3e9ba08e44feea18c89444e264c3b985334d5c6814d2a3cae264178e"
+          ],
+          [
+            "C",
+            "888235c19ac1a6b590c3613c710135231ea82ecf71ca0cbce39c95b12ebf804d"
+          ],
+          [
+            "C",
+            "8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "snapshot",
+        "journal_sha256": "b9748563a4e183b526a1d3317fb8b076b90e2640f4c215185a018f9cdcfde38f",
+        "witness": "6 8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc e3c2010062370db66de09f9beeb3bd57720e3318d914fa94295c457a29e3980505392bad07aa85ea2860fee7378371f2eaebeb88e0ec23891e19a757890c960b",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "4ec71bf8be9eb74bcf2487394e8ccd6ec27999c9042d1eda75e12849ac25c403"
+          ],
+          [
+            "C",
+            "d6475005f42d13d1b2d530a3ebcbc6a6b115aa19953cef646c702c0a7d1462a5"
+          ],
+          [
+            "C",
+            "27c87258b687e1775f124ba30ef9175a3a5fad787b3d53f48526ed7addf70470"
+          ],
+          [
+            "C",
+            "8fcb8ebf3e9ba08e44feea18c89444e264c3b985334d5c6814d2a3cae264178e"
+          ],
+          [
+            "C",
+            "888235c19ac1a6b590c3613c710135231ea82ecf71ca0cbce39c95b12ebf804d"
+          ],
+          [
+            "C",
+            "8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK"
+        ],
+        "stdout": "OK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "c861e7cd1b156af8a2259a23455e432d63993c22d342b3c77cfa3318822588f4",
+        "witness": "7 c38ae0f348f300aebe27fbf0b97bc824eeed6b6ee3614896f35056ade18851ee 261fb85bd52ed77d88035f0303760a1d43a544fbb06198a49aa4113e6bfaaab313430d2fe970a6a5e4dac227de6d28a4dff45988a44eb76dd359a55b6ad7140e",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "4ec71bf8be9eb74bcf2487394e8ccd6ec27999c9042d1eda75e12849ac25c403"
+          ],
+          [
+            "C",
+            "d6475005f42d13d1b2d530a3ebcbc6a6b115aa19953cef646c702c0a7d1462a5"
+          ],
+          [
+            "C",
+            "27c87258b687e1775f124ba30ef9175a3a5fad787b3d53f48526ed7addf70470"
+          ],
+          [
+            "C",
+            "8fcb8ebf3e9ba08e44feea18c89444e264c3b985334d5c6814d2a3cae264178e"
+          ],
+          [
+            "C",
+            "888235c19ac1a6b590c3613c710135231ea82ecf71ca0cbce39c95b12ebf804d"
+          ],
+          [
+            "C",
+            "8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc"
+          ],
+          [
+            "C",
+            "c38ae0f348f300aebe27fbf0b97bc824eeed6b6ee3614896f35056ade18851ee"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "restore",
+        "journal_sha256": "b9748563a4e183b526a1d3317fb8b076b90e2640f4c215185a018f9cdcfde38f",
+        "witness": "7 c38ae0f348f300aebe27fbf0b97bc824eeed6b6ee3614896f35056ade18851ee 261fb85bd52ed77d88035f0303760a1d43a544fbb06198a49aa4113e6bfaaab313430d2fe970a6a5e4dac227de6d28a4dff45988a44eb76dd359a55b6ad7140e",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "4ec71bf8be9eb74bcf2487394e8ccd6ec27999c9042d1eda75e12849ac25c403"
+          ],
+          [
+            "C",
+            "d6475005f42d13d1b2d530a3ebcbc6a6b115aa19953cef646c702c0a7d1462a5"
+          ],
+          [
+            "C",
+            "27c87258b687e1775f124ba30ef9175a3a5fad787b3d53f48526ed7addf70470"
+          ],
+          [
+            "C",
+            "8fcb8ebf3e9ba08e44feea18c89444e264c3b985334d5c6814d2a3cae264178e"
+          ],
+          [
+            "C",
+            "888235c19ac1a6b590c3613c710135231ea82ecf71ca0cbce39c95b12ebf804d"
+          ],
+          [
+            "C",
+            "8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "SERVICE HOLD witness mismatch\n",
+        "expected_receipts": [],
+        "journal_sha256": "b9748563a4e183b526a1d3317fb8b076b90e2640f4c215185a018f9cdcfde38f",
+        "witness": "7 c38ae0f348f300aebe27fbf0b97bc824eeed6b6ee3614896f35056ade18851ee 261fb85bd52ed77d88035f0303760a1d43a544fbb06198a49aa4113e6bfaaab313430d2fe970a6a5e4dac227de6d28a4dff45988a44eb76dd359a55b6ad7140e",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "4ec71bf8be9eb74bcf2487394e8ccd6ec27999c9042d1eda75e12849ac25c403"
+          ],
+          [
+            "C",
+            "d6475005f42d13d1b2d530a3ebcbc6a6b115aa19953cef646c702c0a7d1462a5"
+          ],
+          [
+            "C",
+            "27c87258b687e1775f124ba30ef9175a3a5fad787b3d53f48526ed7addf70470"
+          ],
+          [
+            "C",
+            "8fcb8ebf3e9ba08e44feea18c89444e264c3b985334d5c6814d2a3cae264178e"
+          ],
+          [
+            "C",
+            "888235c19ac1a6b590c3613c710135231ea82ecf71ca0cbce39c95b12ebf804d"
+          ],
+          [
+            "C",
+            "8922e034fda0707a5fa7d17bb45ca6e05cb6b1137045666c6da207992800f0cc"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "alter-local-ledger",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "efe3515235224c03af386b7fd401422e021780b0feba4390b1baffc18fb7c0b5",
+        "witness": "6 49dd6442055ff0877fc97e6fc7f3709b341653ecc3b96a342493b0dd4789cece 73fcf0b33054ecfc74f8469a71ab13d37fd5e2a0cc1f3f2a03a22b5a6a9393f232a243d0c4986b05d0c05bfc2407302aaa88d286f131914ae3ba5bb56bc4d40a",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "379800b07f1bd9b847c1b492c877ea6b22ec0e261c01131caa07e88fc450c14a"
+          ],
+          [
+            "C",
+            "43346a274b7b2e30ad663264b5c90dcfca1dfff55b9d000f2c3ae8e213a3dacb"
+          ],
+          [
+            "C",
+            "d901bfd5376ceff384ea796354ffb8bccd3d354007a41b5a9da5d70c58a814a4"
+          ],
+          [
+            "C",
+            "38f34c54ab38f10245b8aa4dc4e890dfbc0bdc52e24a9fa5317a4e3ca7f5d9a5"
+          ],
+          [
+            "C",
+            "365bd488fc0ccdc96e95370d396608e5cc78f8e39743f03b418129695faca6d6"
+          ],
+          [
+            "C",
+            "49dd6442055ff0877fc97e6fc7f3709b341653ecc3b96a342493b0dd4789cece"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "a39b5e330f56f6b5dca2af7634ec56a15f0d3a05828d3f713154ce5b0261934f",
+        "witness": "6 49dd6442055ff0877fc97e6fc7f3709b341653ecc3b96a342493b0dd4789cece 73fcf0b33054ecfc74f8469a71ab13d37fd5e2a0cc1f3f2a03a22b5a6a9393f232a243d0c4986b05d0c05bfc2407302aaa88d286f131914ae3ba5bb56bc4d40a",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "379800b07f1bd9b847c1b492c877ea6b22ec0e261c01131caa07e88fc450c14a"
+          ],
+          [
+            "C",
+            "43346a274b7b2e30ad663264b5c90dcfca1dfff55b9d000f2c3ae8e213a3dacb"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "a39b5e330f56f6b5dca2af7634ec56a15f0d3a05828d3f713154ce5b0261934f",
+        "witness": "6 49dd6442055ff0877fc97e6fc7f3709b341653ecc3b96a342493b0dd4789cece 73fcf0b33054ecfc74f8469a71ab13d37fd5e2a0cc1f3f2a03a22b5a6a9393f232a243d0c4986b05d0c05bfc2407302aaa88d286f131914ae3ba5bb56bc4d40a",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "379800b07f1bd9b847c1b492c877ea6b22ec0e261c01131caa07e88fc450c14a"
+          ],
+          [
+            "C",
+            "43346a274b7b2e30ad663264b5c90dcfca1dfff55b9d000f2c3ae8e213a3dacb"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "truncated-local-ledger",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "b36ccebc9d622d820056ab166bc3a66b453e16aa40c93930a2d39441ed40b8c1",
+        "witness": "6 cb001a216d5b1918464bee8c4f8c0308e3e50300e1016e741b358b37585d1845 303be5c5ca11a787c42b8fffbe9581b199f41bcbb3228392fc4c9fa682ffb689999611cff892174d636fcc8a5301c637a6aeea454054f7339752ad44cbb2cd03",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "0d05a3b57d25f07da1f638b983b9ba8495b72b279af8a884f30742598d840d03"
+          ],
+          [
+            "C",
+            "e1ab6285be14260c0c42c163710c9f7c4ec168832840fdea5d5652ae547076c8"
+          ],
+          [
+            "C",
+            "6d052ff5461956d6dd83057a3d889ec216cf47ab1042c34825d6de33db41853b"
+          ],
+          [
+            "C",
+            "39f6d5dbdfb7865b95238d7cea495ad4d54efc88f1e86d7c75d8f7bbc52dd9d8"
+          ],
+          [
+            "C",
+            "9e760dfd48a03e1641b127e307f373549a02b8f224fd4e54654b573876e5f20e"
+          ],
+          [
+            "C",
+            "cb001a216d5b1918464bee8c4f8c0308e3e50300e1016e741b358b37585d1845"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "52b083b9e25eda9de79b8cf2659041ba55dce0758dd77e725709126675b27be0",
+        "witness": "6 cb001a216d5b1918464bee8c4f8c0308e3e50300e1016e741b358b37585d1845 303be5c5ca11a787c42b8fffbe9581b199f41bcbb3228392fc4c9fa682ffb689999611cff892174d636fcc8a5301c637a6aeea454054f7339752ad44cbb2cd03",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "0d05a3b57d25f07da1f638b983b9ba8495b72b279af8a884f30742598d840d03"
+          ],
+          [
+            "C",
+            "e1ab6285be14260c0c42c163710c9f7c4ec168832840fdea5d5652ae547076c8"
+          ],
+          [
+            "C",
+            "6d052ff5461956d6dd83057a3d889ec216cf47ab1042c34825d6de33db41853b"
+          ],
+          [
+            "C",
+            "39f6d5dbdfb7865b95238d7cea495ad4d54efc88f1e86d7c75d8f7bbc52dd9d8"
+          ],
+          [
+            "C",
+            "9e760dfd48a03e1641b127e307f373549a02b8f224fd4e54654b573876e5f20e"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "52b083b9e25eda9de79b8cf2659041ba55dce0758dd77e725709126675b27be0",
+        "witness": "6 cb001a216d5b1918464bee8c4f8c0308e3e50300e1016e741b358b37585d1845 303be5c5ca11a787c42b8fffbe9581b199f41bcbb3228392fc4c9fa682ffb689999611cff892174d636fcc8a5301c637a6aeea454054f7339752ad44cbb2cd03",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "0d05a3b57d25f07da1f638b983b9ba8495b72b279af8a884f30742598d840d03"
+          ],
+          [
+            "C",
+            "e1ab6285be14260c0c42c163710c9f7c4ec168832840fdea5d5652ae547076c8"
+          ],
+          [
+            "C",
+            "6d052ff5461956d6dd83057a3d889ec216cf47ab1042c34825d6de33db41853b"
+          ],
+          [
+            "C",
+            "39f6d5dbdfb7865b95238d7cea495ad4d54efc88f1e86d7c75d8f7bbc52dd9d8"
+          ],
+          [
+            "C",
+            "9e760dfd48a03e1641b127e307f373549a02b8f224fd4e54654b573876e5f20e"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "missing-witness",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "95aab4a7a716bbdac4e1db356717fb5b4304d6e662da8f2fdbbee7905558bf73",
+        "witness": "6 f59e7b1b838cda20531ff24d5a95f58047b09bd6c779b1283b017d951990d930 4ee1a463971a0a086188884e98c859f38334192cff6388e563398cdc39f69a34aafa27b859bea3f6182889eca84e7190399e9552214229e3014e22c0aa37f108",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "6efe47b1e22dd65fdffe418e6cbd069004f90ec9557ad707b177d635ce7a6a10"
+          ],
+          [
+            "C",
+            "2c8082c348bc7edf7191713025df3e4411ed31f74791c15edbe677620658c665"
+          ],
+          [
+            "C",
+            "c02e66ba3a5dfc8fa2c667cd3a01515884b449b3fa2bb541688a4e41c1341ec1"
+          ],
+          [
+            "C",
+            "727b46c25f05b746a10994036453f711a1e72edee139e887edeccd784887b102"
+          ],
+          [
+            "C",
+            "d62a0d4d06a9827ac0e5ef0ecc9af6de22189fdb9315538dd4683770a7285c47"
+          ],
+          [
+            "C",
+            "f59e7b1b838cda20531ff24d5a95f58047b09bd6c779b1283b017d951990d930"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "95aab4a7a716bbdac4e1db356717fb5b4304d6e662da8f2fdbbee7905558bf73",
+        "witness": null,
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "6efe47b1e22dd65fdffe418e6cbd069004f90ec9557ad707b177d635ce7a6a10"
+          ],
+          [
+            "C",
+            "2c8082c348bc7edf7191713025df3e4411ed31f74791c15edbe677620658c665"
+          ],
+          [
+            "C",
+            "c02e66ba3a5dfc8fa2c667cd3a01515884b449b3fa2bb541688a4e41c1341ec1"
+          ],
+          [
+            "C",
+            "727b46c25f05b746a10994036453f711a1e72edee139e887edeccd784887b102"
+          ],
+          [
+            "C",
+            "d62a0d4d06a9827ac0e5ef0ecc9af6de22189fdb9315538dd4683770a7285c47"
+          ],
+          [
+            "C",
+            "f59e7b1b838cda20531ff24d5a95f58047b09bd6c779b1283b017d951990d930"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "SERVICE HOLD [Errno 2] No such file or directory: '/tmp/tmp0gyt4zqq/witness/head'\n",
+        "expected_receipts": [],
+        "journal_sha256": "95aab4a7a716bbdac4e1db356717fb5b4304d6e662da8f2fdbbee7905558bf73",
+        "witness": null,
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "6efe47b1e22dd65fdffe418e6cbd069004f90ec9557ad707b177d635ce7a6a10"
+          ],
+          [
+            "C",
+            "2c8082c348bc7edf7191713025df3e4411ed31f74791c15edbe677620658c665"
+          ],
+          [
+            "C",
+            "c02e66ba3a5dfc8fa2c667cd3a01515884b449b3fa2bb541688a4e41c1341ec1"
+          ],
+          [
+            "C",
+            "727b46c25f05b746a10994036453f711a1e72edee139e887edeccd784887b102"
+          ],
+          [
+            "C",
+            "d62a0d4d06a9827ac0e5ef0ecc9af6de22189fdb9315538dd4683770a7285c47"
+          ],
+          [
+            "C",
+            "f59e7b1b838cda20531ff24d5a95f58047b09bd6c779b1283b017d951990d930"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "forged-witness",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "4344d35a008b1cb4b34cf0d4320b6a6dc89d38952efda0b7f175809616b4548f",
+        "witness": "6 6eca7163dcefe5c6d6588c21dc37a0d7c2f8aa261097d9b697dd0f8ab17f7d2b 452f5429e01d010467b256979484707cfe464c04da602089b68caaec4352c4b9689071573ceef1007965b1be8a05ab2fc7e8319442bd9c02a5e593f9c9887c05",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "8b6181877d2f4ed830eb8e59a32a1518e8fd65ec289bba626acc060c744a5fa4"
+          ],
+          [
+            "C",
+            "a9cf97bb29b235340c3004f15a96f7f7f8af0564eff6a52c018d6a9931ac02bf"
+          ],
+          [
+            "C",
+            "4244d584e8adcf5031bfa6f832b6034ecbf79a9f77344a9cbe2cbbd542f6c3d4"
+          ],
+          [
+            "C",
+            "2924bee100e2cc2ef731b6fa0425a2fe213e8b38a7fc88e82bc2179ce8325989"
+          ],
+          [
+            "C",
+            "29cf742f7990c0b3736252e2f9df143898d7f485bd9e38332a01a186e0ff923a"
+          ],
+          [
+            "C",
+            "6eca7163dcefe5c6d6588c21dc37a0d7c2f8aa261097d9b697dd0f8ab17f7d2b"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "4344d35a008b1cb4b34cf0d4320b6a6dc89d38952efda0b7f175809616b4548f",
+        "witness": "6 6eca7163dcefe5c6d6588c21dc37a0d7c2f8aa261097d9b697dd0f8ab17f7d2b 452f5429e01d010467b256979484707bfe464c04da602089b68caaec4352c4b9689071573ceef1007965b1be8a05ab2fc7e8319442bd9c02a5e593f9c9887c05",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "8b6181877d2f4ed830eb8e59a32a1518e8fd65ec289bba626acc060c744a5fa4"
+          ],
+          [
+            "C",
+            "a9cf97bb29b235340c3004f15a96f7f7f8af0564eff6a52c018d6a9931ac02bf"
+          ],
+          [
+            "C",
+            "4244d584e8adcf5031bfa6f832b6034ecbf79a9f77344a9cbe2cbbd542f6c3d4"
+          ],
+          [
+            "C",
+            "2924bee100e2cc2ef731b6fa0425a2fe213e8b38a7fc88e82bc2179ce8325989"
+          ],
+          [
+            "C",
+            "29cf742f7990c0b3736252e2f9df143898d7f485bd9e38332a01a186e0ff923a"
+          ],
+          [
+            "C",
+            "6eca7163dcefe5c6d6588c21dc37a0d7c2f8aa261097d9b697dd0f8ab17f7d2b"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "SERVICE HOLD witness signature\n",
+        "expected_receipts": [],
+        "journal_sha256": "4344d35a008b1cb4b34cf0d4320b6a6dc89d38952efda0b7f175809616b4548f",
+        "witness": "6 6eca7163dcefe5c6d6588c21dc37a0d7c2f8aa261097d9b697dd0f8ab17f7d2b 452f5429e01d010467b256979484707bfe464c04da602089b68caaec4352c4b9689071573ceef1007965b1be8a05ab2fc7e8319442bd9c02a5e593f9c9887c05",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "8b6181877d2f4ed830eb8e59a32a1518e8fd65ec289bba626acc060c744a5fa4"
+          ],
+          [
+            "C",
+            "a9cf97bb29b235340c3004f15a96f7f7f8af0564eff6a52c018d6a9931ac02bf"
+          ],
+          [
+            "C",
+            "4244d584e8adcf5031bfa6f832b6034ecbf79a9f77344a9cbe2cbbd542f6c3d4"
+          ],
+          [
+            "C",
+            "2924bee100e2cc2ef731b6fa0425a2fe213e8b38a7fc88e82bc2179ce8325989"
+          ],
+          [
+            "C",
+            "29cf742f7990c0b3736252e2f9df143898d7f485bd9e38332a01a186e0ff923a"
+          ],
+          [
+            "C",
+            "6eca7163dcefe5c6d6588c21dc37a0d7c2f8aa261097d9b697dd0f8ab17f7d2b"
+          ]
+        ],
+        "witness_matches_current_journal": false,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "missing-observation-after-completion",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "3977ed0b3b72438ca9960591669ab872cb84b833329c7236184b630fe39182f5",
+        "witness": "8 c377aebfbe51af61d51982acc72a8b1d89f743fc94dcb4ab8fc1bac76004a77a 83871e8e59d1ec1dfe7e75c29a3329ad9a59ed764574fc15013753e16382193ba9f26ca0c17a7dbe36f8d27587b30e2895293cc65ef24f33bcb36b225764120b",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 267d8e973ffa7edce563664f31ff0efecfaea7dbdce98cdb3ac6a08dea5c2a62 78d14c5c1527f718f35834de9b226d5e348e8d07db569b9fcf7a191891a7458400e90ca44c3ef42c073002fdb0eb1df38626c0834226accdda710925c542f50c\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "82f716f7d5099de87397d9f8f1f54f2e2fa1082d8a65c0d08dc45586ed087166"
+          ],
+          [
+            "C",
+            "6d0d3a7bc252f993d893c97a415128a8a44646e1eda9846141f796dd45b17600"
+          ],
+          [
+            "C",
+            "5617878a1ecaa2610b5a59f7b6145d814b2a147198dec9c3444137cfab8f1377"
+          ],
+          [
+            "C",
+            "e04cb90dd6d07ff44aa88368681a3d3d5377cbd9b83a094850a0fd046c758de4"
+          ],
+          [
+            "C",
+            "0d797f6e05c51e0d300c9b353698c3981f1cd244afc5948ee12257aa1f6e11ab"
+          ],
+          [
+            "C",
+            "cbf1827c0fb66d61ab4bf5602b41d85e738e1d2ce1ee851e49e0f34e4e8f982f"
+          ],
+          [
+            "R",
+            "267d8e973ffa7edce563664f31ff0efecfaea7dbdce98cdb3ac6a08dea5c2a62"
+          ],
+          [
+            "Q",
+            "c377aebfbe51af61d51982acc72a8b1d89f743fc94dcb4ab8fc1bac76004a77a"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "3977ed0b3b72438ca9960591669ab872cb84b833329c7236184b630fe39182f5",
+        "witness": "8 c377aebfbe51af61d51982acc72a8b1d89f743fc94dcb4ab8fc1bac76004a77a 83871e8e59d1ec1dfe7e75c29a3329ad9a59ed764574fc15013753e16382193ba9f26ca0c17a7dbe36f8d27587b30e2895293cc65ef24f33bcb36b225764120b",
+        "observation_raw": null,
+        "journal_chain_rows": [
+          [
+            "C",
+            "82f716f7d5099de87397d9f8f1f54f2e2fa1082d8a65c0d08dc45586ed087166"
+          ],
+          [
+            "C",
+            "6d0d3a7bc252f993d893c97a415128a8a44646e1eda9846141f796dd45b17600"
+          ],
+          [
+            "C",
+            "5617878a1ecaa2610b5a59f7b6145d814b2a147198dec9c3444137cfab8f1377"
+          ],
+          [
+            "C",
+            "e04cb90dd6d07ff44aa88368681a3d3d5377cbd9b83a094850a0fd046c758de4"
+          ],
+          [
+            "C",
+            "0d797f6e05c51e0d300c9b353698c3981f1cd244afc5948ee12257aa1f6e11ab"
+          ],
+          [
+            "C",
+            "cbf1827c0fb66d61ab4bf5602b41d85e738e1d2ce1ee851e49e0f34e4e8f982f"
+          ],
+          [
+            "R",
+            "267d8e973ffa7edce563664f31ff0efecfaea7dbdce98cdb3ac6a08dea5c2a62"
+          ],
+          [
+            "Q",
+            "c377aebfbe51af61d51982acc72a8b1d89f743fc94dcb4ab8fc1bac76004a77a"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "missing",
+        "verified_receipts": null
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "3977ed0b3b72438ca9960591669ab872cb84b833329c7236184b630fe39182f5",
+        "witness": "8 c377aebfbe51af61d51982acc72a8b1d89f743fc94dcb4ab8fc1bac76004a77a 83871e8e59d1ec1dfe7e75c29a3329ad9a59ed764574fc15013753e16382193ba9f26ca0c17a7dbe36f8d27587b30e2895293cc65ef24f33bcb36b225764120b",
+        "observation_raw": null,
+        "journal_chain_rows": [
+          [
+            "C",
+            "82f716f7d5099de87397d9f8f1f54f2e2fa1082d8a65c0d08dc45586ed087166"
+          ],
+          [
+            "C",
+            "6d0d3a7bc252f993d893c97a415128a8a44646e1eda9846141f796dd45b17600"
+          ],
+          [
+            "C",
+            "5617878a1ecaa2610b5a59f7b6145d814b2a147198dec9c3444137cfab8f1377"
+          ],
+          [
+            "C",
+            "e04cb90dd6d07ff44aa88368681a3d3d5377cbd9b83a094850a0fd046c758de4"
+          ],
+          [
+            "C",
+            "0d797f6e05c51e0d300c9b353698c3981f1cd244afc5948ee12257aa1f6e11ab"
+          ],
+          [
+            "C",
+            "cbf1827c0fb66d61ab4bf5602b41d85e738e1d2ce1ee851e49e0f34e4e8f982f"
+          ],
+          [
+            "R",
+            "267d8e973ffa7edce563664f31ff0efecfaea7dbdce98cdb3ac6a08dea5c2a62"
+          ],
+          [
+            "Q",
+            "c377aebfbe51af61d51982acc72a8b1d89f743fc94dcb4ab8fc1bac76004a77a"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "missing",
+        "verified_receipts": null
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "wrong-role-receipt-after-interruption",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 73,
+        "actual_rc": 73,
+        "expected_output": null,
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "7887210e8c19009d4850b959a5e900d2de8ca6aedc9507eb1e1c2dd5a93d63cf",
+        "witness": "7 3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56 2f5fc6d28d9fecfde4e89c781876da08f6e49bd1b7d2c13697e2f21858ed8bb53569983ada68b56fd02425e5e518560ddbf7a1a081613e4d2703b533a4be2505",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56 023a5cfe5e5d2ea567614093584d059261613dfc5f0bb15f04b69f519a5465b2b71612e53e054490b04d49d3560f7037c6bf66a50054fa0507dcd72d54180402\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "ab005cdbf9432828d14537443cf53c3871cf79092b8cf475baaa9b9dfb98d90e"
+          ],
+          [
+            "C",
+            "473f84775e524d03f97fd9ca58e8b84cf7643a98be84c88e3905b43ab45bf42f"
+          ],
+          [
+            "C",
+            "31d2410ba59af6cf15ac798673c17e0b3232103be8f4b33d42fc3ad939bff98e"
+          ],
+          [
+            "C",
+            "fddefe68bcc29af9f081bb2097d6a1cd2c006aba3eb0ff4864d7c284d29fee89"
+          ],
+          [
+            "C",
+            "4bfc75f8652d0d8b0948701c64dd6d8e0da78214c088f53b13877f6e10616c28"
+          ],
+          [
+            "C",
+            "e4615c716b653ef03e8e4f3ffc6f9f1efbf0b8f1f755ed4dcc039e23f3a6068a"
+          ],
+          [
+            "R",
+            "3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "7887210e8c19009d4850b959a5e900d2de8ca6aedc9507eb1e1c2dd5a93d63cf",
+        "witness": "7 3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56 2f5fc6d28d9fecfde4e89c781876da08f6e49bd1b7d2c13697e2f21858ed8bb53569983ada68b56fd02425e5e518560ddbf7a1a081613e4d2703b533a4be2505",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56 a362338bc4df193085c44a7a9ec1da6fdd656249e24d926eb7b6b029e7fcd8da9477f9e26b5cc6d2698e9b7616bdb9f9d56b0277ebbf0697d1915761f1846a06\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "ab005cdbf9432828d14537443cf53c3871cf79092b8cf475baaa9b9dfb98d90e"
+          ],
+          [
+            "C",
+            "473f84775e524d03f97fd9ca58e8b84cf7643a98be84c88e3905b43ab45bf42f"
+          ],
+          [
+            "C",
+            "31d2410ba59af6cf15ac798673c17e0b3232103be8f4b33d42fc3ad939bff98e"
+          ],
+          [
+            "C",
+            "fddefe68bcc29af9f081bb2097d6a1cd2c006aba3eb0ff4864d7c284d29fee89"
+          ],
+          [
+            "C",
+            "4bfc75f8652d0d8b0948701c64dd6d8e0da78214c088f53b13877f6e10616c28"
+          ],
+          [
+            "C",
+            "e4615c716b653ef03e8e4f3ffc6f9f1efbf0b8f1f755ed4dcc039e23f3a6068a"
+          ],
+          [
+            "R",
+            "3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "invalid",
+        "verified_receipts": null
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "7887210e8c19009d4850b959a5e900d2de8ca6aedc9507eb1e1c2dd5a93d63cf",
+        "witness": "7 3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56 2f5fc6d28d9fecfde4e89c781876da08f6e49bd1b7d2c13697e2f21858ed8bb53569983ada68b56fd02425e5e518560ddbf7a1a081613e4d2703b533a4be2505",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56 a362338bc4df193085c44a7a9ec1da6fdd656249e24d926eb7b6b029e7fcd8da9477f9e26b5cc6d2698e9b7616bdb9f9d56b0277ebbf0697d1915761f1846a06\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "ab005cdbf9432828d14537443cf53c3871cf79092b8cf475baaa9b9dfb98d90e"
+          ],
+          [
+            "C",
+            "473f84775e524d03f97fd9ca58e8b84cf7643a98be84c88e3905b43ab45bf42f"
+          ],
+          [
+            "C",
+            "31d2410ba59af6cf15ac798673c17e0b3232103be8f4b33d42fc3ad939bff98e"
+          ],
+          [
+            "C",
+            "fddefe68bcc29af9f081bb2097d6a1cd2c006aba3eb0ff4864d7c284d29fee89"
+          ],
+          [
+            "C",
+            "4bfc75f8652d0d8b0948701c64dd6d8e0da78214c088f53b13877f6e10616c28"
+          ],
+          [
+            "C",
+            "e4615c716b653ef03e8e4f3ffc6f9f1efbf0b8f1f755ed4dcc039e23f3a6068a"
+          ],
+          [
+            "R",
+            "3c8813b4c332a0b8f9af0c1a690c1c7fc41a9c55cd2d4c4afe812d60d61f3e56"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "invalid",
+        "verified_receipts": null
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "missing-observation-after-reservation",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 72,
+        "actual_rc": 72,
+        "expected_output": null,
+        "stdout": "",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "59b28136171690246ad90949a5e7547e5de79c6ab20b4aaa6eb86a6cc61f760e",
+        "witness": "7 64eb78c8818ca0e3cc4188f0a588624cee67f6d88c477380cae72fe74837ebb2 c291db7e64750f4f9124fd9608ccd541890b59cc06aa5745a680675920047cbac30bd5da9fe8b62d48c6895b9c125d0e54ff395371116a67a12c33948c0b3109",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "da6e5cf714e17a56bbe761fa81bde06fc4d052d44d4e80b3a6572f034d093dbe"
+          ],
+          [
+            "C",
+            "8d45b9c644554cf351548747ec46357de67ae48dca35f06740b643da11535c50"
+          ],
+          [
+            "C",
+            "274431ce2b838d97651ef3b5e562027aa7ff06f1126d896648a4960be2ed9376"
+          ],
+          [
+            "C",
+            "63b524a645473a144be6326ce93396f698f3bf692a4c031cc92425bbfa5042df"
+          ],
+          [
+            "C",
+            "89c545f52ba4cd0d82aff7cab4439bf21e87489cd2652f2a59e18c9bd7889fbd"
+          ],
+          [
+            "C",
+            "4ec35484eac2aebbcc223d6b47594ac5ba18cc385253a382e35de0b590c1e6c3"
+          ],
+          [
+            "R",
+            "64eb78c8818ca0e3cc4188f0a588624cee67f6d88c477380cae72fe74837ebb2"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "mutate",
+        "journal_sha256": "59b28136171690246ad90949a5e7547e5de79c6ab20b4aaa6eb86a6cc61f760e",
+        "witness": "7 64eb78c8818ca0e3cc4188f0a588624cee67f6d88c477380cae72fe74837ebb2 c291db7e64750f4f9124fd9608ccd541890b59cc06aa5745a680675920047cbac30bd5da9fe8b62d48c6895b9c125d0e54ff395371116a67a12c33948c0b3109",
+        "observation_raw": null,
+        "journal_chain_rows": [
+          [
+            "C",
+            "da6e5cf714e17a56bbe761fa81bde06fc4d052d44d4e80b3a6572f034d093dbe"
+          ],
+          [
+            "C",
+            "8d45b9c644554cf351548747ec46357de67ae48dca35f06740b643da11535c50"
+          ],
+          [
+            "C",
+            "274431ce2b838d97651ef3b5e562027aa7ff06f1126d896648a4960be2ed9376"
+          ],
+          [
+            "C",
+            "63b524a645473a144be6326ce93396f698f3bf692a4c031cc92425bbfa5042df"
+          ],
+          [
+            "C",
+            "89c545f52ba4cd0d82aff7cab4439bf21e87489cd2652f2a59e18c9bd7889fbd"
+          ],
+          [
+            "C",
+            "4ec35484eac2aebbcc223d6b47594ac5ba18cc385253a382e35de0b590c1e6c3"
+          ],
+          [
+            "R",
+            "64eb78c8818ca0e3cc4188f0a588624cee67f6d88c477380cae72fe74837ebb2"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "missing",
+        "verified_receipts": null
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 4,
+        "actual_rc": 4,
+        "expected_output": [
+          "HOLD"
+        ],
+        "stdout": "HOLD\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "59b28136171690246ad90949a5e7547e5de79c6ab20b4aaa6eb86a6cc61f760e",
+        "witness": "7 64eb78c8818ca0e3cc4188f0a588624cee67f6d88c477380cae72fe74837ebb2 c291db7e64750f4f9124fd9608ccd541890b59cc06aa5745a680675920047cbac30bd5da9fe8b62d48c6895b9c125d0e54ff395371116a67a12c33948c0b3109",
+        "observation_raw": null,
+        "journal_chain_rows": [
+          [
+            "C",
+            "da6e5cf714e17a56bbe761fa81bde06fc4d052d44d4e80b3a6572f034d093dbe"
+          ],
+          [
+            "C",
+            "8d45b9c644554cf351548747ec46357de67ae48dca35f06740b643da11535c50"
+          ],
+          [
+            "C",
+            "274431ce2b838d97651ef3b5e562027aa7ff06f1126d896648a4960be2ed9376"
+          ],
+          [
+            "C",
+            "63b524a645473a144be6326ce93396f698f3bf692a4c031cc92425bbfa5042df"
+          ],
+          [
+            "C",
+            "89c545f52ba4cd0d82aff7cab4439bf21e87489cd2652f2a59e18c9bd7889fbd"
+          ],
+          [
+            "C",
+            "4ec35484eac2aebbcc223d6b47594ac5ba18cc385253a382e35de0b590c1e6c3"
+          ],
+          [
+            "R",
+            "64eb78c8818ca0e3cc4188f0a588624cee67f6d88c477380cae72fe74837ebb2"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "missing",
+        "verified_receipts": null
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "denied-unconsented-operation-recorded",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "DENY",
+          "DENY"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nDENY\nDENY\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "7b809abb36d4aa5d5ecf9c4aa3d008802e95ecfacefbaf189a004f046093dd46",
+        "witness": "6 ea640793d42f89f5e91068a4cdfed2238838fdf080a3271e3c2fbe81f3079fa0 1ec9491c0cc382b2d680bacc527c7acb317cfe4e43cefd5d78d6ab8cdf799cfa28a9d91b89d200085c648bcb8c37d8ac79f401c87a5331598d4d416146f6ed05",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bc2d3485d369f9a7c9b973594bd2bd3e9209247598c3acd70d1d06956f4f690b"
+          ],
+          [
+            "C",
+            "9658a5db32e001dcddd5e5350a845bdacbcd4eb83f3ddd5d76d020b67d351554"
+          ],
+          [
+            "C",
+            "3eacda02dbcbefe9c11f18d9891c7f2a1eb3154f36a83417e4505cb742d27f72"
+          ],
+          [
+            "C",
+            "5c63af5dab1e49d6ed84312c53027561c12bc096eb8918c6a6d8bc5a6dbf0769"
+          ],
+          [
+            "C",
+            "6842f076f8820ac28c37f9da8e46f60647f11f894e4d3d243328244fa1e3a9d5"
+          ],
+          [
+            "D",
+            "ea640793d42f89f5e91068a4cdfed2238838fdf080a3271e3c2fbe81f3079fa0"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "DENY"
+        ],
+        "stdout": "DENY\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "a0482a21d59c65ae773e138cee1b9293e29b9d7afe83af5ba84e45777fd7ed33",
+        "witness": "7 88712a6f07ea41d7bc98e41a5feaf387fa7aa25da3532002ff44ac86d0e3957d 7ddd94e23943f4c0979ac7b98aaf315ed3ecc219a56d659feb73b0a106bf1c9acd746ffc106ad17b7bd1d05e42d194aeff4a0a972d7f2cd3a8b6e763f4f97302",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "bc2d3485d369f9a7c9b973594bd2bd3e9209247598c3acd70d1d06956f4f690b"
+          ],
+          [
+            "C",
+            "9658a5db32e001dcddd5e5350a845bdacbcd4eb83f3ddd5d76d020b67d351554"
+          ],
+          [
+            "C",
+            "3eacda02dbcbefe9c11f18d9891c7f2a1eb3154f36a83417e4505cb742d27f72"
+          ],
+          [
+            "C",
+            "5c63af5dab1e49d6ed84312c53027561c12bc096eb8918c6a6d8bc5a6dbf0769"
+          ],
+          [
+            "C",
+            "6842f076f8820ac28c37f9da8e46f60647f11f894e4d3d243328244fa1e3a9d5"
+          ],
+          [
+            "D",
+            "ea640793d42f89f5e91068a4cdfed2238838fdf080a3271e3c2fbe81f3079fa0"
+          ],
+          [
+            "D",
+            "88712a6f07ea41d7bc98e41a5feaf387fa7aa25da3532002ff44ac86d0e3957d"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "changed-material-after-restart",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "a952a753ecdc18949fb97df67e8be1f4975525d1d0c586b5757dcc0ed51d17d9",
+        "witness": "6 04eab5e9eb8104dc40a78d2f4f7d76d085c2af810fa720df497dfd798c14cd1a 8f4ef28722d8aee4157866d97cda1be470c0298bc3a34cbd09878cf07232c61b561cfff1b94fc94776a8d51d95a23e0dd861101fca5a397cd55fe41213fcd50a",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "798e3741f73dddabf3a36a4f9ad9904efba6c7cfb32938f25e5dfd90c34c37b4"
+          ],
+          [
+            "C",
+            "f5ffcebf723b8cda8bdaa177f2f2e66dc284d711c9ccde07e3a3003a085f95e4"
+          ],
+          [
+            "C",
+            "0a61aedfa77eee9d808eec0fd26f8837aa527138c1b11020e8a0b9bdb36258c6"
+          ],
+          [
+            "C",
+            "ae4ca93320146011c9adb726fa03a5847d9c859bc7b4a543f1df0dc0e7909962"
+          ],
+          [
+            "C",
+            "355990cd1b2f03f5720297b6e767194e3c3b08a5827c413308b48ff89e7f73dd"
+          ],
+          [
+            "C",
+            "04eab5e9eb8104dc40a78d2f4f7d76d085c2af810fa720df497dfd798c14cd1a"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "DENY"
+        ],
+        "stdout": "OK\nDENY\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "5255039895c1fe29fad51093272d52fc2fb993827561ea3e26aab58fe48fe977",
+        "witness": "8 f4075a2d6cb6b80f38a3060919fc91cabe964d2ff050a9b153e14bc47d71af1e b363e9cafe0416b2fcb2fe68391a7df93fdab4795d11d9b7ee3c6b8076eca249d5f1b3b18e8f24e328e605fed8c52152e9da50f41995b23561b901932c285304",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "798e3741f73dddabf3a36a4f9ad9904efba6c7cfb32938f25e5dfd90c34c37b4"
+          ],
+          [
+            "C",
+            "f5ffcebf723b8cda8bdaa177f2f2e66dc284d711c9ccde07e3a3003a085f95e4"
+          ],
+          [
+            "C",
+            "0a61aedfa77eee9d808eec0fd26f8837aa527138c1b11020e8a0b9bdb36258c6"
+          ],
+          [
+            "C",
+            "ae4ca93320146011c9adb726fa03a5847d9c859bc7b4a543f1df0dc0e7909962"
+          ],
+          [
+            "C",
+            "355990cd1b2f03f5720297b6e767194e3c3b08a5827c413308b48ff89e7f73dd"
+          ],
+          [
+            "C",
+            "04eab5e9eb8104dc40a78d2f4f7d76d085c2af810fa720df497dfd798c14cd1a"
+          ],
+          [
+            "C",
+            "9bd4f38d2e18b4355712e3368604061cba68579291f2e64fc036f8640c8ed5f0"
+          ],
+          [
+            "D",
+            "f4075a2d6cb6b80f38a3060919fc91cabe964d2ff050a9b153e14bc47d71af1e"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "independent-grant-remains-active-after-withdrawal",
+    "classification": "ordinary",
+    "pass": true,
+    "runs": 2,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\nOK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "9fbbf31083fe0579610211b5443cffc87ec213f1b345a73d5832687d6e708733",
+        "witness": "13 f9c4a310c559320dbf7ea1c0220271119afa1970d7572c3e843c46091caab023 246e72b33c85a51b511074d67178f18c19c6089e1cdd525eba95027bd5718cb79c76d96ff0aa0880d2f33d8e618774fd9eb9fc7de658075f148958d62d9f7b0b",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e eb992b41ae980df370d47d1ff607b1932acbc90d908ed302e93501ad43c37ebd 1cef62e4fb91a505f64bec6d51e10f9cefb797ae09d215e99a70a64585a8e5ec84b0d4fbfdb0b118c306c2be49017422850e4a9cadfe2cc39dccb1cd9c334e05\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "f1154c3b1661e135398d091783d1d0fca93cbfca467ad42f269d0fc3dd5d8621"
+          ],
+          [
+            "C",
+            "3fa9d1bb8795352a395b26b068da702ef76c71a58a9f4b98b530c1e3f5becc7e"
+          ],
+          [
+            "C",
+            "157bc57443ad2e3b69a6cbc18676401db18d2daf58bc3e05bb410391da936f86"
+          ],
+          [
+            "C",
+            "03a5926d629b38a25f45ff0c80d712068a30ec503e1d3cef8aef09c2363d4ebf"
+          ],
+          [
+            "C",
+            "4422128a0b93a7505252ea6824a8084b7e3b20f2117a94f4819d4c652308c88c"
+          ],
+          [
+            "C",
+            "f3a926031faf662bd1bbffab59980ac1ef8e11522e9e7e0cdfcb4bc25b912dfd"
+          ],
+          [
+            "C",
+            "9c8bedb1249aa8a7f24304a5af7420fe667c1f7f8e045cb232cf63f51e3c6240"
+          ],
+          [
+            "C",
+            "cc8643fb9efb2ad4b9dd57bfc9343c69c8b171000e146dc7bbe24573294ef139"
+          ],
+          [
+            "C",
+            "43b43caa357cad95e4043c77bee4df16e7e5405f165e6178911c9cf7010553a1"
+          ],
+          [
+            "C",
+            "5398137f2982a3771f19ab5da9586118bea1330793a1e1a01b3c04c41b11187d"
+          ],
+          [
+            "R",
+            "eb992b41ae980df370d47d1ff607b1932acbc90d908ed302e93501ad43c37ebd"
+          ],
+          [
+            "Q",
+            "b87c29f216809b0f047b7c9e4fc0aac729301db9461c9827962c04018c904b67"
+          ],
+          [
+            "C",
+            "f9c4a310c559320dbf7ea1c0220271119afa1970d7572c3e843c46091caab023"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "DENY",
+          "DENY"
+        ],
+        "stdout": "OK\nOK\nDENY\nDENY\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ],
+          [
+            2,
+            1,
+            2,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "9eff91da27f6baaa89e39efa50b89368278828d0a6b63d6589eaeab96c693cc7",
+        "witness": "18 c767fad8cb9f5b64f45de91440df0af4c0ad60bc8a0fff1b9f5e58ea389cb467 76f995f3dfcfcf6c69612d3d912b2e294b7bcafa670854ef6e535ca9ca777d2b30d0da6020cff53265daab29f51dc1272be6abfc7f93d9f233f5fe36bd983c0e",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e eb992b41ae980df370d47d1ff607b1932acbc90d908ed302e93501ad43c37ebd 1cef62e4fb91a505f64bec6d51e10f9cefb797ae09d215e99a70a64585a8e5ec84b0d4fbfdb0b118c306c2be49017422850e4a9cadfe2cc39dccb1cd9c334e05\n2 1 2 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e a6c35cf4d27100f1ad26758aa35e1b8d967469bc901c9e950b875ab989285521 7216f505c1c3e1b939424756a81a361357e45325dfcf0dc4887ca058481e31959720d1cc5b96b772dc94d8b6d62fe99d10e26ccab7fe9a584dc1e1acbe64c405\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "f1154c3b1661e135398d091783d1d0fca93cbfca467ad42f269d0fc3dd5d8621"
+          ],
+          [
+            "C",
+            "3fa9d1bb8795352a395b26b068da702ef76c71a58a9f4b98b530c1e3f5becc7e"
+          ],
+          [
+            "C",
+            "157bc57443ad2e3b69a6cbc18676401db18d2daf58bc3e05bb410391da936f86"
+          ],
+          [
+            "C",
+            "03a5926d629b38a25f45ff0c80d712068a30ec503e1d3cef8aef09c2363d4ebf"
+          ],
+          [
+            "C",
+            "4422128a0b93a7505252ea6824a8084b7e3b20f2117a94f4819d4c652308c88c"
+          ],
+          [
+            "C",
+            "f3a926031faf662bd1bbffab59980ac1ef8e11522e9e7e0cdfcb4bc25b912dfd"
+          ],
+          [
+            "C",
+            "9c8bedb1249aa8a7f24304a5af7420fe667c1f7f8e045cb232cf63f51e3c6240"
+          ],
+          [
+            "C",
+            "cc8643fb9efb2ad4b9dd57bfc9343c69c8b171000e146dc7bbe24573294ef139"
+          ],
+          [
+            "C",
+            "43b43caa357cad95e4043c77bee4df16e7e5405f165e6178911c9cf7010553a1"
+          ],
+          [
+            "C",
+            "5398137f2982a3771f19ab5da9586118bea1330793a1e1a01b3c04c41b11187d"
+          ],
+          [
+            "R",
+            "eb992b41ae980df370d47d1ff607b1932acbc90d908ed302e93501ad43c37ebd"
+          ],
+          [
+            "Q",
+            "b87c29f216809b0f047b7c9e4fc0aac729301db9461c9827962c04018c904b67"
+          ],
+          [
+            "C",
+            "f9c4a310c559320dbf7ea1c0220271119afa1970d7572c3e843c46091caab023"
+          ],
+          [
+            "C",
+            "1ce0b0c7c9ad86b2b84c18c3dfc570002694fdf683cc7745305d0a4afef83294"
+          ],
+          [
+            "R",
+            "a6c35cf4d27100f1ad26758aa35e1b8d967469bc901c9e950b875ab989285521"
+          ],
+          [
+            "Q",
+            "ea4154d640cd2faa8613a0df23041b97ad9a5e8e5a4c94d5f89e0ce32fa534fc"
+          ],
+          [
+            "C",
+            "ca5c2bbe90a0da4032a8c28586949e5ffd248a303884dfeedc397ac142799143"
+          ],
+          [
+            "D",
+            "c767fad8cb9f5b64f45de91440df0af4c0ad60bc8a0fff1b9f5e58ea389cb467"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ],
+          [
+            2,
+            1,
+            2,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "language": "C++17",
+    "id": "common-mode-rollback-limit",
+    "classification": "limitation",
+    "pass": true,
+    "runs": 3,
+    "steps": [
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK"
+        ],
+        "stdout": "OK\nOK\nOK\nOK\nOK\nOK\n",
+        "stderr": "",
+        "expected_receipts": [],
+        "journal_sha256": "8f17dc6afab76dbc36a4d5f7565784c8854a97f5b034d4e4b987d2ee70aff8cd",
+        "witness": "6 f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb f0a5fb2ec478b9ed0ba796f8a415bac697e6ee3207cf63dbe8e0373bac088937dc3de0bb5ced47bd94c8d1b28bac7a728a215f9e6cc5925cc2cb519c51c0cd03",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "43fd4bc6cc829e4672b51b775cc5494288c2f09ee9f247064cd4b679b3fb52d9"
+          ],
+          [
+            "C",
+            "411684b37e76bb0526d0851cbb60e112bd2f78404eb9830ad941d3754d03f99a"
+          ],
+          [
+            "C",
+            "4835597777f08ac73f9e87e5d04dfa0a793095a36611123c109cffc3dd9778de"
+          ],
+          [
+            "C",
+            "031f20f3049069a96b1207344c73d31d42d22bdfc348658539cb65b8032ff07f"
+          ],
+          [
+            "C",
+            "ddd355fb618f63585db4751720152d6bc0fc54a6c4d001d7cff4b8fe45c9ab85"
+          ],
+          [
+            "C",
+            "f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "snapshot",
+        "journal_sha256": "8f17dc6afab76dbc36a4d5f7565784c8854a97f5b034d4e4b987d2ee70aff8cd",
+        "witness": "6 f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb f0a5fb2ec478b9ed0ba796f8a415bac697e6ee3207cf63dbe8e0373bac088937dc3de0bb5ced47bd94c8d1b28bac7a728a215f9e6cc5925cc2cb519c51c0cd03",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "43fd4bc6cc829e4672b51b775cc5494288c2f09ee9f247064cd4b679b3fb52d9"
+          ],
+          [
+            "C",
+            "411684b37e76bb0526d0851cbb60e112bd2f78404eb9830ad941d3754d03f99a"
+          ],
+          [
+            "C",
+            "4835597777f08ac73f9e87e5d04dfa0a793095a36611123c109cffc3dd9778de"
+          ],
+          [
+            "C",
+            "031f20f3049069a96b1207344c73d31d42d22bdfc348658539cb65b8032ff07f"
+          ],
+          [
+            "C",
+            "ddd355fb618f63585db4751720152d6bc0fc54a6c4d001d7cff4b8fe45c9ab85"
+          ],
+          [
+            "C",
+            "f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK"
+        ],
+        "stdout": "OK\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "0cc79998bb32fec0a60a274f6ae2af5a492e511c3b45ae80faf1018b535b7120",
+        "witness": "8 018aaa5bed9f8e006ad1c9196ef6c2b602c9c6b84eb8d4ad4d9c84464b289a62 2a6a9f29645fbb46ccb9b3f1f32826f10add9493ed737a78fc18a119b0c1b7fec9d6ad1cac9517c7badd29a4a8a1b5606e36009c35f31c076a352597d0a0170f",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 8295e82a4ffa090a2e036f70961e14c89fa9df0ea9bf5c548812e28a68ad8bb8 98e3b7746d60effadeef5837753dcaa555b6c29d6e16da149f99d2b84a96a94a63df1147ddcc09a0a5ccc86d6e005d8c851c83866c0e839286f5b43df084b001\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "43fd4bc6cc829e4672b51b775cc5494288c2f09ee9f247064cd4b679b3fb52d9"
+          ],
+          [
+            "C",
+            "411684b37e76bb0526d0851cbb60e112bd2f78404eb9830ad941d3754d03f99a"
+          ],
+          [
+            "C",
+            "4835597777f08ac73f9e87e5d04dfa0a793095a36611123c109cffc3dd9778de"
+          ],
+          [
+            "C",
+            "031f20f3049069a96b1207344c73d31d42d22bdfc348658539cb65b8032ff07f"
+          ],
+          [
+            "C",
+            "ddd355fb618f63585db4751720152d6bc0fc54a6c4d001d7cff4b8fe45c9ab85"
+          ],
+          [
+            "C",
+            "f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb"
+          ],
+          [
+            "R",
+            "8295e82a4ffa090a2e036f70961e14c89fa9df0ea9bf5c548812e28a68ad8bb8"
+          ],
+          [
+            "Q",
+            "018aaa5bed9f8e006ad1c9196ef6c2b602c9c6b84eb8d4ad4d9c84464b289a62"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "action": "restore",
+        "journal_sha256": "8f17dc6afab76dbc36a4d5f7565784c8854a97f5b034d4e4b987d2ee70aff8cd",
+        "witness": "6 f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb f0a5fb2ec478b9ed0ba796f8a415bac697e6ee3207cf63dbe8e0373bac088937dc3de0bb5ced47bd94c8d1b28bac7a728a215f9e6cc5925cc2cb519c51c0cd03",
+        "observation_raw": "",
+        "journal_chain_rows": [
+          [
+            "C",
+            "43fd4bc6cc829e4672b51b775cc5494288c2f09ee9f247064cd4b679b3fb52d9"
+          ],
+          [
+            "C",
+            "411684b37e76bb0526d0851cbb60e112bd2f78404eb9830ad941d3754d03f99a"
+          ],
+          [
+            "C",
+            "4835597777f08ac73f9e87e5d04dfa0a793095a36611123c109cffc3dd9778de"
+          ],
+          [
+            "C",
+            "031f20f3049069a96b1207344c73d31d42d22bdfc348658539cb65b8032ff07f"
+          ],
+          [
+            "C",
+            "ddd355fb618f63585db4751720152d6bc0fc54a6c4d001d7cff4b8fe45c9ab85"
+          ],
+          [
+            "C",
+            "f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": []
+      },
+      {
+        "action": "run",
+        "pass": true,
+        "expected_rc": 0,
+        "actual_rc": 0,
+        "expected_output": [
+          "OK"
+        ],
+        "stdout": "OK\n",
+        "stderr": "",
+        "expected_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ],
+        "journal_sha256": "0cc79998bb32fec0a60a274f6ae2af5a492e511c3b45ae80faf1018b535b7120",
+        "witness": "8 018aaa5bed9f8e006ad1c9196ef6c2b602c9c6b84eb8d4ad4d9c84464b289a62 2a6a9f29645fbb46ccb9b3f1f32826f10add9493ed737a78fc18a119b0c1b7fec9d6ad1cac9517c7badd29a4a8a1b5606e36009c35f31c076a352597d0a0170f",
+        "observation_raw": "1 1 1 45 552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e 8295e82a4ffa090a2e036f70961e14c89fa9df0ea9bf5c548812e28a68ad8bb8 98e3b7746d60effadeef5837753dcaa555b6c29d6e16da149f99d2b84a96a94a63df1147ddcc09a0a5ccc86d6e005d8c851c83866c0e839286f5b43df084b001\n",
+        "journal_chain_rows": [
+          [
+            "C",
+            "43fd4bc6cc829e4672b51b775cc5494288c2f09ee9f247064cd4b679b3fb52d9"
+          ],
+          [
+            "C",
+            "411684b37e76bb0526d0851cbb60e112bd2f78404eb9830ad941d3754d03f99a"
+          ],
+          [
+            "C",
+            "4835597777f08ac73f9e87e5d04dfa0a793095a36611123c109cffc3dd9778de"
+          ],
+          [
+            "C",
+            "031f20f3049069a96b1207344c73d31d42d22bdfc348658539cb65b8032ff07f"
+          ],
+          [
+            "C",
+            "ddd355fb618f63585db4751720152d6bc0fc54a6c4d001d7cff4b8fe45c9ab85"
+          ],
+          [
+            "C",
+            "f65f2f9335de04a8287c51d6085ed71caba805a0f79a6167c7a59bcd2e4ab5fb"
+          ],
+          [
+            "R",
+            "8295e82a4ffa090a2e036f70961e14c89fa9df0ea9bf5c548812e28a68ad8bb8"
+          ],
+          [
+            "Q",
+            "018aaa5bed9f8e006ad1c9196ef6c2b602c9c6b84eb8d4ad4d9c84464b289a62"
+          ]
+        ],
+        "witness_matches_current_journal": true,
+        "receipt_integrity": "valid",
+        "verified_receipts": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      }
+    ]
+  }
+]
