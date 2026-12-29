@@ -6,7 +6,7 @@ from pathlib import Path
 from fixture_inputs import P,X,BLOBS
 
 def run_gate(exe,state,commands,root,tag):
-    script=state/"trusted-"+tag+".txt"
+    script=state/("trusted-"+tag+".txt")
     script.write_text("".join(c+"\n" for c in commands))
     return subprocess.run(exe+["b2-fixture",str(state/"journal"),str(state/"witness"/"head"),str(state/"consumer"/"receipts"),
                                str(root/"services.py"),str(script),"none"],capture_output=True,text=True,timeout=40)
