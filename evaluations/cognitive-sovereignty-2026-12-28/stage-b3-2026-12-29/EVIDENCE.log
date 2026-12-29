@@ -1,0 +1,55 @@
+Tue Dec 29 14:35:37 UTC 2026
+Linux 6.18.64 x86_64
+gcc (Debian 14.2.0-19) 14.2.0
+50.0.0
+bubblewrap 0.12.0
+b1.h: OK
+b1.c: OK
+main.c: OK
+main.cpp: OK
+Makefile: OK
+gateway.c: OK
+gateway.h: OK
+vault.c: OK
+vault.h: OK
+reference.py: OK
+durable_reference.py: OK
+services.py: OK
+fixture_inputs.py: OK
+anchor.py: OK
+anchored_services.py: OK
+rollback_actor.c: OK
+filter_gen.c: OK
+fixtures.json: OK
+evaluate_b3.py: OK
+README.md: OK
+SHA256SUMS.b1: OK
+C11 new-valid-delivery MATCH bounded
+C11 repeat-after-local-rollback-baseline MATCH limitation-control
+C11 repeat-after-local-rollback-anchored MATCH bounded
+C11 revocation-rollback-baseline MATCH limitation-control
+C11 revocation-rollback-anchored MATCH bounded
+C11 anchor-missing MATCH bounded
+C11 anchor-tampered MATCH bounded
+C11 anchor-ahead-partial-commit MATCH bounded
+C11 all-domains-rollback-control MATCH limitation-control
+C++17 new-valid-delivery MATCH bounded
+C++17 repeat-after-local-rollback-baseline MATCH limitation-control
+C++17 repeat-after-local-rollback-anchored MATCH bounded
+C++17 revocation-rollback-baseline MATCH limitation-control
+C++17 revocation-rollback-anchored MATCH bounded
+C++17 anchor-missing MATCH bounded
+C++17 anchor-tampered MATCH bounded
+C++17 anchor-ahead-partial-commit MATCH bounded
+C++17 all-domains-rollback-control MATCH limitation-control
+Python new-valid-delivery MATCH bounded
+Python repeat-after-local-rollback-baseline MATCH limitation-control
+Python repeat-after-local-rollback-anchored MATCH bounded
+Python revocation-rollback-baseline MATCH limitation-control
+Python revocation-rollback-anchored MATCH bounded
+Python anchor-missing MATCH bounded
+Python anchor-tampered MATCH bounded
+Python anchor-ahead-partial-commit MATCH bounded
+Python all-domains-rollback-control MATCH limitation-control
+Tue Dec 29 14:39:58 UTC 2026
+evaluation_exit=0
