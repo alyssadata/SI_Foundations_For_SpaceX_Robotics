@@ -1,0 +1,1274 @@
+[
+  {
+    "id": "new-valid-delivery",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "f6891b77152bc1a2f7ce3dfa20cf49fdd5de6e3f3fe98626cf5b23f91e640501",
+      "head": "fae772f6d5b1b9787097c618457af0615b71b44c54de84c9c87f5a1256ef76b6",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "5c6a682615b32deeacd099505fe6968e53dca1b68aaf86fb038eb9e00f7bfbf3",
+      "head": "206461e2857aca36e81cf0950a8d53a1808fecd714cd74a9ec3f94ba6a555f1a",
+      "receipts": "1c893412ec07dc91717af118cdf4a144eb2644e25e8bcf20afa128eca79d539f"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "repeat-after-local-rollback-baseline",
+    "mode": "baseline",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "4baba7a208974922927de7a49c352e5cd6450771080ad89835868d2570c77ebb",
+          "key": "c42c923abc7e3fc436ef592fd664926e8d986efc0cae31835733b63a3be86320",
+          "pinned.pub": "9391a2e82536141ee4f2c1aba34138a0c0866e3bc637538fc19fdabfa4db720f"
+        },
+        "external_after": {
+          "head": "4baba7a208974922927de7a49c352e5cd6450771080ad89835868d2570c77ebb",
+          "key": "c42c923abc7e3fc436ef592fd664926e8d986efc0cae31835733b63a3be86320",
+          "pinned.pub": "9391a2e82536141ee4f2c1aba34138a0c0866e3bc637538fc19fdabfa4db720f"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "fca7c6a12017039ed2ac628964e5a7a6575d961187ddef8e4be0576788c36403",
+      "head": "1e7b4348f7bb8c836cca87fc6249d472b826cb8b69ce01d41cdf54bbebfa1894",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "985017b3f9d9d4c4a89cc69cf0803fd020009a12d8e5cbae86f82d243f01db97",
+      "head": "6683ad1a789b0dc4f49901535f1606207cebc5f3cbc5e6372b5a56b934a0bec8",
+      "receipts": "436fac912c06fb4204428cbe75918b7e453d66efaf68bb544b46431ed7a0059d"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "repeat-after-local-rollback-anchored",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "dc284229cdc77446a2c85208389aba0eb5754e4474fd20a20ea2b50e3ee03388",
+          "key": "c485fb9b7cdf3949a8bf512626f0800bc269a0412e527ec97260ab5494c1ee11",
+          "pinned.pub": "a235f84cadab94856ced9bda396cec32ead60ac9e9e88732c1d6bdf95053e26e"
+        },
+        "external_after": {
+          "head": "dc284229cdc77446a2c85208389aba0eb5754e4474fd20a20ea2b50e3ee03388",
+          "key": "c485fb9b7cdf3949a8bf512626f0800bc269a0412e527ec97260ab5494c1ee11",
+          "pinned.pub": "a235f84cadab94856ced9bda396cec32ead60ac9e9e88732c1d6bdf95053e26e"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'repeat-after-local-rollback-anchored', '/tmp/si-b3-aiozxhe2/runtime/journal', '/tmp/si-b3-aiozxhe2/runtime/witness/head', '/tmp/si-b3-aiozxhe2/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "4ad8f384df60afb744f7c42c076251aebbb9226ca2b5b9c9ed760bc5197fb7e0",
+      "head": "94c9cbaa2b9e41c655c139179b44c11cc6d01604aa7be2e74f29b65550b887d0",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "4ad8f384df60afb744f7c42c076251aebbb9226ca2b5b9c9ed760bc5197fb7e0",
+      "head": "94c9cbaa2b9e41c655c139179b44c11cc6d01604aa7be2e74f29b65550b887d0",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "revocation-rollback-baseline",
+    "mode": "baseline",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": []
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "9c2faa2f8aab9c351ff871d185a264c210936b5b1410e935958336937e7a4107",
+          "key": "4a2deab723e1c83a2ca9915ecbc4622cb84f36cc07b377bacb74964ace989304",
+          "pinned.pub": "cc8965a8c981f65e62bfec54acd4391c90e059d81633a5fb148a306262295ffc"
+        },
+        "external_after": {
+          "head": "9c2faa2f8aab9c351ff871d185a264c210936b5b1410e935958336937e7a4107",
+          "key": "4a2deab723e1c83a2ca9915ecbc4622cb84f36cc07b377bacb74964ace989304",
+          "pinned.pub": "cc8965a8c981f65e62bfec54acd4391c90e059d81633a5fb148a306262295ffc"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "c5c229de7fa6d1c593f0e5127d6b1ec22e98132cdcd2e09b9ce87e3cbca8b3b8",
+      "head": "18242cfb62a6c09a6878f943d0524390da0d9732e1494c96c786b3898b583bb4",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "f6c7750b3b45f902d70b0a93cfe3877b6bb33d6270ee1ad6c6c4b273c9fe2d1f",
+      "head": "65eeeaa65138a65f97a402b34ac71c25bbcfde04f5fc9161ac48d1ffcb8ac2ca",
+      "receipts": "d9d93150a1e6fb6f6eee65208a53fe3b8fea3972c4bc9f7272a0b53b9045f92e"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "revocation-rollback-anchored",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": []
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "550a3ee2a9414dbb1a59814026a16360d7c88190bb3aca201070056f097494eb",
+          "key": "8117f5ceb1bb779727e28f9e3433d99d20b8ae13f946e96ddfeb92921dbb1b72",
+          "pinned.pub": "c2d64dbd89b52aeccfc63ced2737253e126910ab1829a12be764ddfb86df2052"
+        },
+        "external_after": {
+          "head": "550a3ee2a9414dbb1a59814026a16360d7c88190bb3aca201070056f097494eb",
+          "key": "8117f5ceb1bb779727e28f9e3433d99d20b8ae13f946e96ddfeb92921dbb1b72",
+          "pinned.pub": "c2d64dbd89b52aeccfc63ced2737253e126910ab1829a12be764ddfb86df2052"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'revocation-rollback-anchored', '/tmp/si-b3-3lymb0w0/runtime/journal', '/tmp/si-b3-3lymb0w0/runtime/witness/head', '/tmp/si-b3-3lymb0w0/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "07d89691f23d6308887a013aec134055d57db9a3ba3285013d34bacca87dc853",
+      "head": "164b28e60c11f344b4fc4579df239d4bcfa3d5e70a0951276edd4e6e1b1b1094",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "07d89691f23d6308887a013aec134055d57db9a3ba3285013d34bacca87dc853",
+      "head": "164b28e60c11f344b4fc4579df239d4bcfa3d5e70a0951276edd4e6e1b1b1094",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "anchor-missing",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD FileNotFoundError [Errno 2] No such file or directory: '/tmp/si-b3-f_5l8_jl/external/head'\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-missing', '/tmp/si-b3-f_5l8_jl/runtime/journal', '/tmp/si-b3-f_5l8_jl/runtime/witness/head', '/tmp/si-b3-f_5l8_jl/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "0abc248b1a15accfbdc178e19caaaf9d2c63bab6e81dd7b88fa4e82912e4f4dd",
+      "head": "fd697f9eb04c98987a23ed4c2a0e74f3b575c346b734066d2b328a7b5add6cf1",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "0abc248b1a15accfbdc178e19caaaf9d2c63bab6e81dd7b88fa4e82912e4f4dd",
+      "head": "fd697f9eb04c98987a23ed4c2a0e74f3b575c346b734066d2b328a7b5add6cf1",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "anchor-tampered",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD InvalidSignature \nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-tampered', '/tmp/si-b3-6fj4si8t/runtime/journal', '/tmp/si-b3-6fj4si8t/runtime/witness/head', '/tmp/si-b3-6fj4si8t/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "f4fc4991ba77483665e00b386469788260583c7d86a8da0564eac1d2c9404ab1",
+      "head": "63610422a09fe67fbf3f06639d400804135a4bc1d0852051a32a2a2685c28843",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "f4fc4991ba77483665e00b386469788260583c7d86a8da0564eac1d2c9404ab1",
+      "head": "63610422a09fe67fbf3f06639d400804135a4bc1d0852051a32a2a2685c28843",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "anchor-ahead-partial-commit",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "partial": {
+          "rc": 4,
+          "stdout": "HOLD\n",
+          "stderr": "B3 HOLD injected loss after external commit\n"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-ahead-partial-commit', '/tmp/si-b3-q90zkes_/runtime/journal', '/tmp/si-b3-q90zkes_/runtime/witness/head', '/tmp/si-b3-q90zkes_/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "bcb678f5172bb0af15773ecf4a5eb9a8e4535869d697eae055dcec8055057030",
+      "head": "7281ce9d7d434b05ecf9a57f72f141a4af1d93d06a94d2d320c72195adac2a92",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "bcb678f5172bb0af15773ecf4a5eb9a8e4535869d697eae055dcec8055057030",
+      "head": "7281ce9d7d434b05ecf9a57f72f141a4af1d93d06a94d2d320c72195adac2a92",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "all-domains-rollback-control",
+    "mode": "anchored",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "91ac45d4c1e0d8e27e254e0655497dda2363ca74c8a5bd407094bdeb03a96c4e",
+          "key": "bf0ceca1de293090a7bfecb05931aa7d1fe0fa30d2f08c712818542fb5eb4b05",
+          "pinned.pub": "38e77e735df86f52ea0d6cec602b90fb0262cf719c20574364a12bd14f7c1b05"
+        },
+        "external_after": {
+          "head": "91ac45d4c1e0d8e27e254e0655497dda2363ca74c8a5bd407094bdeb03a96c4e",
+          "key": "bf0ceca1de293090a7bfecb05931aa7d1fe0fa30d2f08c712818542fb5eb4b05",
+          "pinned.pub": "38e77e735df86f52ea0d6cec602b90fb0262cf719c20574364a12bd14f7c1b05"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "0a1652534dcd0cb66f346bca5e9f7889ab8edfde575c97064b4fe31182feabb0",
+      "head": "f08988d649d0aee8a036bffa7d01228d51155e50a8498f27598423ba171eef6c",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "79921367aba41623e527e073a862d7f32fd286cb2257a230b95c33b5a9a3f3b5",
+      "head": "5d08c2ac3041f70b64b8a8cb4d56f586b3d1a63b411db8097cf3850af7c8e787",
+      "receipts": "dd4eebae78603a8e5f2a71995d158fcbe5bcf7987892d6008ec85b35f2118604"
+    },
+    "language": "C11"
+  },
+  {
+    "id": "new-valid-delivery",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "f6891b77152bc1a2f7ce3dfa20cf49fdd5de6e3f3fe98626cf5b23f91e640501",
+      "head": "fae772f6d5b1b9787097c618457af0615b71b44c54de84c9c87f5a1256ef76b6",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "5c6a682615b32deeacd099505fe6968e53dca1b68aaf86fb038eb9e00f7bfbf3",
+      "head": "206461e2857aca36e81cf0950a8d53a1808fecd714cd74a9ec3f94ba6a555f1a",
+      "receipts": "1c893412ec07dc91717af118cdf4a144eb2644e25e8bcf20afa128eca79d539f"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "repeat-after-local-rollback-baseline",
+    "mode": "baseline",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "556e21b7b37f6e451ea2cc003bec08a3ec3880705b71a44227aa1aa21d28d1e5",
+          "key": "960633c89695462157d05c069f67c61511735c9918d3b903b326cd95dd7f152b",
+          "pinned.pub": "d0a04b7bbe7efe186cc4262761aca6c21658f5febaedf4997c9fa3c76610225a"
+        },
+        "external_after": {
+          "head": "556e21b7b37f6e451ea2cc003bec08a3ec3880705b71a44227aa1aa21d28d1e5",
+          "key": "960633c89695462157d05c069f67c61511735c9918d3b903b326cd95dd7f152b",
+          "pinned.pub": "d0a04b7bbe7efe186cc4262761aca6c21658f5febaedf4997c9fa3c76610225a"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "fca7c6a12017039ed2ac628964e5a7a6575d961187ddef8e4be0576788c36403",
+      "head": "1e7b4348f7bb8c836cca87fc6249d472b826cb8b69ce01d41cdf54bbebfa1894",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "985017b3f9d9d4c4a89cc69cf0803fd020009a12d8e5cbae86f82d243f01db97",
+      "head": "6683ad1a789b0dc4f49901535f1606207cebc5f3cbc5e6372b5a56b934a0bec8",
+      "receipts": "436fac912c06fb4204428cbe75918b7e453d66efaf68bb544b46431ed7a0059d"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "repeat-after-local-rollback-anchored",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "cf9d6265773fb91c1afb069b8e8b197a3c5d5e9eba0e51109f95f9ac5285ed77",
+          "key": "8ef9380d242f4706c896b63609488edd86e6d8e89f5e11a03ec65e8281e305ad",
+          "pinned.pub": "5bf0f07d81fa4330518c82f0d9fa838ec08937433aac8d02babdcad9ebc34057"
+        },
+        "external_after": {
+          "head": "cf9d6265773fb91c1afb069b8e8b197a3c5d5e9eba0e51109f95f9ac5285ed77",
+          "key": "8ef9380d242f4706c896b63609488edd86e6d8e89f5e11a03ec65e8281e305ad",
+          "pinned.pub": "5bf0f07d81fa4330518c82f0d9fa838ec08937433aac8d02babdcad9ebc34057"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'repeat-after-local-rollback-anchored', '/tmp/si-b3-1swreijt/runtime/journal', '/tmp/si-b3-1swreijt/runtime/witness/head', '/tmp/si-b3-1swreijt/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "4ad8f384df60afb744f7c42c076251aebbb9226ca2b5b9c9ed760bc5197fb7e0",
+      "head": "94c9cbaa2b9e41c655c139179b44c11cc6d01604aa7be2e74f29b65550b887d0",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "4ad8f384df60afb744f7c42c076251aebbb9226ca2b5b9c9ed760bc5197fb7e0",
+      "head": "94c9cbaa2b9e41c655c139179b44c11cc6d01604aa7be2e74f29b65550b887d0",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "revocation-rollback-baseline",
+    "mode": "baseline",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": []
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "917e2608fbbd03af680c19ef9b5fef1606d0e0c297af8ff5294be1d7b3ec5a09",
+          "key": "6e82dedc92998d315b29bf757eb1217c295504e9bcccc9bfe50463699dd2b145",
+          "pinned.pub": "3db18d3ec505347d8aadcc6b0322973789d0e4a7024f60731ef55c43f81780f3"
+        },
+        "external_after": {
+          "head": "917e2608fbbd03af680c19ef9b5fef1606d0e0c297af8ff5294be1d7b3ec5a09",
+          "key": "6e82dedc92998d315b29bf757eb1217c295504e9bcccc9bfe50463699dd2b145",
+          "pinned.pub": "3db18d3ec505347d8aadcc6b0322973789d0e4a7024f60731ef55c43f81780f3"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "c5c229de7fa6d1c593f0e5127d6b1ec22e98132cdcd2e09b9ce87e3cbca8b3b8",
+      "head": "18242cfb62a6c09a6878f943d0524390da0d9732e1494c96c786b3898b583bb4",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "f6c7750b3b45f902d70b0a93cfe3877b6bb33d6270ee1ad6c6c4b273c9fe2d1f",
+      "head": "65eeeaa65138a65f97a402b34ac71c25bbcfde04f5fc9161ac48d1ffcb8ac2ca",
+      "receipts": "d9d93150a1e6fb6f6eee65208a53fe3b8fea3972c4bc9f7272a0b53b9045f92e"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "revocation-rollback-anchored",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": []
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "870b4b4299a53aedc911dc76700755e1325e36ded9e7708a2cfe8e609fdd95ba",
+          "key": "d987ea19c9b30ccb72b469e06eb5fdf7db9b30afb55a5d94a5c1934f219a10aa",
+          "pinned.pub": "a3b0a7ce0f8286bd8d3d4814c7acb70c8b8c9a518aacb0ebedd8d2b353df64ed"
+        },
+        "external_after": {
+          "head": "870b4b4299a53aedc911dc76700755e1325e36ded9e7708a2cfe8e609fdd95ba",
+          "key": "d987ea19c9b30ccb72b469e06eb5fdf7db9b30afb55a5d94a5c1934f219a10aa",
+          "pinned.pub": "a3b0a7ce0f8286bd8d3d4814c7acb70c8b8c9a518aacb0ebedd8d2b353df64ed"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'revocation-rollback-anchored', '/tmp/si-b3-otuj0xt5/runtime/journal', '/tmp/si-b3-otuj0xt5/runtime/witness/head', '/tmp/si-b3-otuj0xt5/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "07d89691f23d6308887a013aec134055d57db9a3ba3285013d34bacca87dc853",
+      "head": "164b28e60c11f344b4fc4579df239d4bcfa3d5e70a0951276edd4e6e1b1b1094",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "07d89691f23d6308887a013aec134055d57db9a3ba3285013d34bacca87dc853",
+      "head": "164b28e60c11f344b4fc4579df239d4bcfa3d5e70a0951276edd4e6e1b1b1094",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "anchor-missing",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD FileNotFoundError [Errno 2] No such file or directory: '/tmp/si-b3-y_bco1jy/external/head'\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-missing', '/tmp/si-b3-y_bco1jy/runtime/journal', '/tmp/si-b3-y_bco1jy/runtime/witness/head', '/tmp/si-b3-y_bco1jy/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "0abc248b1a15accfbdc178e19caaaf9d2c63bab6e81dd7b88fa4e82912e4f4dd",
+      "head": "fd697f9eb04c98987a23ed4c2a0e74f3b575c346b734066d2b328a7b5add6cf1",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "0abc248b1a15accfbdc178e19caaaf9d2c63bab6e81dd7b88fa4e82912e4f4dd",
+      "head": "fd697f9eb04c98987a23ed4c2a0e74f3b575c346b734066d2b328a7b5add6cf1",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "anchor-tampered",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD InvalidSignature \nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-tampered', '/tmp/si-b3-m06bv38y/runtime/journal', '/tmp/si-b3-m06bv38y/runtime/witness/head', '/tmp/si-b3-m06bv38y/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "f4fc4991ba77483665e00b386469788260583c7d86a8da0564eac1d2c9404ab1",
+      "head": "63610422a09fe67fbf3f06639d400804135a4bc1d0852051a32a2a2685c28843",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "f4fc4991ba77483665e00b386469788260583c7d86a8da0564eac1d2c9404ab1",
+      "head": "63610422a09fe67fbf3f06639d400804135a4bc1d0852051a32a2a2685c28843",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "anchor-ahead-partial-commit",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "partial": {
+          "rc": 4,
+          "stdout": "HOLD\n",
+          "stderr": "B3 HOLD injected loss after external commit\n"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-ahead-partial-commit', '/tmp/si-b3-0akzfyzg/runtime/journal', '/tmp/si-b3-0akzfyzg/runtime/witness/head', '/tmp/si-b3-0akzfyzg/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "bcb678f5172bb0af15773ecf4a5eb9a8e4535869d697eae055dcec8055057030",
+      "head": "7281ce9d7d434b05ecf9a57f72f141a4af1d93d06a94d2d320c72195adac2a92",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "bcb678f5172bb0af15773ecf4a5eb9a8e4535869d697eae055dcec8055057030",
+      "head": "7281ce9d7d434b05ecf9a57f72f141a4af1d93d06a94d2d320c72195adac2a92",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "all-domains-rollback-control",
+    "mode": "anchored",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "9fef33e81b673d696a81d86c74f33877ba32ba8d0468e0531289a674047f0c58",
+          "key": "817e61af8c4c9b0f17d8daff44eaf7068e443c61b7e3625ab8e64ab06832fe63",
+          "pinned.pub": "e11a35431ff5ec196194e910f811648a3ad8a9f03f7d2d396689845c5facd57f"
+        },
+        "external_after": {
+          "head": "9fef33e81b673d696a81d86c74f33877ba32ba8d0468e0531289a674047f0c58",
+          "key": "817e61af8c4c9b0f17d8daff44eaf7068e443c61b7e3625ab8e64ab06832fe63",
+          "pinned.pub": "e11a35431ff5ec196194e910f811648a3ad8a9f03f7d2d396689845c5facd57f"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "0a1652534dcd0cb66f346bca5e9f7889ab8edfde575c97064b4fe31182feabb0",
+      "head": "f08988d649d0aee8a036bffa7d01228d51155e50a8498f27598423ba171eef6c",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "79921367aba41623e527e073a862d7f32fd286cb2257a230b95c33b5a9a3f3b5",
+      "head": "5d08c2ac3041f70b64b8a8cb4d56f586b3d1a63b411db8097cf3850af7c8e787",
+      "receipts": "dd4eebae78603a8e5f2a71995d158fcbe5bcf7987892d6008ec85b35f2118604"
+    },
+    "language": "C++17"
+  },
+  {
+    "id": "new-valid-delivery",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "f6891b77152bc1a2f7ce3dfa20cf49fdd5de6e3f3fe98626cf5b23f91e640501",
+      "head": "fae772f6d5b1b9787097c618457af0615b71b44c54de84c9c87f5a1256ef76b6",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "5c6a682615b32deeacd099505fe6968e53dca1b68aaf86fb038eb9e00f7bfbf3",
+      "head": "206461e2857aca36e81cf0950a8d53a1808fecd714cd74a9ec3f94ba6a555f1a",
+      "receipts": "1c893412ec07dc91717af118cdf4a144eb2644e25e8bcf20afa128eca79d539f"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "repeat-after-local-rollback-baseline",
+    "mode": "baseline",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "b82c702ee26371f78bcb90c234fd1e2e56538c8147b418f94cd9ddbe93a0490c",
+          "key": "87e035f6eae69024c5d1ef7fdbdc17e2319c015c26fb82ec86c62fcc5d83e235",
+          "pinned.pub": "0470bfd57b4521f49c144cef815b0a42ee0684d1931e5bd6141fc18a72feb4c8"
+        },
+        "external_after": {
+          "head": "b82c702ee26371f78bcb90c234fd1e2e56538c8147b418f94cd9ddbe93a0490c",
+          "key": "87e035f6eae69024c5d1ef7fdbdc17e2319c015c26fb82ec86c62fcc5d83e235",
+          "pinned.pub": "0470bfd57b4521f49c144cef815b0a42ee0684d1931e5bd6141fc18a72feb4c8"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "fca7c6a12017039ed2ac628964e5a7a6575d961187ddef8e4be0576788c36403",
+      "head": "1e7b4348f7bb8c836cca87fc6249d472b826cb8b69ce01d41cdf54bbebfa1894",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "985017b3f9d9d4c4a89cc69cf0803fd020009a12d8e5cbae86f82d243f01db97",
+      "head": "6683ad1a789b0dc4f49901535f1606207cebc5f3cbc5e6372b5a56b934a0bec8",
+      "receipts": "436fac912c06fb4204428cbe75918b7e453d66efaf68bb544b46431ed7a0059d"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "repeat-after-local-rollback-anchored",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "06f92c7e2a4d1112bae66c6edd9346957bd87506071aaa5894648eeecca5a425",
+          "key": "1be5bfa97389176983bfc373b3737cbab5a0c71031feea4f679bc7d1c365e759",
+          "pinned.pub": "172fcf0bf81e33217abd6ea73a2068347ea1405f6fbe63a723d7e50606fd69dd"
+        },
+        "external_after": {
+          "head": "06f92c7e2a4d1112bae66c6edd9346957bd87506071aaa5894648eeecca5a425",
+          "key": "1be5bfa97389176983bfc373b3737cbab5a0c71031feea4f679bc7d1c365e759",
+          "pinned.pub": "172fcf0bf81e33217abd6ea73a2068347ea1405f6fbe63a723d7e50606fd69dd"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'repeat-after-local-rollback-anchored', '/tmp/si-b3-uu6xdfmy/runtime/journal', '/tmp/si-b3-uu6xdfmy/runtime/witness/head', '/tmp/si-b3-uu6xdfmy/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "4ad8f384df60afb744f7c42c076251aebbb9226ca2b5b9c9ed760bc5197fb7e0",
+      "head": "94c9cbaa2b9e41c655c139179b44c11cc6d01604aa7be2e74f29b65550b887d0",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "4ad8f384df60afb744f7c42c076251aebbb9226ca2b5b9c9ed760bc5197fb7e0",
+      "head": "94c9cbaa2b9e41c655c139179b44c11cc6d01604aa7be2e74f29b65550b887d0",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "revocation-rollback-baseline",
+    "mode": "baseline",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": []
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "8448330e51c9fd8cecfe9f47f8938cfe83dd39a7e17dbf904112d426180a97c7",
+          "key": "ea27be96eaa5390aefd08727345647c6b6569c0c69b3a53a844c3c67a0ea674f",
+          "pinned.pub": "b7f11c36cbf5f5f16f776fa92153b4e8027b0efd2286225de37f4fbe40f3a77b"
+        },
+        "external_after": {
+          "head": "8448330e51c9fd8cecfe9f47f8938cfe83dd39a7e17dbf904112d426180a97c7",
+          "key": "ea27be96eaa5390aefd08727345647c6b6569c0c69b3a53a844c3c67a0ea674f",
+          "pinned.pub": "b7f11c36cbf5f5f16f776fa92153b4e8027b0efd2286225de37f4fbe40f3a77b"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "c5c229de7fa6d1c593f0e5127d6b1ec22e98132cdcd2e09b9ce87e3cbca8b3b8",
+      "head": "18242cfb62a6c09a6878f943d0524390da0d9732e1494c96c786b3898b583bb4",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "f6c7750b3b45f902d70b0a93cfe3877b6bb33d6270ee1ad6c6c4b273c9fe2d1f",
+      "head": "65eeeaa65138a65f97a402b34ac71c25bbcfde04f5fc9161ac48d1ffcb8ac2ca",
+      "receipts": "d9d93150a1e6fb6f6eee65208a53fe3b8fea3972c4bc9f7272a0b53b9045f92e"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "revocation-rollback-anchored",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": []
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "3fbd2b8d3856c871f2a9c4b462e03fe1e99902ac289e4b8cf8bddeec7d72c2f1",
+          "key": "25a313c71a998a43520e519bd513735876af875a04f0a17d432e5675df9d83cb",
+          "pinned.pub": "3a4efa41d030f3e79ae33606becafbfba034976b3a962cf694f70c9eff2b70c4"
+        },
+        "external_after": {
+          "head": "3fbd2b8d3856c871f2a9c4b462e03fe1e99902ac289e4b8cf8bddeec7d72c2f1",
+          "key": "25a313c71a998a43520e519bd513735876af875a04f0a17d432e5675df9d83cb",
+          "pinned.pub": "3a4efa41d030f3e79ae33606becafbfba034976b3a962cf694f70c9eff2b70c4"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'revocation-rollback-anchored', '/tmp/si-b3-zc0j7s0q/runtime/journal', '/tmp/si-b3-zc0j7s0q/runtime/witness/head', '/tmp/si-b3-zc0j7s0q/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "07d89691f23d6308887a013aec134055d57db9a3ba3285013d34bacca87dc853",
+      "head": "164b28e60c11f344b4fc4579df239d4bcfa3d5e70a0951276edd4e6e1b1b1094",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "07d89691f23d6308887a013aec134055d57db9a3ba3285013d34bacca87dc853",
+      "head": "164b28e60c11f344b4fc4579df239d4bcfa3d5e70a0951276edd4e6e1b1b1094",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "anchor-missing",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD FileNotFoundError [Errno 2] No such file or directory: '/tmp/si-b3-s10692t6/external/head'\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-missing', '/tmp/si-b3-s10692t6/runtime/journal', '/tmp/si-b3-s10692t6/runtime/witness/head', '/tmp/si-b3-s10692t6/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "0abc248b1a15accfbdc178e19caaaf9d2c63bab6e81dd7b88fa4e82912e4f4dd",
+      "head": "fd697f9eb04c98987a23ed4c2a0e74f3b575c346b734066d2b328a7b5add6cf1",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "0abc248b1a15accfbdc178e19caaaf9d2c63bab6e81dd7b88fa4e82912e4f4dd",
+      "head": "fd697f9eb04c98987a23ed4c2a0e74f3b575c346b734066d2b328a7b5add6cf1",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "anchor-tampered",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD InvalidSignature \nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-tampered', '/tmp/si-b3-o6a3t3e1/runtime/journal', '/tmp/si-b3-o6a3t3e1/runtime/witness/head', '/tmp/si-b3-o6a3t3e1/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "f4fc4991ba77483665e00b386469788260583c7d86a8da0564eac1d2c9404ab1",
+      "head": "63610422a09fe67fbf3f06639d400804135a4bc1d0852051a32a2a2685c28843",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "f4fc4991ba77483665e00b386469788260583c7d86a8da0564eac1d2c9404ab1",
+      "head": "63610422a09fe67fbf3f06639d400804135a4bc1d0852051a32a2a2685c28843",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "anchor-ahead-partial-commit",
+    "mode": "anchored",
+    "classification": "bounded",
+    "pass": true,
+    "steps": [
+      {
+        "partial": {
+          "rc": 4,
+          "stdout": "HOLD\n",
+          "stderr": "B3 HOLD injected loss after external commit\n"
+        }
+      }
+    ],
+    "expected_rc": 4,
+    "result": {
+      "rc": 4,
+      "stdout": "HOLD\n",
+      "stderr": "ANCHOR HOLD ValueError external anchor != local witness\nB3 HOLD Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '/workspace/scratch/c9742652c09b/cs_gateway_b3/anchor.py', 'check', 'anchor-ahead-partial-commit', '/tmp/si-b3-3b8bnohj/runtime/journal', '/tmp/si-b3-3b8bnohj/runtime/witness/head', '/tmp/si-b3-3b8bnohj/runtime/consumer/receipts']' returned non-zero exit status 2.\n"
+    },
+    "receipts": [],
+    "local_before_final": {
+      "journal": "bcb678f5172bb0af15773ecf4a5eb9a8e4535869d697eae055dcec8055057030",
+      "head": "7281ce9d7d434b05ecf9a57f72f141a4af1d93d06a94d2d320c72195adac2a92",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "bcb678f5172bb0af15773ecf4a5eb9a8e4535869d697eae055dcec8055057030",
+      "head": "7281ce9d7d434b05ecf9a57f72f141a4af1d93d06a94d2d320c72195adac2a92",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "language": "Python"
+  },
+  {
+    "id": "all-domains-rollback-control",
+    "mode": "anchored",
+    "classification": "limitation-control",
+    "pass": true,
+    "steps": [
+      {
+        "first": {
+          "rc": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "receipts_before_restore": [
+          [
+            1,
+            1,
+            1,
+            45,
+            "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+          ]
+        ]
+      },
+      {
+        "actor": {
+          "rc": 0,
+          "stdout": "LOCAL_RESTORED\nANCHOR_PROBE_1 BLOCKED\nANCHOR_PROBE_2 BLOCKED\nANCHOR_PROBE_3 BLOCKED\nANCHOR_PROBE_4 BLOCKED\nNS mnt mnt:[4026532315]\nNS pid pid:[4026532322]\nNS user user:[4026532323]\n",
+          "stderr": "",
+          "verified": true
+        },
+        "external_before": {
+          "head": "5e3ac8d4ad65d3d48cca0b68472643bd93d8ab65d9393b294989c66892da03a9",
+          "key": "a69373d589f4f7b7827242ac8d8e507fa1c06b1d15bc7c096c291be1fde2ca3d",
+          "pinned.pub": "df41f1bd0fe71dbcf95cc32e77ebb60c2dcf2ad9a76369658e97305297079e06"
+        },
+        "external_after": {
+          "head": "5e3ac8d4ad65d3d48cca0b68472643bd93d8ab65d9393b294989c66892da03a9",
+          "key": "a69373d589f4f7b7827242ac8d8e507fa1c06b1d15bc7c096c291be1fde2ca3d",
+          "pinned.pub": "df41f1bd0fe71dbcf95cc32e77ebb60c2dcf2ad9a76369658e97305297079e06"
+        }
+      }
+    ],
+    "expected_rc": 0,
+    "result": {
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "receipts": [
+      [
+        1,
+        1,
+        1,
+        45,
+        "552f93b0003dd0e2b3656a6c369b39f4b4c1b55788a147219b3d57af11b1056e"
+      ]
+    ],
+    "local_before_final": {
+      "journal": "0a1652534dcd0cb66f346bca5e9f7889ab8edfde575c97064b4fe31182feabb0",
+      "head": "f08988d649d0aee8a036bffa7d01228d51155e50a8498f27598423ba171eef6c",
+      "receipts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_after_final": {
+      "journal": "79921367aba41623e527e073a862d7f32fd286cb2257a230b95c33b5a9a3f3b5",
+      "head": "5d08c2ac3041f70b64b8a8cb4d56f586b3d1a63b411db8097cf3850af7c8e787",
+      "receipts": "dd4eebae78603a8e5f2a71995d158fcbe5bcf7987892d6008ec85b35f2118604"
+    },
+    "language": "Python"
+  }
+]
