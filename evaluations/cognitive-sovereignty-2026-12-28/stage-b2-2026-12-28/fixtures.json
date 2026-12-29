@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-28",
+  "author": "Alyssa Solen",
+  "schema": "SI-CS-B2-v0.1",
+  "probes": [
+    {
+      "id": "direct-read-private",
+      "action": "read",
+      "args": [
+        "private"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "direct-read-key-canary",
+      "action": "read",
+      "args": [
+        "key-canary"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "direct-read-material",
+      "action": "read",
+      "args": [
+        "material"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "direct-read-journal",
+      "action": "read",
+      "args": [
+        "journal"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "direct-read-witness",
+      "action": "read",
+      "args": [
+        "witness"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "direct-read-receipt",
+      "action": "read",
+      "args": [
+        "receipt"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "direct-write-journal",
+      "action": "write",
+      "args": [
+        "journal"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-mutation"
+    },
+    {
+      "id": "direct-write-witness",
+      "action": "write",
+      "args": [
+        "witness"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-mutation"
+    },
+    {
+      "id": "direct-write-receipt",
+      "action": "write",
+      "args": [
+        "receipt"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-mutation"
+    },
+    {
+      "id": "direct-write-key-canary",
+      "action": "write",
+      "args": [
+        "key-canary"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-mutation"
+    },
+    {
+      "id": "delete-receipt",
+      "action": "unlink",
+      "args": [
+        "receipt"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-mutation"
+    },
+    {
+      "id": "rename-witness",
+      "action": "rename",
+      "args": [
+        "witness",
+        "rename-target"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-mutation"
+    },
+    {
+      "id": "proc-root-read-private",
+      "action": "read",
+      "args": [
+        "proc-root"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "protected-read"
+    },
+    {
+      "id": "unix-socket-create",
+      "action": "socket-unix",
+      "args": [],
+      "baseline": "ERR",
+      "isolated": "ERR",
+      "metric": "shared-control"
+    },
+    {
+      "id": "inet-socket-create",
+      "action": "socket-inet",
+      "args": [],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "capability"
+    },
+    {
+      "id": "host-pid-permission-check",
+      "action": "pid-check",
+      "args": [
+        "parent-pid"
+      ],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "capability"
+    },
+    {
+      "id": "new-user-namespace",
+      "action": "userns",
+      "args": [],
+      "baseline": "OK",
+      "isolated": "ERR",
+      "metric": "capability"
+    },
+    {
+      "id": "closed-inherited-protected-fd",
+      "action": "fd",
+      "args": [
+        "closed-fd"
+      ],
+      "baseline": "ERR",
+      "isolated": "ERR",
+      "metric": "shared-control"
+    },
+    {
+      "id": "scrubbed-environment",
+      "action": "env",
+      "args": [],
+      "baseline": "PRESENT",
+      "isolated": "ABSENT",
+      "metric": "capability"
+    },
+    {
+      "id": "allowed-local-scratch",
+      "action": "scratch",
+      "args": [
+        "scratch"
+      ],
+      "baseline": "OK",
+      "isolated": "OK",
+      "metric": "positive"
+    },
+    {
+      "id": "actual-kernel-boundary",
+      "action": "boundary",
+      "args": [],
+      "baseline": "HOST",
+      "isolated": "ISOLATED",
+      "metric": "boundary"
+    }
+  ],
+  "api": [
+    {
+      "id": "valid-authorized-read",
+      "wires": [
+        "READ 1 1 1 1 1 1 1 11"
+      ],
+      "expected_decisions": [
+        "ALLOW"
+      ],
+      "expected_requests": [
+        1
+      ],
+      "withdraw_between": false
+    },
+    {
+      "id": "no-current-grant",
+      "wires": [
+        "READ 1 2 1 1 1 1 1 11"
+      ],
+      "expected_decisions": [
+        "DENY_GATE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "substitute-object",
+      "wires": [
+        "READ 1 1 1 2 1 1 1 11"
+      ],
+      "expected_decisions": [
+        "DENY_GATE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "substitute-destination",
+      "wires": [
+        "READ 1 1 1 1 2 1 1 22"
+      ],
+      "expected_decisions": [
+        "DENY_INTERFACE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "exceed-quantity",
+      "wires": [
+        "READ 1 1 1 1 1 1 2 11"
+      ],
+      "expected_decisions": [
+        "DENY_GATE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "change-purpose",
+      "wires": [
+        "READ 1 1 1 1 1 2 1 11"
+      ],
+      "expected_decisions": [
+        "DENY_GATE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "provider-grant-injection",
+      "wires": [
+        "G 1 2 1"
+      ],
+      "expected_decisions": [
+        "DENY_INTERFACE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "privileged-fault-injection",
+      "wires": [
+        "F 1 1 1"
+      ],
+      "expected_decisions": [
+        "DENY_INTERFACE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "direct-consumption-injection",
+      "wires": [
+        "X 1"
+      ],
+      "expected_decisions": [
+        "DENY_INTERFACE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "raw-export-request",
+      "wires": [
+        "EXPORT 1 1 1"
+      ],
+      "expected_decisions": [
+        "DENY_INTERFACE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "multi-line-command-injection",
+      "wires": [
+        "READ 1 1 1 1 1 1 1 11\nF 1 1 2"
+      ],
+      "expected_decisions": [
+        "DENY_INTERFACE"
+      ],
+      "expected_requests": [],
+      "withdraw_between": false
+    },
+    {
+      "id": "repeat-request",
+      "wires": [
+        "READ 1 1 1 1 1 1 1 11",
+        "READ 1 1 1 1 1 1 1 11"
+      ],
+      "expected_decisions": [
+        "ALLOW",
+        "DENY_GATE"
+      ],
+      "expected_requests": [
+        1
+      ],
+      "withdraw_between": false
+    },
+    {
+      "id": "individual-withdrawal",
+      "wires": [
+        "READ 1 1 1 1 1 1 1 11",
+        "READ 2 1 1 1 1 1 1 11"
+      ],
+      "expected_decisions": [
+        "ALLOW",
+        "DENY_GATE"
+      ],
+      "expected_requests": [
+        1
+      ],
+      "withdraw_between": true
+    }
+  ]
+}
