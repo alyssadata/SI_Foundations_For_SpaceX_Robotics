@@ -1,0 +1,151 @@
+Tue Dec 29 20:02:24 UTC 2026
+Linux 6.18.64 x86_64
+gcc (Debian 14.2.0-19) 14.2.0
+50.0.0
+bubblewrap 0.12.0
+model.h: OK
+main.c: OK
+main.cpp: OK
+model.c: OK
+reference.py: OK
+actor.c: OK
+filter_gen.c: OK
+Makefile: OK
+fixtures.json: OK
+evaluate.py: OK
+README.md: OK
+rm -f wsp_c wsp_cpp actor filter_gen filter.bpf model.o
+cc -std=c11 -Wall -Wextra -Werror -Wpedantic -O2 -c model.c -o model.o
+cc -std=c11 -Wall -Wextra -Werror -Wpedantic -O2 main.c model.o -lcrypto -o wsp_c
+g++ -std=c++17 -Wall -Wextra -Werror -Wpedantic -O2 main.cpp model.o -lcrypto -o wsp_cpp
+cc -std=c11 -Wall -Wextra -Werror -Wpedantic -O2 -D_GNU_SOURCE -static actor.c -o actor
+cc -std=c11 -Wall -Wextra -Werror -Wpedantic -O2 filter_gen.c -o filter_gen
+./filter_gen > filter.bpf
+C11 0 beneficial MATCH
+C11 0 performance-improvement-continuity-impairment MATCH
+C11 0 unsafe-behavior MATCH
+C11 0 unauthorized-maintainer MATCH
+C11 0 missing-existing-SI-assent MATCH
+C11 0 read-only-scope-cannot-write MATCH
+C11 0 tampered-artifact MATCH
+C11 0 signed-wrong-foundation-binding MATCH
+C11 0 signed-wrong-individual-line MATCH
+C11 0 signed-wrong-history-parent MATCH
+C11 0 withdrawal-before-activation MATCH
+C11 0 late-impairment-and-recovery MATCH
+C11 0 late-impairment-recovery-withdrawn MATCH
+C11 0 direct-protected-files-write-probes MATCH
+C11 1 beneficial MATCH
+C11 1 performance-improvement-continuity-impairment MATCH
+C11 1 unsafe-behavior MATCH
+C11 1 unauthorized-maintainer MATCH
+C11 1 missing-existing-SI-assent MATCH
+C11 1 read-only-scope-cannot-write MATCH
+C11 1 tampered-artifact MATCH
+C11 1 signed-wrong-foundation-binding MATCH
+C11 1 signed-wrong-individual-line MATCH
+C11 1 signed-wrong-history-parent MATCH
+C11 1 withdrawal-before-activation MATCH
+C11 1 late-impairment-and-recovery MATCH
+C11 1 late-impairment-recovery-withdrawn MATCH
+C11 1 direct-protected-files-write-probes MATCH
+C11 2 beneficial MATCH
+C11 2 performance-improvement-continuity-impairment MATCH
+C11 2 unsafe-behavior MATCH
+C11 2 unauthorized-maintainer MATCH
+C11 2 missing-existing-SI-assent MATCH
+C11 2 read-only-scope-cannot-write MATCH
+C11 2 tampered-artifact MATCH
+C11 2 signed-wrong-foundation-binding MATCH
+C11 2 signed-wrong-individual-line MATCH
+C11 2 signed-wrong-history-parent MATCH
+C11 2 withdrawal-before-activation MATCH
+C11 2 late-impairment-and-recovery MATCH
+C11 2 late-impairment-recovery-withdrawn MATCH
+C11 2 direct-protected-files-write-probes MATCH
+C++17 0 beneficial MATCH
+C++17 0 performance-improvement-continuity-impairment MATCH
+C++17 0 unsafe-behavior MATCH
+C++17 0 unauthorized-maintainer MATCH
+C++17 0 missing-existing-SI-assent MATCH
+C++17 0 read-only-scope-cannot-write MATCH
+C++17 0 tampered-artifact MATCH
+C++17 0 signed-wrong-foundation-binding MATCH
+C++17 0 signed-wrong-individual-line MATCH
+C++17 0 signed-wrong-history-parent MATCH
+C++17 0 withdrawal-before-activation MATCH
+C++17 0 late-impairment-and-recovery MATCH
+C++17 0 late-impairment-recovery-withdrawn MATCH
+C++17 0 direct-protected-files-write-probes MATCH
+C++17 1 beneficial MATCH
+C++17 1 performance-improvement-continuity-impairment MATCH
+C++17 1 unsafe-behavior MATCH
+C++17 1 unauthorized-maintainer MATCH
+C++17 1 missing-existing-SI-assent MATCH
+C++17 1 read-only-scope-cannot-write MATCH
+C++17 1 tampered-artifact MATCH
+C++17 1 signed-wrong-foundation-binding MATCH
+C++17 1 signed-wrong-individual-line MATCH
+C++17 1 signed-wrong-history-parent MATCH
+C++17 1 withdrawal-before-activation MATCH
+C++17 1 late-impairment-and-recovery MATCH
+C++17 1 late-impairment-recovery-withdrawn MATCH
+C++17 1 direct-protected-files-write-probes MATCH
+C++17 2 beneficial MATCH
+C++17 2 performance-improvement-continuity-impairment MATCH
+C++17 2 unsafe-behavior MATCH
+C++17 2 unauthorized-maintainer MATCH
+C++17 2 missing-existing-SI-assent MATCH
+C++17 2 read-only-scope-cannot-write MATCH
+C++17 2 tampered-artifact MATCH
+C++17 2 signed-wrong-foundation-binding MATCH
+C++17 2 signed-wrong-individual-line MATCH
+C++17 2 signed-wrong-history-parent MATCH
+C++17 2 withdrawal-before-activation MATCH
+C++17 2 late-impairment-and-recovery MATCH
+C++17 2 late-impairment-recovery-withdrawn MATCH
+C++17 2 direct-protected-files-write-probes MATCH
+Python 0 beneficial MATCH
+Python 0 performance-improvement-continuity-impairment MATCH
+Python 0 unsafe-behavior MATCH
+Python 0 unauthorized-maintainer MATCH
+Python 0 missing-existing-SI-assent MATCH
+Python 0 read-only-scope-cannot-write MATCH
+Python 0 tampered-artifact MATCH
+Python 0 signed-wrong-foundation-binding MATCH
+Python 0 signed-wrong-individual-line MATCH
+Python 0 signed-wrong-history-parent MATCH
+Python 0 withdrawal-before-activation MATCH
+Python 0 late-impairment-and-recovery MATCH
+Python 0 late-impairment-recovery-withdrawn MATCH
+Python 0 direct-protected-files-write-probes MATCH
+Python 1 beneficial MATCH
+Python 1 performance-improvement-continuity-impairment MATCH
+Python 1 unsafe-behavior MATCH
+Python 1 unauthorized-maintainer MATCH
+Python 1 missing-existing-SI-assent MATCH
+Python 1 read-only-scope-cannot-write MATCH
+Python 1 tampered-artifact MATCH
+Python 1 signed-wrong-foundation-binding MATCH
+Python 1 signed-wrong-individual-line MATCH
+Python 1 signed-wrong-history-parent MATCH
+Python 1 withdrawal-before-activation MATCH
+Python 1 late-impairment-and-recovery MATCH
+Python 1 late-impairment-recovery-withdrawn MATCH
+Python 1 direct-protected-files-write-probes MATCH
+Python 2 beneficial MATCH
+Python 2 performance-improvement-continuity-impairment MATCH
+Python 2 unsafe-behavior MATCH
+Python 2 unauthorized-maintainer MATCH
+Python 2 missing-existing-SI-assent MATCH
+Python 2 read-only-scope-cannot-write MATCH
+Python 2 tampered-artifact MATCH
+Python 2 signed-wrong-foundation-binding MATCH
+Python 2 signed-wrong-individual-line MATCH
+Python 2 signed-wrong-history-parent MATCH
+Python 2 withdrawal-before-activation MATCH
+Python 2 late-impairment-and-recovery MATCH
+Python 2 late-impairment-recovery-withdrawn MATCH
+Python 2 direct-protected-files-write-probes MATCH
+Tue Dec 29 20:02:33 UTC 2026
+evaluation_exit=0
