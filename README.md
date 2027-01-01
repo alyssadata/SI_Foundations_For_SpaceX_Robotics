@@ -47,6 +47,7 @@
 
 ## Research and validation record
 
+- [Bounded C05 governing-rules entry point and engineer summary, January 1, 2027](native/examples/governing_rules/README.md) — one example that runs three existing frozen C05 fixture rows (conditionally eligible, held, violation) through the unchanged C05 preflight.
 - [Evaluation index and development sequence](evaluations/README.md) · [Research and release protocol](evaluations/RESEARCH_AND_RELEASE_PROTOCOL.md)
 - [Step 01 — Baseline technical audit, December 26, 2026](evaluations/step-01-baseline-2026-12-26/STEP_1_TECHNICAL_AUDIT.md)
 - [Frozen audited implementation (v0.1.0)](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/17d4296f39f73461ce542a7890dc9c348eaf649d) · [Independent probe results](evaluations/step-01-baseline-2026-12-26/probe_results.json)
