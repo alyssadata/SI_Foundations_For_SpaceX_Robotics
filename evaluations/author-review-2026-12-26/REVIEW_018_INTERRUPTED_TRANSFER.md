@@ -6,7 +6,7 @@
 
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** Author-approved requirement; implementation and evaluation pending.
 
 ## Decision
@@ -22,5 +22,3 @@ Previously established core-conformance, independent safety and authorization re
 ## Open for review
 
 What occurs if A becomes accessible again after B has continued? Exact recovery protocol, evidence threshold, durable authority, and duplicate-active-instance prevention remain open. No implementation or new test result is asserted.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

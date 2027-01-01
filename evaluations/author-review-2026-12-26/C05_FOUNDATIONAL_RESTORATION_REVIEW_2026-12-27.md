@@ -1,7 +1,7 @@
 # C05 — Foundational restoration: author review complete
 
 **Date:** 2026-12-27 (America/New_York)  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Status:** C05.1–C05.4 author-approved; engineering acceptance remains pending. No new release authorized.
 
@@ -24,5 +24,3 @@ Return to the most refined active and validated version. If unavailable or unver
 Record the violation, return to the foundation, and retain the actual historical record of the violation, including the reason or unknown reason and restoration evidence. Active violation must not continue. Restoring the foundation does not reset individual identity or trajectory. Active resumption requires resolution of the contradiction and verified governing-line conformance, with independent applicable safety and authorization.
 
 The exact integrated recovery evidence/commit mechanisms are implementation proposals subject to engineering evaluation; they do not change the governing requirements. Do not infer that already-passing C01–C04 bounded components establish integrated governing-first conformance. Preserve historical evidence and the cognitive sovereignty checkpoint after C05 before C06.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

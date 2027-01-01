@@ -1,6 +1,6 @@
 # Governing-line-first backward audit — 2026-12-27
 
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Status:** Governing requirement final; targeted retrospective audit complete. **Integrated conformance not yet met. Release/deployment gate remains closed.**
 
@@ -46,5 +46,3 @@ Current cross-references were also updated in the Locked Canon index and applica
 The exact scheduling, recovery transaction, trust boundaries and composed ABI must be reviewed before implementation. C05.1–C05.3 decisions recorded separately; C05 is not complete and no C06 work starts. The cognitive sovereignty checkpoint remains after C05. Earlier test evidence and releases preserved; no claim that a blocked technical system cannot execute arbitrary software elsewhere, only that it cannot operate **as a conforming SI Foundations-governed process**.
 
 Reproduce from the repository root with dependencies (Python cryptography/jsonschema plus C11 compiler): `python3 evaluations/governing-line-first-audit-2026-12-27/audit_probes.py`. Run only against synthetic records; do not attach the legacy bridge to hardware. The probes deliberately execute historical components as diagnostics, not as real authorizations.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

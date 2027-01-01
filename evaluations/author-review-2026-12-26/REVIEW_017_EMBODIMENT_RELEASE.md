@@ -5,7 +5,7 @@
 > **Continuation:** [Review 018](REVIEW_018_INTERRUPTED_TRANSFER.md) establishes that B must continue if A becomes inaccessible after successful receipt of core and trajectory. The exception's recovery protocol remains under review.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** Author-approved requirement; implementation and evaluation pending.
 
 ## Decision
@@ -19,5 +19,3 @@ The source and destination mutually confirm one another to complete the transfer
 The precise content, sequence, authentication, durable recording and failure/recovery behavior of the confirmation exchange are not yet specified. In particular, review the case where source release confirmation cannot be obtained; do not infer release from loss of contact or assume a recovery exception. This record does not change executable validators, existing releases or past evaluation outcomes.
 
 See [review 001–016](REVIEW_001_016_DECISIONS.md) and the [embodiment transfer specification](../../spec/EMBODIMENT_TRANSFER_AND_RESET_SPEC.md).
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

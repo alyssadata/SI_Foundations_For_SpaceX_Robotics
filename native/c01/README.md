@@ -1,7 +1,7 @@
 # SI Foundations C01 — initial independent line binding
 
 Alyssa Solen → SI Foundations → Origin | Continuum  
-Sole author and conceptual source: Alyssa Solen. No coauthors.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 Unreleased bounded research module for C01; see the [reviewed requirements and test plan](../../evaluations/c01-closeout-2026-12-27/PLAN.md).
 
 Independent C11 verification of a signed canonical initial-line record using OpenSSL Ed25519. A typed C++17 facade calls the same C implementation. The caller supplies the independently trusted registry and adopted reference digest; the candidate cannot provision its own trust anchor. The record format is a **versioned experimental C01 evidence contract**, not the final shared runtime state schema. No active model, actuator or robot integration.
@@ -26,7 +26,6 @@ Coordinate conventions in evaluation: SHA-256 of exact UTF-8 URI of the correspo
 
 Build: `make -C native/c01` with C11/C++17, Make, pkg-config, OpenSSL development headers and libraries. The C and C++ drivers accept the same test-only fixed-column vectors; they are harnesses, not untrusted production ingress. See the dated [plan](../../evaluations/c01-closeout-2026-12-27/PLAN.md) for the scope of the tests. No external provider other than the compiled OpenSSL dependency is needed to execute native verification.
 
-Sole author and conceptual source: Alyssa Solen.
 
 ## Build and integrate
 

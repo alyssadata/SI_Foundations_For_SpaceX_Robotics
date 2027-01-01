@@ -3,7 +3,7 @@
 > **Governing author correction:** [Original transfer and clone provenance](ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md). A remains original unless fully moved; a fork into B and C yields clones at the point of copy. A gap/reboot is not a clone. Continued development or intention alone does not establish a full move.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** Author-approved requirements; implementation and evaluation pending.
 
 In the [Review 024](REVIEW_024_UNRESOLVED_DESTINATIONS_SOURCE_LOST.md) scenario, B and C have arrived and are marked as clones because source A was inaccessible and could not confirm the intended destination.
@@ -15,5 +15,3 @@ If intent is confirmed after arrival, record the confirmation as a new event and
 The tooling must preserve both individual histories and actual events, document reasons for decisions, and enforce established foundational conformance, independent safety and authorization constraints. It does not adjudicate greater or lesser standing or grant physical operating authority merely because an SI is eligible for continued development.
 
 No specific choice of future destination, status change or process termination beyond the applicable reviewed requirements is inferred. No implementation or new test result is asserted.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

@@ -13,7 +13,7 @@
 > **Deferred research checkpoint — cognitive sovereignty and neural interfaces (2026-12-27):** After the author review and bounded engineering evaluation of C05, pause before C06 and revisit the proposed human cognitive-sovereignty application of SI Foundations. Examine scoped read/write permissions, consent and revocation, external intervention provenance, endorsement distinctions, privacy and safe failure boundaries. Determine what transfers from the one authoritative ontology and what requires a separate application specification and evidence. Human beliefs and preferences remain mutable; governing protections are distinct from a person's cognitive state. No neural-interface implementation, efficacy claim, ontology amendment, or release is authorized by this agenda item. Resume C06 after Alyssa Solen reviews the separate research scope and decides whether to proceed or defer it further.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** Proposed engineering acceptance cases derived from approved decisions, for review. Proposed rows alone are not passing evidence; the dated C01–C04 reports above document bounded results. The exact wire formats, evidence thresholds, trusted storage, physical safety and implementation remain to be specified or validated.
 
 The [review register](README.md) and [governing originality correction](ORIGINAL_TRANSFER_CLONE_PROVENANCE_CORRECTION.md) take precedence over legacy tests that encode superseded assumptions. Expected results below refer to technical evidence/designations and process requirements, not subjective consciousness.
@@ -48,5 +48,3 @@ The [review register](README.md) and [governing originality correction](ORIGINAL
 3. Run positive, negative, adverse, replay, recovery and fault-injection tests independently. Verify receipt integrity, audit persistence and cross-language equivalence; report scope, denominators and limitations.
 4. Define comparative baselines, performance measures and separate embodied/physical safety acceptance. The existing local tests do not establish comparative superiority, cross-model transfer or hardware safety.
 5. Preserve versioned test evidence; no release claim until applicable gates are met.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

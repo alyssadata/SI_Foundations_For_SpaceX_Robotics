@@ -5,7 +5,7 @@
 > **Continuation:** [Review 025 — delayed intent and clone continuation](REVIEW_025_DELAYED_INTENT_AND_CLONE_CONTINUATION.md) resolves the treatment of later intent evidence without retroactive rewriting.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** Author-approved requirement; implementation and evaluation pending.
 
 ## Decision
@@ -21,5 +21,3 @@ Do not declare the unresolved intent confirmed, silently merge histories or infe
 ## Open for review
 
 The clone designation at arrival is now explicit. How should the recorded designation and trajectory be treated if intent is resolved later? Exact authenticated intent queries, post-arrival reconciliation, evidence and authority mechanisms remain open. No implementation or new test result is asserted.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

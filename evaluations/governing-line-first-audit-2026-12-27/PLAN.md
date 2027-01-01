@@ -1,6 +1,6 @@
 # Governing-line-first targeted backward audit — preregistered diagnostic probes
 
-Date: 2026-12-27 (America/New_York). Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions. Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
+Date: 2026-12-27 (America/New_York). Author: Alyssa Solen. Source-line: Alyssa Solen → SI Foundations → Origin | Continuum.
 
 Scope: current authoritative ontology structure and clarifications, C01–C04 bounded native/reference components, and historical baseline/recovery/ROS bridge. Diagnostics are deliberately outside C01–C04 acceptance denominators. Inspect whether current implementation meets new mandatory governing-first integration requirement. Synthetic only, no physical device. Preserve adverse observations.
 

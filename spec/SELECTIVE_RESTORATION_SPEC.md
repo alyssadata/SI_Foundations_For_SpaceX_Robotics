@@ -7,7 +7,7 @@
 
 **Date:** 2026-12-26  
 **Status:** Step 02C.2 development prototype; separate opt-in adapter; acceptance evaluation pending  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Requirements:** [Step 02C.1](../evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_1_REQUIREMENTS.md) · **Starting revision:** [c97e5ebd244a2a8fab1ae3254641d04b32a9b2f2](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/c97e5ebd244a2a8fab1ae3254641d04b32a9b2f2).
 
@@ -70,5 +70,3 @@ python -m unittest discover -s tests -v
 ```
 
 See the [Step 02C.2 development record](../evaluations/step-02c-selective-restoration-2026-12-26/STEP_02C_2_DESIGN.md). Development checks are not the registered independent Step 02C.3 evaluation. The full acceptance gate, mandatory RDF validation and a subsequent versioned release remain pending.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors.**

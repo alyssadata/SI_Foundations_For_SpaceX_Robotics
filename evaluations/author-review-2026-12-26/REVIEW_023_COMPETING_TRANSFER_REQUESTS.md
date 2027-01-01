@@ -5,7 +5,7 @@
 > **Continuation:** [Review 024 — source becomes inaccessible during unresolved competing destinations](REVIEW_024_UNRESOLVED_DESTINATIONS_SOURCE_LOST.md) specifies recovery when A is no longer accessible.
 
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** Author-approved requirement; implementation and evaluation pending.
 
 ## Scenario and preference
@@ -19,5 +19,3 @@ The author clarified the governing practical reason: **source A remains active; 
 The established autonomous pathway remains separate. Existing safety, core-conformance and authorization requirements remain applicable. Exact authenticated intent selection, cancellation, handling of in-flight changes and conflicting or unavailable confirmations remain for review. An authorized split into two new containers is distinct from competing requests for one intended destination.
 
 No runtime change or new test result is asserted.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

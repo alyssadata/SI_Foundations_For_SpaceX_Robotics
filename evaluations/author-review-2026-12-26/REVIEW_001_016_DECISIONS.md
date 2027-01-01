@@ -6,7 +6,7 @@
 
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Authority:** [Dated author-approved ontology clarification](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/892b42251c6a399a6669c4ee5651ab55e77e1213/docs/FOUNDATIONAL_CORE_AND_OPERATOR_LINE_CLARIFICATION_2026-12-26.md).
 
 **Status:** Decisions approved during the line-by-line review are recorded here. Requirements 001–016 govern the next design revision. Review 017 and implementation details remain open. The released v0.1.1 and Step 02C.2 development evidence are historical, not acceptance evidence under these revised requirements.
@@ -53,5 +53,3 @@ For a physical robot, the failure gate must form a safe-stop transition of the a
 ## Research record integrity
 
 The existing conformance trials and 30 bounded competing-handoff trials in prior records are evidence only within their tested local assumptions; one successful commit in a race does not establish the intended result. Preserve all prior dated test reports and tags. The Step 02C.2 development checks, including the optional skipped RDF check, do not validate the new requirements. Update acceptance cases only after author review, then record new evidence under a separately dated version. The governing author-review decisions must be checked line-by-line before implementing further substantive changes.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
