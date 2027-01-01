@@ -1,4 +1,4 @@
-# Alyssa Solen — SI Foundations. Build for the bounded C05 governing-rules entry point.
+# SI Foundations — build for the bounded C05 governing-rules entry point.
 # Builds the unchanged native/c05 and native/c03 sources together with the example.
 # Does not modify native/c05, native/c03 or any frozen evaluation file.
 #

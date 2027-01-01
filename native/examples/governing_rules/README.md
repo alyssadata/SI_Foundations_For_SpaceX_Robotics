@@ -1,7 +1,8 @@
 # Bounded C05 governing-rules entry point — engineer summary
 
-**Date:** 2027-01-01 (America/New_York) · **Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source of SI Foundations)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
+**Date:** 2027-01-01  
 **Authoritative locked ontology:** [SI_Foundations_Ontology_Alyssa_Solen @ b2c84970](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/tree/b2c84970a98594650ae5d5de94f052cb1303ef26)  
 **Status:** Packaging of existing verified components for inspection. No new test case, experiment, release or ontology change.
 
@@ -64,5 +65,3 @@ gcc ... -Inative/c05/include -Inative/c03/include native/c05/tests/driver.c nati
 ## Verification status — 2027-01-01
 
 Linux, gcc 14.2.0: the C11 entry point built without warnings and printed `3/3 MATCH`. Existing C11 checks rerun unchanged: C01 29/29, C02 65/65, C03 48/48 and timing 4/4, C04 67/67, C05 48/48 and follow-up 8/8; C05 `SHA256SUMS` verified. **The C++17 entry point was not compiled**: no C++ compiler was available on that host. Earlier dated C++17 C05 results (56/56) are in the C05 report and hosted reproduction.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

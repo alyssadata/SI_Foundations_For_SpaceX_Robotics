@@ -1,6 +1,5 @@
-/* Alyssa Solen — SI Foundations. Bounded C05 governing-rules entry-point example.
- * Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.
- * Source-line: Alyssa Solen → SI Foundations → Origin | Continuum
+/* SI Foundations — bounded C05 governing-rules entry-point example.
+ * Author: Alyssa Solen. Source-line and authorship: see README.md in this directory.
  *
  * Drives the existing, unchanged C05 bounded preflight (si_c05_prepare, which
  * embeds the C03 verifier) with three existing frozen C05 fixture rows and

@@ -1,6 +1,5 @@
-// Alyssa Solen — SI Foundations. Bounded C05 governing-rules entry-point example (C++17).
-// Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.
-// Source-line: Alyssa Solen → SI Foundations → Origin | Continuum
+// SI Foundations — bounded C05 governing-rules entry-point example (C++17).
+// Author: Alyssa Solen. Source-line and authorship: see README.md in this directory.
 //
 // Same example as entry.c, calling the existing C++17 facade
 // si_foundations::prepare_c05, which wraps the same unchanged C05 C11 engine.
