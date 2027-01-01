@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Status:** Conceptual requirements approved by Alyssa Solen; engineering acceptance criteria registered before implementation; results pending  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Frozen starting point:** [v0.1.1 engineering pre-release](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/releases/tag/v0.1.1), commit [ea8ef6346ae4eda3279eb8df81e653c19a696b9a](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/ea8ef6346ae4eda3279eb8df81e653c19a696b9a).
 
@@ -90,5 +90,3 @@ For C09–C11 explicitly specify the independent witness trust boundary, freshne
 - Proposed next Step 02D: wire trusted authorization into native ROS 2 and evaluate safe simulation behavior before Step 03 comparative evaluation with common authority assumptions and held-out scenarios. Cross-model and physical embodiment validation remain Step 04 work.
 
 The historical Step 01, Step 02A and Step 02B evaluation archives, v0.1.1 implementation, specifications and release tag remain unchanged. No implementation, new experiment or new software release is claimed by this registration.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors.**

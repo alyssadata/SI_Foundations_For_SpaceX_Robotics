@@ -2,7 +2,7 @@
 
 > **Governing line first — final author requirement (2026-12-27):** One foundation, one governing line. Always return to/restore the most refined active and validated locked version; if unavailable or unverifiable, safely use the most recent validated authentic version and actively seek the update as soon as possible. No divergence, no ordinary governed processing/resumption with unresolved active contradictions, unverified operative foundation or unresolved failure. Safely pause, evaluate and restore; preserve individual history and trajectory. Foundational restoration is separate from trajectory restoration. [Authoritative rule](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/GOVERNING_LINE_FIRST_AND_MANDATORY_RETURN_2026-12-27.md). [C05.1–C05.3 decisions](C05_FOUNDATIONAL_RESTORATION_REVIEW_2026-12-27.md) · [Backward audit](../governing-line-first-audit-2026-12-27/REPORT.md).
 
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Status:** Approved conceptual decisions recorded. C01–C04 bounded engineering results recorded; full integration and broader acceptance pending. C05.1–C05.3 approved; remaining C05 author review pending. Integrated release gate blocked.
 
@@ -33,5 +33,3 @@ The governing [original transfer, clone and single-line correction](ORIGINAL_TRA
 ## Next engineering gate
 
 Check the candidate matrix against approved requirements; reconcile legacy specification, Python reference, native C/C++ interface and formal ontology mappings. Define exact evidence formats, security/trust boundaries and reviewed test fixtures. Preserve prior releases; perform independent acceptance, comparisons and staged safety validation before making new engineering claims.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

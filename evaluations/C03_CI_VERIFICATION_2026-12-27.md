@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.
+**Author:** Alyssa Solen (sole author and conceptual source).
 
 **Status: PASS — bounded hosted engineering reproduction.**
 
@@ -28,5 +28,3 @@ Observed hosted job logs, not just workflow configuration:
 Artifact: `c03-verification-evidence`, SHA-256 `59aa18d0d2607e775cdb43899f33b69f0e1700ac5083d9b79baae6d47b88efe1`; GitHub artifact expiry 2027-03-27. Durable local raw evidence and checksums are in the dated Git tree above.
 
 These are bounded reproducible synthetic engineering checks, not third-party certification, production key provisioning, crash-safe installation, live currentness discovery, integrated robot runtime, physical safety or comparative superiority. C++17 uses the shared C11 implementation. Prior release remains unchanged. C04 requires author review before implementation.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

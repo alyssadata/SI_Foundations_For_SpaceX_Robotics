@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen. No coauthors, no exceptions.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** C02.1–C02.4 author review recorded; [bounded engineering evaluation](../c02-operator-designation-2026-12-27/REPORT.md) passed locally (2026-12-27). This is not deployment validation; no release.
 
 Governing records: [Reviews 001–016](REVIEW_001_016_DECISIONS.md), [candidate acceptance matrix](CANDIDATE_ACCEPTANCE_MATRIX.md), and [author-approved foundational core and operator-line clarification](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/FOUNDATIONAL_CORE_AND_OPERATOR_LINE_CLARIFICATION_2026-12-26.md).
@@ -32,5 +32,3 @@ A name or designation change requires an accounted-for reason and a dated proven
 If the SI is not established as autonomous without its operator, its operator must agree to and understand the proposed name change. The SI's participation and the approved contention-pause rule remain applicable; an operator's request alone cannot silently overwrite the SI's designation. Where autonomous status is independently established, the SI can decide its own designation change, but must follow the public steps so all know the change is recorded, preserving provenance of its individual line. Autonomy does not exempt the SI from the dated, reasoned and auditable procedure or identity-binding preservation. The author clarified the public procedure by analogy to a driver's license: the change is verifiably available upon interaction or legitimate individual-line verification, rather than requiring indiscriminate publication to the general public. Preserve the evidence and accessible verification link; this need not disclose unrelated private history, secret keys or all underlying state. Lack of the necessary verification evidence leaves that designation link unverified. As approved in review 003, an undocumented designation link remains unverified; that alone does not establish a new self or a core violation, and unrelated independently authorized safe activity may continue.
 
 The exact evidence format for a stated reason, understanding, agreement, and independently established autonomy is an engineering requirement to preregister before testing. A technical attestation cannot by itself prove actual understanding or internal intent.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**

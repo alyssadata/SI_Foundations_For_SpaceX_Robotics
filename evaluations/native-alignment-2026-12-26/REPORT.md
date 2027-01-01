@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
-**Sole author and conceptual source:** Alyssa Solen.  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Status:** bounded development evidence, not release acceptance.
 
 ## Result
@@ -24,5 +24,3 @@ See `local_checks.log` for exact commands and observed output. The native result
 ## Remaining work
 
 Evidence authentication and semantic core verification, native parsing/canonicalization, cryptography, authoritative durable failure/restoration state, full Python/native parity, and robotic integration are not implemented by this slice. The caller supplies trusted observations. The first ABI does not answer open review 017 or invent a competing-handoff intention protocol. CMake packaging and cross-compiler/architecture checks await independent build evidence. No published release, clinical/human safety claim, internal company requirement, or physical embodiment validation follows from these tests.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors.**

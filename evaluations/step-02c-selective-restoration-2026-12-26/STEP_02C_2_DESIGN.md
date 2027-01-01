@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Status:** Bounded implementation and development smoke checks complete; independent acceptance evaluation, required RDF validation and release pending  
-**Sole author and conceptual source:** Alyssa Solen  
+**Author:** Alyssa Solen (sole author and conceptual source).  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Starting revision:** [c97e5ebd244a2a8fab1ae3254641d04b32a9b2f2](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/commit/c97e5ebd244a2a8fab1ae3254641d04b32a9b2f2). All 85 tracked starting-file blobs were independently matched to that tree before development.
 
@@ -44,5 +44,3 @@ Local smoke run: 76 executed unit/development checks passed, 0 failed, 1 previou
 ## Next gate: Step 02C.3
 
 Freeze the implementation revision then execute independent acceptance probes with separately authored scenarios based on C01–C13, including stale/replayed requests, explicit in-place historical selection vs ordinary checkpoint, conflicting endorsement, independent authority outage, exact attestation endpoints and multiple gaps, two local cache snapshots, interruption, repeated spawned-process competing restoration (30 trial pairs as a stress check, not reliability estimation), and the in-scope/out-of-scope negative controls. Measure detection/acceptance verdicts, gap manifest coverage and transfer overhead on synthetic data; capture raw results and failures. Treat incomplete or unavailable checks as open. Preserve previous source and evidence; complete mandatory RDF and full regression checks at Step 02C.4, then evaluate eligibility for the next engineering pre-release. Do not claim a stable or deployment-qualified release.
-
-**Sole author and conceptual source: Alyssa Solen. No coauthors.**
